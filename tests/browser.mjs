@@ -176,7 +176,7 @@ try {
    await page.evaluate(()=>showHome());
    assert.equal(await page.locator('[data-stage-id="3"] .mission-symbol').textContent(),'y = 2x + 1');
    assert.equal(await page.locator('[data-stage-id="8"] .mission-symbol').textContent(),'x, y, z');
-   assert.ok(await page.locator('.mission-card-top').evaluateAll(els=>els.every(e=>{const a=e.querySelector('.mission-no').getBoundingClientRect(),b=e.querySelector('.mission-symbol').getBoundingClientRect();return a.right<=b.left+1&&b.right<=e.getBoundingClientRect().right+1})), 'icon overlap at '+width);
+   assert.ok(await page.locator('.mission-card-top').evaluateAll(els=>els.every(e=>{const a=e.querySelector('.mission-no').getBoundingClientRect(),b=e.querySelector('.mission-symbol').getBoundingClientRect();return (a.right<=b.left+1||a.bottom<=b.top+1)&&b.right<=e.getBoundingClientRect().right+1&&b.left>=e.getBoundingClientRect().left-1})), 'icon overlap at '+width);
  }
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed');
