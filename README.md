@@ -1,6 +1,6 @@
 # TWIN CIPHER — MANATY LAB / ML-09
 
-中学2年・連立方程式。v0.23 RC（公開審査用、未公開）。review/index.html をブラウザで開き、ステージを選択。STAGE 07 A=B=C 型、STAGE 08 三元一次連立は発展学習。サーバー・ログイン不要。学習記録は端末内に保存し、フッターから削除可能。日本語のみ。英語・中国語、賞状、卒業証明書、タイムアタック、FUN/SIMPLE切替は未実装。
+中学2年・連立方程式。v1.0 RC（公開候補）。`index.html` をブラウザで開いて利用できます。全9ステージ（STAGE 07 A=B=C型、STAGE 08 三元一次連立は発展学習）。日本語・英語・簡体字中国語の表示切替、FUN／SIMPLE、60秒チャレンジ、金・銀認定証と卒業証明書を実装。名前入力は賞状生成時のみ任意、名前の保存・外部送信なし。学習記録・自己ベストは端末内保存、削除可能。実ブラウザ検証は未完了のため正式公開済みとは扱わない。
 
 ## 利用条件（日本語）
 
@@ -28,10 +28,14 @@ Without permission from the rights holder, redistribution of the source code or 
 
 ## Third-party materials
 
-CMU Serif Bold / BoldItalic: SIL Open Font License 1.1. See review/FONT-LICENSE.txt. 共通利用条件はフォントのライセンスに優先しません。
+CMU Serif Bold / BoldItalic: SIL Open Font License 1.1. See FONT-LICENSE.txt. 共通利用条件はフォントのライセンスに優先しません。
 
 共通利用条件: https://manaty-bit.github.io/math-app-portal/terms.html
 
 ## 公開管理
 
-公開候補版は `review/index.html` に格納。正式公開・ポータル登録は、日英対応と最終ブラウザ検証等の共通公開基準の確認後に実施する。
+- 正式公開候補は `index.html`。旧版 `review/index.html` は比較用。
+- JavaScript構文、生成問題1,100題、模擬DOM上の通常36回・発展36回の通し計算、認定・タイマーを検証。
+- 3言語すべての実ブラウザ確認、指定画面サイズ、PNG保存、配信先起動確認は未完了。共通基準の確認後に正式公開・ポータルを公開済みへ変更する。
+- 1ステージの1問クリアを認定単位とする。初回判定全正解で金、再挑戦で銀、最高認定を保持。ステージ0を除く全8ステージ銀以上で卒業。賞状は試験成績・本人確認の証明ではない。
+- 60秒チャレンジは基本的な二元連立の4択。誤答−5秒、3連続正解目以降正解ごとに＋1秒。クラスリレーは未実装。
