@@ -123,6 +123,24 @@ try {
  await page.getByRole('button',{name:/ランダム演習・コンボ/}).click();
  assert.equal(await page.locator('.drill-scopes button').count(),7);
  assert.deepEqual(await page.locator('.drill-scopes small').allTextContents(),['STAGE 01','STAGE 02','STAGE 03','STAGE 04','STAGE 05','STAGE 06','STAGE 07']);
+
+ // Inclusive presets use displayed stage numbers, not stable internal IDs.
+ for(const n of [1,3,5,6,7]){
+   await page.locator('[data-through="'+n+'"]').click();
+   assert.equal(await page.locator('.drill-scopes button[aria-pressed=true]').count(),n);
+   assert.equal(await page.locator('[data-through="'+n+'"]').getAttribute('aria-pressed'),'true');
+   assert.deepEqual(await page.evaluate(()=>drillScope.map(stageNum)),Array.from({length:n},(_,i)=>'0'+(i+1)));
+ }
+ await page.locator('[data-through="3"]').click();
+ await page.locator('.drill-scopes button').nth(1).click();
+ assert.deepEqual(await page.evaluate(()=>drillScope),[1,3]);
+ assert.equal(await page.locator('.drill-range-buttons button[aria-pressed=true]').count(),0);
+ await page.locator('[data-through="5"]').click();
+ await page.getByRole('button',{name:/演習スタート/}).click();
+ assert.deepEqual(await page.evaluate(()=>drill.scope),[1,2,3,4,5]);
+ assert.ok(await page.evaluate(()=>drill.scope.includes(drill.item.k)));
+ await page.getByRole('button',{name:'出題範囲を変更'}).click();
+ assert.equal(await page.locator('[data-through="5"]').getAttribute('aria-pressed'),'true');
  await page.evaluate(()=>showHome());
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile home overflow');
