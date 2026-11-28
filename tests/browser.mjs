@@ -37,6 +37,72 @@ try {
  assert.equal(await page.evaluate(()=>tcRun.score),3);
  await page.evaluate(()=>tcTimedFinish());
  assert.equal(await page.evaluate(()=>tcBest),3);
+
+ // Stage 00: actual mixed candidates and one common solution.
+ await page.setViewportSize({width:1366,height:768});
+ await page.evaluate(()=>start(0));
+ assert.equal(await page.locator('.intro-pair').count(),6);
+ assert.equal(await page.locator('.system-brace').count(),0);
+ assert.ok(await page.getByRole('button',{name:'2つ目の式を表示する'}).isDisabled());
+ const ids=await page.evaluate(()=>{const a=introGet();return {good:a.pairs.flatMap((p,i)=>introSatisfies(P.q[0],p)?[i]:[]),wrong:a.pairs.findIndex(p=>!introSatisfies(P.q[0],p)),both:a.pairs.findIndex(p=>P.q.every(r=>introSatisfies(r,p)))}});
+ assert.equal(ids.good.length,3);
+ await page.locator('.intro-pair').nth(ids.wrong).click();
+ assert.equal(await page.locator('.intro-wrong').count(),1);
+ for(const i of ids.good)await page.locator('.intro-pair').nth(i).click();
+ assert.equal(await page.locator('.intro-good').count(),3);
+ await page.getByRole('button',{name:'2つ目の式を表示する'}).click();
+ assert.equal(await page.locator('.system-brace').count(),1);
+ assert.equal(await page.locator('.intro-pair').count(),6);
+ await page.locator('.intro-pair').nth(ids.good.find(i=>i!==ids.both)).click();
+ assert.equal(await page.evaluate(()=>phase),'explore');
+ await page.locator('.intro-pair').nth(ids.both).click();
+ assert.equal(await page.evaluate(()=>phase),'done');
+ // Scope selection and genuine on-screen input, including fractions.
+ await page.evaluate(()=>showHome());
+ await page.getByRole('button',{name:'ランダム演習・コンボ'}).click();
+ await page.evaluate(()=>{drillScope=[5];drillRender()});
+ await page.getByRole('button',{name:/演習スタート/}).click();
+ assert.equal(await page.evaluate(()=>drill.item.k),5);
+ assert.ok(await page.evaluate(()=>drill.item.answer.some(r=>r[1]>1)));
+ const enter=async()=>{
+   const values=await page.evaluate(()=>drill.item.answer.map(r=>String(ratstr(r))));
+   for(let i=0;i<values.length;i++){
+     await page.locator('.drill-field').nth(i).click();
+     for(const ch of values[i])await page.locator('.drill-keys').getByRole('button',{name:ch==='-'?'−':ch==='/'?'分数':ch,exact:true}).click();
+   }
+   await page.getByRole('button',{name:'決定',exact:true}).click();
+ };
+ await enter();
+ assert.equal(await page.evaluate(()=>drill.combo),1);
+ assert.ok(await page.locator('.drill-field .frac').count()>0);
+ await page.getByRole('button',{name:/次の問題/}).click();
+ await enter();assert.equal(await page.evaluate(()=>drill.combo),2);
+ await page.getByRole('button',{name:/次の問題/}).click();
+ await page.evaluate(()=>{drill.values=drill.item.answer.map(r=>String(ratstr(r)));drill.values[0]=String(ratstr(add(drill.item.answer[0],R(1))));drillRender()});
+ await page.getByRole('button',{name:'決定',exact:true}).click();
+ assert.equal(await page.evaluate(()=>drill.combo),0);
+ assert.equal(await page.evaluate(()=>drill.solved),false);
+ assert.ok(await page.locator('.drill-error').count());
+ await page.evaluate(()=>{drillSetup();drillScope=[7,8];drillBegin()});
+ for(let i=0;i<2;i++){
+   assert.ok([7,8].includes(await page.evaluate(()=>drill.item.k)));
+   await enter();assert.equal(await page.evaluate(()=>drill.solved),true);
+   await page.getByRole('button',{name:/次の問題/}).click();
+ }
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.getByRole('heading',{name:'Find all variable values'}).waitFor();
+ await page.getByRole('button',{name:'简体中文'}).click();
+ await page.getByRole('heading',{name:'求所有未知数的值'}).waitFor();
+ await page.getByRole('button',{name:'日本語'}).click();
+ for(const [width,height] of [[390,844],[1366,768]]){
+   await page.setViewportSize({width,height});
+   for(const scope of [[1],[5],[7],[8]]){
+     await page.evaluate(s=>{drillSetup();drillScope=s;drillBegin()},scope);
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'drill overflow '+width+'/'+scope);
+   }
+ }
+ await page.evaluate(()=>showHome());
+
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed');
 }finally{await browser.close()}
