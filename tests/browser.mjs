@@ -103,6 +103,30 @@ try {
  }
  await page.evaluate(()=>showHome());
 
+
+ // Display order differs from stable internal record IDs.
+ await page.setViewportSize({width:1366,height:768});
+ await page.evaluate(()=>{showHome();stageWins[6]=9;stageWins[7]=4;stageWins[8]=2;showHome()});
+ assert.deepEqual(await page.locator('.mission-card').evaluateAll(es=>es.map(e=>Number(e.dataset.stageId))),[0,1,2,3,4,5,7,8,6]);
+ assert.deepEqual(await page.locator('.mission-no').allTextContents(),Array.from({length:9},(_,i)=>'STAGE 0'+i));
+ assert.match(await page.locator('[data-stage-id="6"]').innerText(),/クリア 9問/);
+ assert.match(await page.locator('[data-stage-id="7"]').innerText(),/クリア 4問/);
+ assert.match(await page.locator('[data-stage-id="8"]').innerText(),/クリア 2問/);
+ assert.equal(await page.locator('.mission-final').count(),1);
+ const compact=await page.locator('.mission-extras').boundingBox();
+ assert.ok(compact.y+compact.height<=768,'home controls below fold '+JSON.stringify(compact));
+ for(const [id,num] of [[7,'06'],[8,'07'],[6,'08']]){
+   await page.locator('[data-stage-id="'+id+'"]').click();
+   assert.match(await page.locator('#nav').innerText(),new RegExp('STAGE '+num));
+   await page.evaluate(()=>showHome());
+ }
+ await page.getByRole('button',{name:/ランダム演習・コンボ/}).click();
+ assert.equal(await page.locator('.drill-scopes button').count(),7);
+ assert.deepEqual(await page.locator('.drill-scopes small').allTextContents(),['STAGE 01','STAGE 02','STAGE 03','STAGE 04','STAGE 05','STAGE 06','STAGE 07']);
+ await page.evaluate(()=>showHome());
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile home overflow');
+ await page.setViewportSize({width:1366,height:768});
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed');
 }finally{await browser.close()}
