@@ -145,6 +145,31 @@ try {
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile home overflow');
  await page.setViewportSize({width:1366,height:768});
+
+ // Brace height must track the complete equation group, not its original aspect ratio.
+ for(const width of [390,1366]){
+   await page.setViewportSize({width,height:768});
+   await page.evaluate(()=>start(8));
+   const metrics=await page.locator('.asystem').first().evaluate(el=>{
+     const b=el.querySelector('.system-brace').getBoundingClientRect(),l=el.querySelector('.asyslines').getBoundingClientRect();
+     const rs=[...el.querySelectorAll('.asysrow')].map(r=>r.getBoundingClientRect());
+     return {n:rs.length,height:b.height,lines:l.height,top:b.top,first:rs[0].top,bottom:b.bottom,last:rs.at(-1).bottom};
+   });
+   assert.equal(metrics.n,3);assert.ok(Math.abs(metrics.height-metrics.lines)<2,JSON.stringify(metrics));assert.ok(metrics.top<=metrics.first+1&&metrics.bottom>=metrics.last-1,JSON.stringify(metrics));
+   await page.evaluate(()=>start(1));
+   const pair=await page.locator('.system.braced').first().evaluate(el=>({b:el.querySelector('.system-brace').getBoundingClientRect().height,e:el.querySelector('.system-equations').getBoundingClientRect().height}));
+   assert.ok(Math.abs(pair.b-pair.e)<2,JSON.stringify(pair));
+   await page.evaluate(()=>{drillSetup();drillScope=[8];drillBegin()});
+   assert.equal(await page.locator('.asysrow').count(),3);
+   const drillBrace=await page.locator('.asystem').evaluate(el=>({b:el.querySelector('.system-brace').getBoundingClientRect().height,e:el.querySelector('.asyslines').getBoundingClientRect().height}));
+   assert.ok(Math.abs(drillBrace.b-drillBrace.e)<2,JSON.stringify(drillBrace));
+   await page.evaluate(()=>showHome());
+   assert.equal(await page.locator('.mission-desc').count(),0);
+   assert.equal(await page.locator('.mission-stars').count(),0);
+   assert.equal(await page.locator('.mission-card').count(),9);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ }
+ await page.setViewportSize({width:1366,height:768});
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed');
 }finally{await browser.close()}
