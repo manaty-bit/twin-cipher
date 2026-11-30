@@ -364,7 +364,7 @@ aRender=function(){tcBaseAdvRender();tcTree($('app'));tcTree($('nav'));tcTree($(
 showHome=function(){tcTimedStop();tcBaseHome();tcTree($('app'));tcTree($('stats'));tcHomeExtras()};
 openFactor=function(i){tcBaseFactor(i);tcTree($('factorDialog'))};
 aFactor=function(i){tcBaseAFactor(i);tcTree($('advFactor'))};
-clearLearningRecord=function(){if(!confirm(tcT('この端末の学習記録を削除しますか？','Delete learning records on this device?','删除本设备的学习记录？')))return;try{for(let k of ['twinCompleted','twinStageWins','twinRecognition','twinTimedBest','twinComboBest','twinComboScope'])localStorage.removeItem(k)}catch{alert(tcT('削除できませんでした。','Unable to delete records.','无法删除记录。'));return}tcRecords={};tcBest=0;drillBest=0;drillScope=[1,2,3,4,5];completed=0;stageWins={};P=null;ADV=null;showHome()};
+clearLearningRecord=function(){if(!confirm(tcT('この端末の学習記録を削除しますか？','Delete learning records on this device?','删除本设备的学习记录？')))return;try{for(let k of ['twinCompleted','twinStageWins','twinRecognition','twinTimedBest','twinComboBest','twinComboScope','twinRapidBest'])localStorage.removeItem(k)}catch{alert(tcT('削除できませんでした。','Unable to delete records.','无法删除记录。'));return}tcRecords={};tcBest=0;rapidBest=0;drillBest=0;drillScope=[1,2,3,4,5];completed=0;stageWins={};P=null;ADV=null;showHome()};
 const tcOne=one,tcAnswer=answer,tcGuideSelect=guideSelect,tcGuidedAnswer=guidedAnswer,tcANormalize=aNormalize,tcAAnswer=aAnswer;
 one=function(){if(parse($('one').value))tcChecks++;return tcOne()};
 answer=function(){if(parse($('ax').value)&&parse($('ay').value))tcChecks++;return tcAnswer()};
@@ -465,6 +465,96 @@ showHome=function(){drillScreen='';drill=null;drillHome()};
 tcHomeExtras=drillHomeExtra;
 tcSetLang=function(v){if(!drillScreen)return drillLang(v);if(!['ja','en','zh'].includes(v))return;tcLang=v;tcSave();tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));drillRender()};
 TC_DICT.push(['それぞれの組を式に代入して確かめよう。','Substitute each pair to check it.','将各数对代入方程检验。'],['最初の条件','First condition','第一个条件']);
+
+/* RAPID: bounded integer systems, independent combo, no repeated questions within a run. */
+function rapidPool(){
+ const out=[[],[],[]], seen=new Set(), coeff=[-3,-2,-1,1,2,3];
+ for(let a=1;a<=3;a++)for(let b of coeff)for(let d=1;d<=3;d++)for(let e of coeff){
+  if(a*e===b*d||a>d||(a===d&&b>=e))continue;
+  for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++){
+   let p=[a,b,a*x+b*y],q=[d,e,d*x+e*y];
+   if(Math.max(...p.map(Math.abs),...q.map(Math.abs),Math.abs(a*x),Math.abs(b*y),Math.abs(d*x),Math.abs(e*y))>15)continue;
+   let candidates=[];
+   for(let j=0;j<2;j++){
+    let u=p[j],v=q[j],s=Math.sign(u*v)===1?-1:1,m=Math.max(1,Math.abs(v/u)),n=Math.max(1,Math.abs(u/v));
+    if(!Number.isInteger(m)||!Number.isInteger(n)||m>3||n>3)continue;
+    let r=p.map((z,i)=>m*z+s*n*q[i]);
+    if(!r[1-j]||Math.abs(r[1-j])>6||Math.abs(r[2])>24||Math.abs(p[2]*m)>24||Math.abs(q[2]*n)>24)continue;
+    candidates.push({j,m,n,s,r,cost:(m+n-2)*100+Math.abs(r[1-j])*5+Math.abs(r[2])});
+   }
+   candidates.sort((l,r)=>l.cost-r.cost);
+   let sub=null;
+   if((Math.abs(b)===1)!==(Math.abs(e)===1)){
+    let [u,v]=Math.abs(b)===1?[p,q]:[q,p]; u=u.map(z=>z*u[1]);
+    let r=[v[0]-v[1]*u[0],0,v[2]-v[1]*u[2]];
+    if(Math.abs(r[0])<=6&&Math.abs(r[2])<=24&&Math.abs(v[1]*u[2])<=24&&Math.abs(v[1]*u[0])<=6)sub={rows:[u,v],r,j:1};
+   }
+   let kind, item;
+   if(sub && ((a+d+Math.abs(b)+Math.abs(e))%2===0||!candidates.length)){kind=2;item=sub}
+   else if(candidates.length){let c=candidates[0];kind=c.m===1&&c.n===1?0:1;item={rows:[p,q],...c}}
+   else if(sub){kind=2;item=sub}else continue;
+   const key=[p.join(','),q.join(',')].sort().join('|');if(seen.has(key))continue;seen.add(key);
+   out[kind].push({...item,kind,x,y,key});
+  }
+ }
+ return out;
+}
+function rapidChoices(p,rand=Math.random){
+ let v=[[p.x,p.y],[p.x,p.y+(rand()<.5?-1:1)],[p.x+(rand()<.5?-1:1),p.y]];
+ let fourth=[-p.x,-p.y];if(v.some(a=>a[0]===fourth[0]&&a[1]===fourth[1]))fourth=[p.x+1,p.y+1];v.push(fourth);
+ for(let i=v.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v;
+}
+let rapidState=null,rapidBest=0,rapidBank=null;
+try{rapidBest=Math.max(0,Number(localStorage.getItem('twinRapidBest'))||0)}catch{}
+const rapidT=(j,e,z)=>tcT(j,e,z);
+const rapidNames=()=>[rapidT('加減法・そのまま','Elimination · direct','加减法 · 直接消元'),rapidT('加減法・片方を何倍かする','Elimination · scale one equation','加减法 · 单式倍乘'),rapidT('代入法','Substitution','代入法')];
+function rapidStart(){
+ tcTimedStop();drillScreen='';drill=null;home=false;
+ if(!rapidBank)rapidBank=rapidPool();
+ rapidState={banks:rapidBank.map(g=>introShuffle(g.slice())),order:[],combo:0,correct:0,total:0,selected:null,p:null};
+ rapidNext();
+}
+function rapidNext(){
+ const d=rapidState;if(!d||(d.p&&d.selected===null))return;
+ if(!d.order.length)d.order=introShuffle([0,1,2].filter(i=>d.banks[i].length));
+ if(!d.order.length){d.p=null;return rapidRender()}
+ d.p=d.banks[d.order.pop()].pop();d.opts=rapidChoices(d.p);d.selected=null;rapidRender();
+}
+function rapidAnswer(i){
+ const d=rapidState;if(!d||!d.p||d.selected!==null||!d.opts[i])return;
+ d.selected=i;d.total++;
+ const v=d.opts[i],ok=v[0]===d.p.x&&v[1]===d.p.y;
+ if(ok){d.correct++;d.combo++;rapidBest=Math.max(rapidBest,d.combo);try{localStorage.setItem('twinRapidBest',String(rapidBest))}catch{}}
+ else d.combo=0;
+ rapidRender();
+}
+function rapidPair(v){return '<span class="mathline">(<span class="x">x</span>, <span class="y">y</span>) = ('+num(v[0])+', '+num(v[1])+')</span>'}
+function rapidEq(r){return lhs(r[0],r[1])+' = '+num(r[2])}
+function rapidSigned(n){return n<0?'('+num(n)+')':num(n)}
+function rapidExplain(p){
+ const t=rapidT,[u,v]=p.rows,j=p.j,k=1-j,vars=['x','y'],known=[p.x,p.y][k],unknown=[p.x,p.y][j],r=p.r;
+ const term=(n,name)=>n===0?'0':(n===1?'':n===-1?'−':num(n))+'<i class="'+name+'">'+name+'</i>';
+ let first=p.kind===2?t('①を②に代入して整理','Substitute ① into ② and simplify','将①代入②并化简'):('①'+(p.m===1?'':'×'+p.m)+(p.s===1?' ＋ ':' − ')+'②'+(p.n===1?'':'×'+p.n));
+ let line2=term(r[k],vars[k])+' = '+num(r[2])+'　⇒　'+vars[k]+' = '+num(known);
+ let source=p.kind===2?u:[u,v].sort((a,b)=>Math.abs(a[j])-Math.abs(b[j]))[0];
+ let line3=term(source[k],vars[k]).replace(/<i[^>]*>[^<]*<\/i>/,rapidSigned(known)) ; // explicit multiplication avoids ambiguity
+ line3=num(source[j])+' × '+vars[j]+' = '+num(source[2])+' − '+rapidSigned(source[k])+' × '+rapidSigned(known)+' = '+num(source[j]*unknown);
+ return '<div class="rapid-explain"><strong>'+first+'</strong><div class="mathline">'+line2+'</div><small>'+t('求めた値を元の式に代入','Substitute into an original equation','代入原方程')+'</small><div class="mathline">'+line3+'</div><div class="mathline">'+vars[j]+' = '+num(unknown)+'　⇒　'+rapidPair([p.x,p.y])+'</div></div>';
+}
+function rapidRender(){
+ const d=rapidState,t=rapidT;if(!d)return;
+ $('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button><button class="active">'+t('ランダム演習・サクサク版','Random practice · Rapid','随机练习 · 快速版')+'</button>';
+ if(!d.p){$('app').innerHTML='<section class="panel"><h2>'+t('全問終了！','All problems completed!','全部题目完成！')+'</h2><button class="primary" onclick="rapidStart()">'+t('再挑戦','Try again','再挑战')+'</button></section>';return}
+ const p=d.p,answered=d.selected!==null,ok=answered&&d.opts[d.selected][0]===p.x&&d.opts[d.selected][1]===p.y;
+ const eqs='<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):eq(r,i?'②':'①')).join('')+'</div></div>';
+ $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+'</div>'+eqs+'<p class="muted">'+t('小さな整数でテンポよく解こう。','Solve quickly with small integers.','用小整数快速解题。')+'</p></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2><div class="rapid-options">'+d.opts.map((v,i)=>{let right=v[0]===p.x&&v[1]===p.y;return '<button class="rapid-option '+(answered?(right?'rapid-right':i===d.selected?'rapid-wrong':''):'')+'" onclick="rapidAnswer('+i+')" '+(answered?'disabled':'')+'><small>'+(i+1)+'</small>'+rapidPair(v)+'</button>'}).join('')+'</div><div class="rapid-feedback" role="status">'+(answered?'<strong class="'+(ok?'rapid-ok':'rapid-no')+'">'+(ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+rapidExplain(p)+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button>':'<p class="muted">'+t('1〜4キーで解答できます。','Use keys 1–4 to answer.','按1–4键作答。')+'</p>')+'</div></section></div>';
+}
+const rapidOldHome=showHome,rapidOldExtras=tcHomeExtras,rapidOldLang=tcSetLang;
+showHome=function(){rapidState=null;rapidOldHome()};
+tcHomeExtras=function(){rapidOldExtras();const h=$('app').querySelector('.mission-extras');if(!h)return;let b=document.createElement('button');b.className='mission-combo rapid-entry';b.onclick=rapidStart;b.innerHTML='<span class="mission-extra-icon">⚡</span><span><strong>'+rapidT('ランダム演習・サクサク版','Random practice · Rapid','随机练习 · 快速版')+'</strong><small>'+rapidT('小さな係数・整数解 / 4択','Small coefficients · integers / 4 choices','小系数・整数解 / 四选一')+'</small></span>';h.insertBefore(b,h.children[1]||null)};
+tcSetLang=function(v){if(!rapidState)return rapidOldLang(v);if(!['ja','en','zh'].includes(v))return;tcLang=v;tcSave();tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));rapidRender()};
+document.addEventListener('keydown',e=>{if(!rapidState||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select,dialog'))return;if(/^[1-4]$/.test(e.key)){e.preventDefault();rapidAnswer(Number(e.key)-1)}else if(e.key==='Enter'&&rapidState.selected!==null){e.preventDefault();rapidNext()}},true);
+const rapidStyle=document.createElement('style');rapidStyle.textContent='.rapid-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rapid-option{display:flex;align-items:center;gap:8px;justify-content:center;min-height:52px;padding:8px;font-size:clamp(15px,2vw,24px)}.rapid-option small{font:12px system-ui;opacity:.7}.rapid-option:disabled{opacity:1;cursor:default}.rapid-option.rapid-right{background:#dff3e8;color:#175a43;border-color:#59b29f}.rapid-option.rapid-wrong{background:#fbe2dd;color:#992f2b;border-color:#d66a5c}.rapid-ok{color:#176d50}.rapid-no{color:#a33630}.rapid-feedback{margin-top:10px}.rapid-explain{display:grid;gap:4px;margin:8px 0;font-size:clamp(14px,1.6vw,20px);line-height:1.4}.rapid-explain small{font-size:12px}.rapid-next{width:100%;margin-top:5px}.rapid-grid .system{margin:12px 0}.rapid-grid .panel{min-width:0}.rapid-entry{border-color:#59b29f!important}@media(max-width:460px){.rapid-option{font-size:15px;padding:6px;gap:3px}}';document.head.append(rapidStyle);
 
 tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));
 showHome();
