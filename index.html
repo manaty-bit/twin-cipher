@@ -521,8 +521,34 @@ tcSetLang=function(v){if(!drillScreen)return drillLang(v);if(!['ja','en','zh'].i
 TC_DICT.push(['それぞれの組を式に代入して確かめよう。','Substitute each pair to check it.','将各数对代入方程检验。'],['最初の条件','First condition','第一个条件']);
 
 /* RAPID: bounded coefficients, exact rational keypad input, no repeats within a run. */
+function rapidAdvancedBanks(out,R){
+ const abc=[[[1,1],[-1,1],[1,-1]],[[2,1],[1,1],[1,2]],[[1,0],[0,1],[-1,-1]],[[1,1],[1,-1],[-1,0]],[[1,2],[-1,1],[1,-1]],[[2,-1],[1,1],[-1,1]]];
+ const xyz=[[[1,1,0],[1,0,1],[0,1,1]],[[1,1,1],[1,-1,1],[1,1,-1]],[[1,1,1],[1,-1,0],[0,1,-1]],[[1,-1,1],[1,1,0],[0,1,1]],[[1,1,-1],[1,0,1],[0,1,1]],[[1,0,1],[1,1,0],[1,-1,1]],[[1,-1,0],[1,0,-1],[0,1,1]]];
+ const dot=(a,v)=>a.reduce((n,c,i)=>n+c*v[i],0);
+ const det=(a,b)=>a[0]*b[1]-a[1]*b[0];
+ const det3=m=>m[0][0]*det(m[1].slice(1),m[2].slice(1))-m[0][1]*det([m[1][0],m[1][2]],[m[2][0],m[2][2]])+m[0][2]*det(m[1],m[2]);
+ const seen=new Set();
+ const put=(kind,rows,answer,exprs)=>{const fractional=answer.some(r=>r[1]!==1),key=kind+':'+(exprs||rows).map(r=>r.join(',')).join('|');if(seen.has(key))return;seen.add(key);out[kind===3?(fractional?8:6):(fractional?9:7)].push({kind,rows,answer,exprs,key})};
+ for(const m of abc){
+  const u=m[0].map((c,i)=>c-m[1][i]),v=m[1].map((c,i)=>c-m[2][i]);if(!det(u,v))continue;
+  for(let h=1;h<=3;h++)for(let X=-4*h;X<=4*h;X++)for(let Y=-4*h;Y<=4*h;Y++){
+   if(h>1&&X%h===0&&Y%h===0)continue;
+   const p=[X,Y],c=dot(u,p),d=dot(v,p);if(c%h||d%h||Math.abs(c/h)>9||Math.abs(d/h)>9)continue;
+   const middle=0,exprs=[[...m[0],middle-c/h],[...m[1],middle],[...m[2],middle+d/h]];
+   put(3,[[...u,c/h],[...v,d/h]],[R(X,h),R(Y,h)],exprs);
+  }
+ }
+ for(const m of xyz){
+  if(!det3(m))continue;
+  for(let h=1;h<=2;h++)for(let X=-3*h;X<=3*h;X++)for(let Y=-3*h;Y<=3*h;Y++)for(let Z=-3*h;Z<=3*h;Z++){
+   if(h>1&&X%h===0&&Y%h===0&&Z%h===0)continue;
+   const p=[X,Y,Z],b=m.map(r=>dot(r,p));if(b.some(n=>n%h||Math.abs(n/h)>9))continue;
+   put(4,m.map((r,i)=>[...r,b[i]/h]),p.map(n=>R(n,h)));
+  }
+ }
+}
 function rapidPool(){
- const out=Array.from({length:6},()=>[]),seen=new Set(),coeff=[-3,-2,-1,1,2,3];
+ const out=Array.from({length:10},()=>[]),seen=new Set(),coeff=[-3,-2,-1,1,2,3];
  for(let a=1;a<=3;a++)for(let b of coeff)for(let d=1;d<=3;d++)for(let e of coeff){
   if(a*e===b*d||a>d||(a===d&&b>=e))continue;
   for(let h=1;h<=3;h++)for(let X=-5*h;X<=5*h;X++)for(let Y=-5*h;Y<=5*h;Y++){
@@ -552,21 +578,22 @@ function rapidPool(){
    out[kind+(h===1?0:3)].push({...item,kind,answer:[R(X,h),R(Y,h)],key});
   }
  }
- return out;
+ rapidAdvancedBanks(out,R);return out;
 }
-function rapidKind(p){return p.kind+(p.answer.every(r=>r[1]===1)?0:3)}
+function rapidKind(p){const f=p.answer.some(r=>r[1]!==1);return p.kind===3?(f?8:6):p.kind===4?(f?9:7):p.kind+(f?3:0)}
 function rapidTake(d){d.review=d.review||[];d.bag=d.bag||[];const due=d.review.findIndex(r=>r.at<=d.total&&d.banks[r.kind].some(p=>p.answer.map(r=>r.join('/')).join('|')!==r.answer));if(due>=0){const r=d.review.splice(due,1)[0],bank=d.banks[r.kind],i=bank.findLastIndex(p=>p.answer.map(v=>v.join('/')).join('|')!==r.answer);d.isReview=true;return bank.splice(i,1)[0]}d.isReview=false;for(let k=0;k<2;k++){while(d.bag.length){const i=d.bag.pop();if(d.banks[i].length)return d.banks[i].pop()}d.bag=introShuffle(d.banks.map((g,i)=>g.length?i:-1).filter(i=>i>=0))}return null}
-let rapidState=null,rapidBest=0,rapidBank=null,rapidSetupOpen=false,rapidScope=[0,1,2,3,4,5];try{const saved=JSON.parse(localStorage.getItem('twinRapidScope')||'null');if(Array.isArray(saved)&&saved.some(i=>Number.isInteger(i)&&i>=0&&i<6))rapidScope=[0,1,2,3,4,5].filter(i=>saved.includes(i))}catch{}
+const rapidAll=[0,1,2,3,4,5,6,7,8,9],rapidInts=[0,1,2,6,7],rapidFracs=[3,4,5,8,9];let rapidState=null,rapidBest=0,rapidBank=null,rapidSetupOpen=false,rapidScope=rapidAll.slice();try{const saved=JSON.parse(localStorage.getItem('twinRapidScopeV2')||'null');if(Array.isArray(saved)&&saved.some(i=>rapidAll.includes(i)))rapidScope=rapidAll.filter(i=>saved.includes(i))}catch{}
 try{rapidBest=Math.max(0,Number(localStorage.getItem('twinRapidInputBest'))||0)}catch{}
 const rapidT=(j,e,z)=>tcT(j,e,z);
-const rapidNames=()=>[rapidT('加減法・そのまま','Elimination · direct','加减法 · 直接消元'),rapidT('加減法・片方を何倍かする','Elimination · scale one equation','加减法 · 单式倍乘'),rapidT('代入法','Substitution','代入法')];
+const rapidNames=()=>[rapidT('加減法・そのまま','Elimination · direct','加减法 · 直接消元'),rapidT('加減法・片方を何倍かする','Elimination · scale one equation','加减法 · 单式倍乘'),rapidT('代入法','Substitution','代入法'),rapidT('A=B=C型','Chained equalities','连等式'),rapidT('3元1次連立方程式','Three-variable systems','三元一次方程组')];
+const rapidScopeKind=i=>i<6?i%3:i%2===0?3:4;
 function rapidStart(){
  tcTimedStop();drillScreen='';drill=null;home=false;rapidSetupOpen=true;rapidState=null;rapidSetupRender();
 }
-function rapidScopeSave(){if(rapidScope.length)try{localStorage.setItem('twinRapidScope',JSON.stringify(rapidScope))}catch{}}
-function rapidToggle(i){if(!Number.isInteger(i)||i<0||i>5)return;rapidScope=rapidScope.includes(i)?rapidScope.filter(k=>k!==i):[0,1,2,3,4,5].filter(k=>rapidScope.includes(k)||k===i);rapidScopeSave();rapidSetupRender()}
-function rapidPreset(n){rapidScope=n===0?[0,1,2]:n===1?[3,4,5]:[0,1,2,3,4,5];rapidScopeSave();rapidSetupRender()}
-function rapidSetupRender(){const t=rapidT;$('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button>';$('app').innerHTML='<section class="panel drill-setup"><div class="tag">RAPID / COMBO</div><h2>'+t('出題範囲を選ぼう','Choose your problem range','选择出题范围')+'</h2><p>'+t('小さな係数の2元1次連立方程式。解法と整数解・分数解を選ぼう。','Small-coefficient two-variable systems. Select methods and integer or fractional solutions.','小系数二元一次方程组。选择解法和整数解或分数解。')+'</p><div class="drill-scopes">'+[0,1,2,3,4,5].map(i=>'<button aria-pressed="'+rapidScope.includes(i)+'" class="'+(rapidScope.includes(i)?'drill-selected':'')+'" onclick="rapidToggle('+i+')"><span>'+(rapidScope.includes(i)?'✓':'＋')+'</span><small>'+(i<3?t('整数解','Integer solutions','整数解'):t('分数解','Fractional solutions','分数解'))+'</small><strong>'+rapidNames()[i%3]+'</strong></button>').join('')+'</div><div class="controls"><button onclick="rapidPreset(0)">'+t('整数解のみ','Integers only','仅整数解')+'</button><button onclick="rapidPreset(1)">'+t('分数解のみ','Fractions only','仅分数解')+'</button><button onclick="rapidPreset(2)">'+t('全範囲','All topics','全部范围')+'</button><button class="primary" onclick="rapidBegin()" '+(!rapidScope.length?'disabled':'')+'>'+t('演習スタート','Start practice','开始练习')+' →</button></div></section>'}
+function rapidScopeSave(){if(rapidScope.length)try{localStorage.setItem('twinRapidScopeV2',JSON.stringify(rapidScope))}catch{}}
+function rapidToggle(i){if(!rapidAll.includes(i))return;rapidScope=rapidScope.includes(i)?rapidScope.filter(k=>k!==i):rapidAll.filter(k=>rapidScope.includes(k)||k===i);rapidScopeSave();rapidSetupRender()}
+function rapidPreset(n){rapidScope=(n===0?rapidInts:n===1?rapidFracs:rapidAll).slice();rapidScopeSave();rapidSetupRender()}
+function rapidSetupRender(){const t=rapidT;$('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button>';$('app').innerHTML='<section class="panel drill-setup"><div class="tag">RAPID / COMBO</div><h2>'+t('出題範囲を選ぼう','Choose your problem range','选择出题范围')+'</h2><p>'+t('小さな係数の連立方程式。A=B=C型・3元も選べます。','Small-coefficient systems, including chained equalities and three-variable systems.','小系数方程组，可选连等式和三元方程组。')+'</p><div class="drill-scopes">'+[...rapidInts,...rapidFracs].map(i=>'<button aria-pressed="'+rapidScope.includes(i)+'" class="'+(rapidScope.includes(i)?'drill-selected':'')+'" onclick="rapidToggle('+i+')"><span>'+(rapidScope.includes(i)?'✓':'＋')+'</span><small>'+(rapidInts.includes(i)?t('整数解','Integer solutions','整数解'):t('分数解','Fractional solutions','分数解'))+'</small><strong>'+rapidNames()[rapidScopeKind(i)]+'</strong></button>').join('')+'</div><div class="controls"><button onclick="rapidPreset(0)">'+t('整数解のみ','Integers only','仅整数解')+'</button><button onclick="rapidPreset(1)">'+t('分数解のみ','Fractions only','仅分数解')+'</button><button onclick="rapidPreset(2)">'+t('全範囲','All topics','全部范围')+'</button><button class="primary" onclick="rapidBegin()" '+(!rapidScope.length?'disabled':'')+'>'+t('演習スタート','Start practice','开始练习')+' →</button></div></section>'}
 function rapidBegin(){if(!rapidScope.length)return;rapidScopeSave();rapidSetupOpen=false;tcTimedStop();drillScreen='';drill=null;home=false;
  if(!rapidBank)rapidBank=rapidPool();
  rapidState={banks:rapidBank.map((g,i)=>rapidScope.includes(i)?introShuffle(g.slice()):[]),bag:[],review:[],isReview:false,combo:0,correct:0,total:0,answered:false,p:null};
@@ -574,13 +601,13 @@ function rapidBegin(){if(!rapidScope.length)return;rapidScopeSave();rapidSetupOp
 }
 function rapidNext(){
  const d=rapidState;if(!d||(d.p&&!d.answered))return;
- d.p=rapidTake(d);d.values=['',''];d.field=0;d.answered=false;d.ok=false;d.msg='';rapidRender();
+ d.p=rapidTake(d);d.values=d.p?d.p.answer.map(()=> ''):[];d.field=0;d.answered=false;d.ok=false;d.msg='';rapidRender();
 }
-function rapidField(i){const d=rapidState;if(!d||d.answered||![0,1].includes(i))return;d.field=i;rapidRender()}
+function rapidField(i){const d=rapidState;if(!d||d.answered||!Number.isInteger(i)||i<0||i>=d.values.length)return;d.field=i;rapidRender()}
 function rapidKey(k){
  const d=rapidState;if(!d||!d.p||d.answered)return;
  if(k==='submit')return rapidCheck();
- if(k==='next')return rapidField(1-d.field);
+ if(k==='next')return rapidField((d.field+1)%d.values.length);
  let v=d.values[d.field];
  if(k==='clear')v='';
  else if(k==='back')v=v.slice(0,-1);
@@ -592,7 +619,7 @@ function rapidKey(k){
 function rapidCheck(){
  const d=rapidState;if(!d||!d.p||d.answered)return;
  const v=d.values.map(parse);
- if(v.some(a=>!a)){d.field=v[0]?1:0;d.msg=rapidT('x、y の値を入力しよう。分母は0にできません。','Enter x and y; denominators cannot be zero.','请输入 x、y 的值，分母不能为0。');return rapidRender()}
+ if(v.some(a=>!a)){d.field=v.findIndex(a=>!a);d.msg=rapidT('すべての文字の値を入力しよう。分母は0にできません。','Enter all variable values; denominators cannot be zero.','请输入所有未知数的值，分母不能为0。');return rapidRender()}
  d.answered=true;d.total++;d.ok=v.every((a,i)=>equal(a,d.p.answer[i]));d.checks=v.map((a,i)=>equal(a,d.p.answer[i]));
  if(d.ok){d.correct++;d.combo++;rapidBest=Math.max(rapidBest,d.combo);try{localStorage.setItem('twinRapidInputBest',String(rapidBest))}catch{}}
  else{d.combo=0;d.review.push({kind:rapidKind(d.p),at:d.total+2,answer:d.p.answer.map(r=>r.join('/')).join('|')})}
@@ -601,7 +628,24 @@ function rapidCheck(){
 function rapidVal(r){return drillValue(String(ratstr(r)))}
 function rapidSigned(r){return r[0]<0?'('+rapidVal(r)+')':rapidVal(r)}
 function rapidPair(v){return '<span class="mathline"><span class="x">x</span> = '+rapidVal(v[0])+'　<span class="y">y</span> = '+rapidVal(v[1])+'</span>'}
+function rapidAdvancedExplain(p){
+ const t=rapidT, line=(r,vars)=>'<div class="mathline">'+aline(r,vars)+'</div>', full=p.kind===4, vars=full?[0,1,2]:[0,1], widen=r=>full?r:[r[0],r[1],0,r[2]], rows=p.rows.map(widen);
+ const minus=(u,v,m,n)=>u.map((a,i)=>m*a-n*v[i]);
+ const result=p.answer.map((r,i)=>'<i class="'+avars[i]+'">'+avars[i]+'</i> = '+rapidVal(r)).join('　');
+ let html='<div class="rapid-explain">',pair;
+ if(full){
+  const [u,v,w]=rows, a=minus(v,u,u[0],v[0]), b=minus(w,u,u[0],w[0]);
+  html+='<strong>'+t('①を使って x を消去','Eliminate x using ①','利用①消去 x')+'</strong>'+line(a,[1,2])+line(b,[1,2]);
+  pair=[a,b];vars.splice(0,1);
+ }else{
+  html+='<strong>'+t('A=B、B=C の2本の式に分ける','Split into A=B and B=C','拆成 A=B、B=C')+'</strong>'+line(rows[0],vars)+line(rows[1],vars);pair=rows;
+ }
+ let [u,v]=pair;const j=vars[0],k=vars[1];if(!u[j])[u,v]=[v,u];
+ const r=minus(v,u,u[j],v[j]);
+ html+='<strong>'+t('加減法で '+avars[j]+' を消去','Eliminate '+avars[j],'消去 '+avars[j])+'</strong>'+line(r,[k])+'<div class="mathline"><i class="'+avars[k]+'">'+avars[k]+'</i> = '+rapidVal(p.answer[k])+'</div><small>'+t('順に代入して残りの文字を求める','Back-substitute to find the remaining variables','依次回代求其余未知数')+'</small><div class="mathline">'+result+'</div></div>';return html;
+}
 function rapidExplain(p){
+ if(p.kind>=3)return rapidAdvancedExplain(p);
  const t=rapidT,[u,v]=p.rows,j=p.j,k=1-j,vars=['x','y'],known=p.answer[k],unknown=p.answer[j],r=p.r;
  const term=(n,name)=>(n===1?'':n===-1?'−':num(n))+'<i class="'+name+'">'+name+'</i>';
  const first=p.kind===2?t('①を②に代入して整理','Substitute ① into ② and simplify','将①代入②并化简'):('①'+(p.m===1?'':'×'+p.m)+(p.s===1?' ＋ ':' − ')+'②'+(p.n===1?'':'×'+p.n));
@@ -615,17 +659,17 @@ function rapidRender(){
  $('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button><button class="active">'+t('ランダム演習・サクサク版','Random practice · Rapid','随机练习 · 快速版')+'</button>';
  if(!d.p){$('app').innerHTML='<section class="panel"><h2>'+t('全問終了！','All problems completed!','全部题目完成！')+'</h2><button class="primary" onclick="rapidStart()">'+t('再挑戦','Try again','再挑战')+'</button></section>';return}
  const p=d.p,answered=d.answered;
- const eqs='<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):eq(r,i?'②':'①')).join('')+'</div></div>';
- const fields='<div class="drill-fields rapid-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(!answered&&d.field===i?'drill-focused':'')+(answered?(d.checks[i]?' rapid-right':' rapid-wrong'):'')+'" aria-pressed="'+(d.field===i)+'" onclick="rapidField('+i+')" '+(answered?'disabled':'')+'><i class="'+['x','y'][i]+'">'+['x','y'][i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>';
+ const eqs=p.kind===3?'<div class="drill-chain mathline rapid-chain">'+p.exprs.map(polyExpr).join(' = ')+'</div>':p.kind===4?arows(p.rows,anums):'<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):eq(r,i?'②':'①')).join('')+'</div></div>';
+ const fields='<div class="drill-fields rapid-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(!answered&&d.field===i?'drill-focused':'')+(answered?(d.checks[i]?' rapid-right':' rapid-wrong'):'')+'" aria-pressed="'+(d.field===i)+'" onclick="rapidField('+i+')" '+(answered?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>';
  const keys='<div class="keypad drill-keys rapid-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="rapidKey(\''+k+'\')">'+label+'</button>').join('')+'</div>';
- $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+'<p class="muted">'+t('小さな係数でテンポよく解こう。','Solve quickly with small coefficients.','用小系数快速解题。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+rapidExplain(p)+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('x、y を選んで入力。分数は分子→分数→分母の順。','Select x or y. For fractions enter numerator, Fraction, denominator.','选择 x 或 y，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
+ $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+'<p class="muted">'+t('小さな係数でテンポよく解こう。','Solve quickly with small coefficients.','用小系数快速解题。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+rapidExplain(p)+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
 }
 const rapidOldHome=showHome,rapidOldExtras=tcHomeExtras,rapidOldLang=tcSetLang;
 showHome=function(){rapidState=null;rapidSetupOpen=false;rapidOldHome()};
 tcHomeExtras=function(){rapidOldExtras();const h=$('app').querySelector('.mission-extras');if(!h)return;let b=document.createElement('button');b.className='mission-combo rapid-entry';b.onclick=rapidStart;b.innerHTML='<span class="mission-extra-icon">⚡</span><span><strong>'+rapidT('ランダム演習・サクサク版','Random practice · Rapid','随机练习 · 快速版')+'</strong><small>'+rapidT('小さな係数・整数解と分数解 / ボタン入力','Small coefficients · integer and fractional solutions / keypad','小系数・整数解和分数解 / 按键输入')+'</small></span>';h.insertBefore(b,h.children[1]||null)};
 tcSetLang=function(v){if(!rapidState&&!rapidSetupOpen)return rapidOldLang(v);if(!['ja','en','zh'].includes(v))return;tcLang=v;tcSave();tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));if(rapidSetupOpen)rapidSetupRender();else rapidRender()};
-document.addEventListener('keydown',e=>{if(!rapidState||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select,dialog'))return;const d=rapidState;if(d.answered){if(e.key==='Enter'){e.preventDefault();rapidNext()}return}const key=/^\d$/.test(e.key)?e.key:({'-':'minus','/':'frac','Backspace':'back','Delete':'clear','ArrowRight':'next','ArrowLeft':'next','Enter':'submit'})[e.key];if(key){e.preventDefault();rapidKey(key)}},true);
-const rapidStyle=document.createElement('style');rapidStyle.textContent='.sub-step-choices{grid-template-columns:1fr 1fr}.sub-step-choices button{min-height:64px;font-size:clamp(16px,2vw,24px);white-space:nowrap}.sub-step-choices .mathline{line-height:1.3}@media(max-width:520px){.sub-step-choices{grid-template-columns:1fr}.sub-step-choices button{min-height:48px}}.rapid-fields{flex-wrap:nowrap}.rapid-fields .drill-field{min-height:74px}.rapid-fields .drill-field.rapid-right{background:#dff3e8;color:#175a43;border-color:#59b29f}.rapid-fields .drill-field.rapid-wrong{background:#fbe2dd;color:#992f2b;border-color:#d66a5c}.rapid-ok{color:#176d50}.rapid-no{color:#a33630}.rapid-feedback{margin-top:10px}.rapid-explain{display:grid;gap:4px;margin:8px 0;font-size:clamp(14px,1.6vw,20px);line-height:1.5}.rapid-explain small{font-size:12px}.rapid-next{width:100%;margin-top:5px}.rapid-grid .system{margin:12px 0}.rapid-grid .panel{min-width:0}.rapid-entry{border-color:#59b29f!important}.rapid-keys button{min-height:42px}';document.head.append(rapidStyle);
+document.addEventListener('keydown',e=>{if(!rapidState||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select,dialog'))return;const d=rapidState;if(d.answered){if(e.key==='Enter'){e.preventDefault();rapidNext()}return}const key=/^\d$/.test(e.key)?e.key:({'-':'minus','/':'frac','Backspace':'back','Delete':'clear','ArrowRight':'next','ArrowLeft':'next','Enter':'submit'})[e.key];if(key){e.preventDefault();if(e.key==='ArrowLeft')rapidField((d.field+d.values.length-1)%d.values.length);else rapidKey(key)}},true);
+const rapidStyle=document.createElement('style');rapidStyle.textContent='.sub-step-choices{grid-template-columns:1fr 1fr}.sub-step-choices button{min-height:64px;font-size:clamp(16px,2vw,24px);white-space:nowrap}.sub-step-choices .mathline{line-height:1.3}@media(max-width:520px){.sub-step-choices{grid-template-columns:1fr}.sub-step-choices button{min-height:48px}}.rapid-fields{flex-wrap:wrap}.rapid-fields .drill-field{flex:1 1 28%;min-width:0}.rapid-chain{white-space:normal;line-height:1.7;overflow-wrap:anywhere;margin:16px 0}.rapid-grid .asystem{margin:12px 0}.rapid-fields .drill-field{min-height:74px}.rapid-fields .drill-field.rapid-right{background:#dff3e8;color:#175a43;border-color:#59b29f}.rapid-fields .drill-field.rapid-wrong{background:#fbe2dd;color:#992f2b;border-color:#d66a5c}.rapid-ok{color:#176d50}.rapid-no{color:#a33630}.rapid-feedback{margin-top:10px}.rapid-explain{display:grid;gap:4px;margin:8px 0;font-size:clamp(14px,1.6vw,20px);line-height:1.5}.rapid-explain small{font-size:12px}.rapid-next{width:100%;margin-top:5px}.rapid-grid .system{margin:12px 0}.rapid-grid .panel{min-width:0}.rapid-entry{border-color:#59b29f!important}.rapid-keys button{min-height:42px}';document.head.append(rapidStyle);
 
 TC_DICT.push(['②の y に①の右辺を代入','Substitute the right side of ① for y in ②','将①的右边代入②中的 y'],['分配法則でかっこを外す','Expand using the distributive property','使用分配律去括号'],['同類項をまとめる','Collect like terms','合并同类项'],['値を確定','Value confirmed','确定数值']);
 tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));
