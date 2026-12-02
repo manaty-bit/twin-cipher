@@ -158,7 +158,7 @@ body>header small{line-height:1.35}
 body>header h1{font-size:clamp(25px,2.65vw,35px);line-height:1.12;margin:3px 0}
 @media(max-width:600px){body>header{gap:7px;padding-inline:12px}body>header>div:first-child{padding-left:43px}body>header .ml-portal-link{min-width:35px;min-height:32px}body>header .ml-brand-symbol{width:34px;height:22px}body>header h1{font-size:25px}body>header #stats{padding:6px 11px;font-size:12px;margin-left:auto}}
 @media(min-width:601px) and (max-height:790px){body>header h1{font-size:28px}}
-</style><header><div><small><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="./assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a>MANATY LAB / ML-09</small><h1 role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">TWIN CIPHER</h1><small>数式を操り、謎を解き明かせ。</small></div><div id="stats"></div></header><main><div class="missionbanner"><svg class="bot" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 11V5" stroke="#6655c8" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="5" r="4" fill="#f4b950"/><rect x="5" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="47" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="10" y="12" width="40" height="34" rx="12" fill="#a89af5" stroke="#6655c8" stroke-width="2"/><rect x="16" y="19" width="28" height="20" rx="8" fill="#fff"/><circle cx="23" cy="27" r="3" fill="#5144a9"/><circle cx="37" cy="27" r="3" fill="#5144a9"/><path d="M25 33 Q30 37 35 33" fill="none" stroke="#5144a9" stroke-width="2" stroke-linecap="round"/><path d="M23 46 L19 53 H41 L37 46" fill="#7d6cde"/></svg><div><b>暗号パズル研究所へようこそ！</b><br>2つの式を使って、x と y のひみつを見つけよう。</div></div><nav id="nav"></nav><div id="app"></div></main><footer>PLAY. LEARN. DISCOVER. · VERSION 1.7 RC · PUZZLE LAB · 端末内保存のみ<br>© 2026 MANATY LAB. All rights reserved.　<a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">共通利用条件・著作権</a>　<a href="FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a>　<button type="button" onclick="clearLearningRecord()" class="record-clear">学習記録を削除</button></footer><script>
+</style><header><div><small><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="./assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a>MANATY LAB / ML-09</small><h1 role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">TWIN CIPHER</h1><small>数式を操り、謎を解き明かせ。</small></div><div id="stats"></div></header><main><div class="missionbanner"><svg class="bot" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 11V5" stroke="#6655c8" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="5" r="4" fill="#f4b950"/><rect x="5" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="47" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="10" y="12" width="40" height="34" rx="12" fill="#a89af5" stroke="#6655c8" stroke-width="2"/><rect x="16" y="19" width="28" height="20" rx="8" fill="#fff"/><circle cx="23" cy="27" r="3" fill="#5144a9"/><circle cx="37" cy="27" r="3" fill="#5144a9"/><path d="M25 33 Q30 37 35 33" fill="none" stroke="#5144a9" stroke-width="2" stroke-linecap="round"/><path d="M23 46 L19 53 H41 L37 46" fill="#7d6cde"/></svg><div><b>暗号パズル研究所へようこそ！</b><br>2つの式を使って、x と y のひみつを見つけよう。</div></div><nav id="nav"></nav><div id="app"></div></main><footer>PLAY. LEARN. DISCOVER. · VERSION 1.8 RC · PUZZLE LAB · 端末内保存のみ<br>© 2026 MANATY LAB. All rights reserved.　<a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">共通利用条件・著作権</a>　<a href="FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a>　<button type="button" onclick="clearLearningRecord()" class="record-clear">学習記録を削除</button></footer><script>
 'use strict';const $=id=>document.getElementById(id);const names=['条件の探索','加減法','係数をそろえる','代入法','負の数・いろいろな係数','分数解','総合チャレンジ','A=B=C型','3元1次連立方程式','比の性質と連立方程式'];const stageOrder=[0,1,2,3,4,5,9,7,8];const stageNum=i=>String(stageOrder.indexOf(i)).padStart(2,'0');const nextStage=i=>stageOrder[stageOrder.indexOf(i)+1];let stage=0,P,rows,rowLabels,history,phase,feedback='',bad=false,first=true,seen=new Set(),completed=0,selected=0,second=false,found=new Set(),usedHint=false,miss=0,abcPairs=[],xyzBuilt=[],xyzChoice=null;try{completed=Number(localStorage.getItem('twinCompleted'))||0}catch{};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const R=(n,d=1)=>{if(!d)throw Error('zero');if(d<0){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]};const add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);const mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]);const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1];function parse(s){s=s.trim().replace(/−/g,'-');if(!/^[+-]?(?:\d{1,5}(?:\.\d{1,5})?|\d{1,5}\/[+-]?\d{1,5})$/.test(s))return null;try{if(s.includes('/'))return R(...s.split('/').map(Number));if(s.includes('.')){let d=10**s.split('.')[1].length;return R(Math.round(Number(s)*d),d)}return R(Number(s))}catch{return null}}
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const nz=()=>{let n=0;while(!n)n=ri(-5,5);return n};function generate(s){for(let k=0;k<2000;k++){let level=s===6?ri(1,5):s;let x=ri(level===0?1:-8,8),y=ri(level===0?1:-8,8),a,b,d,e; if(level===0){if(x+y<5)continue;a=b=e=1;d=ri(2,4)}else if(level===1){a=nz();b=nz();d=nz();e=b*(Math.random()<.5?1:-1)}else if(level===3){a=-nz();b=1;d=nz();e=nz()}else{let lim=level>=4?12:6; a=ri(-lim,lim);b=ri(-lim,lim);d=ri(-lim,lim);e=ri(-lim,lim);if(!a||!b||!d||!e||Math.abs(a)===Math.abs(d)||Math.abs(b)===Math.abs(e))continue}if(a*e-b*d===0)continue;if(level===4){x=-ri(1,9);y=ri(-9,9)}if(level===5){let den=ri(2,5);let xn=ri(-9,9),yn=ri(-9,9);if(xn%den===0&&yn%den===0)continue;x=xn/den;y=yn/den;a*=den;b*=den;d*=den;e*=den;var c=a/den*xn+b/den*yn,f=d/den*xn+e/den*yn;var xr=R(xn,den),yr=R(yn,den)}else{var c=a*x+b*y,f=d*x+e*y;var xr=R(x),yr=R(y)}let q=[[a,b,c],[d,e,f]],key=q.flat().join(',');if(seen.has(key))continue;seen.add(key);return {q,x:ratstr(xr),y:ratstr(yr),level}}seen.clear();return generate(s)}
@@ -479,7 +479,7 @@ function drillMake(k){if(k===9){const p=ratioSample();return {k,p:{...p,q:p.rows
 function drillNext(){
  if(!drill||(!drill.solved&&drill.item))return;
  if(!drill.bag.length)drill.bag=introShuffle(drill.scope.slice());
- let k=drill.bag.pop();drill.item=drillMake(k);drill.values=drill.item.answer.map(()=> '');drill.field=0;drill.solved=false;drill.msg='';drill.bad=false;drillRender()
+ let k=drill.bag.pop();drill.item=drillMake(k);drill.example=null;drill.hintOpen=false;drill.values=drill.item.answer.map(()=> '');drill.field=0;drill.solved=false;drill.msg='';drill.bad=false;drillRender()
 }
 function drillBegin(){if(!drillScope.length)return;drillSave();drillScreen='play';drill={scope:drillScope.slice(),bag:[],item:null,combo:0,best:0,solvedCount:0,miss:0};drillNext()}
 function drillField(i){if(!drill||drill.solved||i<0||i>=drill.values.length)return;drill.field=i;drillRender()}
@@ -513,7 +513,7 @@ function drillRender(){
  const t=drillT;$('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button><button class="active">'+t('ランダム演習','Random practice','随机练习')+'</button>';
  if(drillScreen==='setup'){$('app').innerHTML='<section class="panel drill-setup"><div class="tag">COMBO PRACTICE</div><h2>'+t('出題範囲を選ぼう','Choose your problem range','选择出题范围')+'</h2><p>'+t('時間制限なし。正答を重ねてコンボを伸ばそう。学習済みの範囲を選んで始めよう。','No time limit. Build a combo within your chosen range.','不限时，在所选范围内累积连击。')+'</p>'+drillRangeUI()+'<div class="drill-scopes">'+drillKinds.map(i=>'<button aria-pressed="'+drillScope.includes(i)+'" class="'+(drillScope.includes(i)?'drill-selected':'')+'" onclick="drillScopeToggle('+i+')"><span>'+(drillScope.includes(i)?'✓':'＋')+'</span><small>STAGE '+stageNum(i)+'</small><strong>'+drillName(i)+'</strong></button>').join('')+'</div><div class="controls"><button onclick="drillScopeAll(false)">'+t('基本＋分数解','Core + fractional solutions','基础＋分数解')+'</button><button onclick="drillScopeAll(true)">'+t('全範囲','All topics','全部范围')+'</button><button class="primary" onclick="drillBegin()" '+(!drillScope.length?'disabled':'')+'>'+t('演習スタート','Start practice','开始练习')+' →</button></div><p class="muted">'+t('分数解を選ぶと、少なくとも1つの文字が分数になる問題が登場します。','Fractional solutions include at least one non-integer value.','分数解关卡至少有一个未知数的解为非整数。')+'</p></section>';return}
  const d=drill;if(!d)return;const a=d.item;
- $('app').innerHTML='<div class="grid drill-grid"><section class="panel"><div class="tag">COMBO PRACTICE / STAGE '+stageNum(a.k)+'</div><h2>'+drillName(a.k)+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+drillBest+'</strong></div><div><small>'+t('クリア','Solved','已解')+'</small><strong>'+d.solvedCount+'</strong></div></div>'+drillEquation(a)+(d.solved&&a.k===9?ratioExplain(a.p):d.solved&&a.p.coefficientForm?rapidCoefficientExplain({...a.p,rows:a.p.q}):'')+'<p class="muted">'+t('ノートで自由に計算し、右側に答えを入力しよう。','Solve on paper, then enter your answers.','在草稿纸上计算，再输入答案。')+'</p><button onclick="drillSetup()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><div class="tag">ANSWER</div><h2>'+t('すべての文字の値を求めよう','Find all variable values','求所有未知数的值')+'</h2><div class="drill-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(d.field===i&&!d.solved?'drill-focused':'')+'" aria-pressed="'+(d.field===i)+'" onclick="drillField('+i+')" '+(d.solved?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>'+ (d.solved?'<div class="drill-success">✓ '+t('クリア！','Solved!','解答正确！')+'</div><button class="primary intro-next" onclick="drillNext()">'+t('次の問題','Next problem','下一题')+' →</button>':'<div class="keypad drill-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="drillKey(\''+k+'\')">'+label+'</button>').join('')+'</div>')+'<div role="status" class="drill-msg '+(d.bad?'drill-error':'')+'">'+(d.msg||t('入力する文字を選んでから数字ボタンを押そう。','Select a variable, then use the number buttons.','选择未知数后点击数字键。'))+'</div></section></div>'
+ $('app').innerHTML='<div class="grid drill-grid"><section class="panel"><div class="tag">COMBO PRACTICE / STAGE '+stageNum(a.k)+'</div><h2>'+drillName(a.k)+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+drillBest+'</strong></div><div><small>'+t('クリア','Solved','已解')+'</small><strong>'+d.solvedCount+'</strong></div></div>'+drillEquation(a)+(!d.solved?workedHintPanel(d,false):'')+(d.solved&&a.k===9?ratioExplain(a.p):d.solved&&a.p.coefficientForm?rapidCoefficientExplain({...a.p,rows:a.p.q}):'')+'<p class="muted">'+t('ノートで自由に計算し、右側に答えを入力しよう。','Solve on paper, then enter your answers.','在草稿纸上计算，再输入答案。')+'</p><button onclick="drillSetup()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><div class="tag">ANSWER</div><h2>'+t('すべての文字の値を求めよう','Find all variable values','求所有未知数的值')+'</h2><div class="drill-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(d.field===i&&!d.solved?'drill-focused':'')+'" aria-pressed="'+(d.field===i)+'" onclick="drillField('+i+')" '+(d.solved?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>'+ (d.solved?'<div class="drill-success">✓ '+t('クリア！','Solved!','解答正确！')+'</div><button class="primary intro-next" onclick="drillNext()">'+t('次の問題','Next problem','下一题')+' →</button>':'<div class="keypad drill-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="drillKey(\''+k+'\')">'+label+'</button>').join('')+'</div>')+'<div role="status" class="drill-msg '+(d.bad?'drill-error':'')+'">'+(d.msg||t('入力する文字を選んでから数字ボタンを押そう。','Select a variable, then use the number buttons.','选择未知数后点击数字键。'))+'</div></section></div>'
 }
 const drillHome=showHome,drillHomeExtra=tcHomeExtras,drillLang=tcSetLang;
 showHome=function(){drillScreen='';drill=null;drillHome()};
@@ -642,7 +642,7 @@ function rapidBegin(){if(!rapidScope.length)return;rapidScopeSave();rapidSetupOp
 }
 function rapidNext(){
  const d=rapidState;if(!d||(d.p&&!d.answered))return;
- d.p=rapidTake(d);if(d.p){const roll=Math.random();d.p={...d.p,coefficientForm:d.p.kind<2?(roll<.05?'fraction':roll<.10?'decimal':'integer'):'integer'};}d.values=d.p?d.p.answer.map(()=> ''):[];d.field=0;d.answered=false;d.ok=false;d.msg='';rapidRender();
+ d.example=null;d.hintOpen=false;d.p=rapidTake(d);if(d.p){const roll=Math.random();d.p={...d.p,coefficientForm:d.p.kind<2?(roll<.05?'fraction':roll<.10?'decimal':'integer'):'integer'};}d.values=d.p?d.p.answer.map(()=> ''):[];d.field=0;d.answered=false;d.ok=false;d.msg='';rapidRender();
 }
 function rapidField(i){const d=rapidState;if(!d||d.answered||!Number.isInteger(i)||i<0||i>=d.values.length)return;d.field=i;rapidRender()}
 function rapidKey(k){
@@ -713,7 +713,7 @@ function rapidRender(){
  const eqs=p.kind>=5?ratioSystem(p):p.kind===3?'<div class="drill-chain mathline rapid-chain">'+p.exprs.map((r,i)=>'<span class="rapid-chain-part">'+(i?'<span class="rapid-equals">=</span> ':'')+aexpr(r,[0,1],r[2])+'</span>').join(' ')+'</div>':p.kind===4?arows(p.rows,anums):'<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):rapidCoefficientRow(p,r,i)).join('')+'</div></div>';
  const fields='<div class="drill-fields rapid-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(!answered&&d.field===i?'drill-focused':'')+(answered?(d.checks[i]?' rapid-right':' rapid-wrong'):'')+'" aria-pressed="'+(d.field===i)+'" onclick="rapidField('+i+')" '+(answered?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>';
  const keys='<div class="keypad drill-keys rapid-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="rapidKey(\''+k+'\')">'+label+'</button>').join('')+'</div>';
- $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+'<p class="muted">'+t('解き方を考え、ノートで途中式を書こう。','Choose a method and write your working.','选择解法并写出解题步骤。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+rapidCoefficientExplain(p)+rapidExplain(p)+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
+ $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+(!answered?workedHintPanel(d,true):'')+'<p class="muted">'+t('解き方を考え、ノートで途中式を書こう。','Choose a method and write your working.','选择解法并写出解题步骤。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+rapidCoefficientExplain(p)+rapidExplain(p)+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
 }
 const rapidOldHome=showHome,rapidOldExtras=tcHomeExtras,rapidOldLang=tcSetLang;
 showHome=function(){rapidState=null;rapidSetupOpen=false;rapidOldHome()};
@@ -769,6 +769,146 @@ rapidLayoutStyle.textContent=`
 @media(min-width:900px) and (max-height:800px){.rapid-setup.drill-setup{padding:16px 22px}.rapid-setup .rapid-intro{margin-bottom:10px}.rapid-scope-group{padding:10px}.rapid-setup .rapid-scope-group .drill-scopes button{min-height:60px;padding:8px}.rapid-setup .rapid-actions{margin-top:12px}}
 @media(max-width:760px){.rapid-scope-groups{grid-template-columns:1fr;gap:10px}.rapid-scope-group{padding:10px}.rapid-setup .rapid-scope-group .drill-scopes button{min-height:58px}.rapid-setup .rapid-actions .primary{width:100%;margin:0}.rapid-presets{width:100%}.rapid-presets button{flex:1 1 auto}}
 `;document.head.append(rapidLayoutStyle);
+
+
+/* Worked examples: separate from the active question and its scoring. */
+function hintAnswerKey(a){return a.map(r=>r.join('/')).join('|')}
+function hintForm(p){return p.coefficientForm||'integer'}
+function hintDifferent(a,b){return hintAnswerKey(a)!==hintAnswerKey(b)}
+function hintAllDifferent(a,b){return a.length===b.length&&a.every((r,i)=>!equal(r,b[i]))}
+function hintSelectRapid(p){
+ const bank=rapidBank||rapidPool(),list=bank[rapidKind(p)],same=q=>q.kind===p.kind&&q.key!==p.key&&hintDifferent(q.answer,p.answer);
+ let q=null,fallback=null;
+ for(let i=0;i<160&&list.length;i++){const x=list[ri(0,list.length-1)];if(!same(x))continue;fallback=x;if(hintAllDifferent(x.answer,p.answer)){q=x;break}}
+ q=q||fallback||list.find(same);
+ if(!q)return null;
+ return {...q,coefficientForm:hintForm(p)};
+}
+function hintSelectDrill(a){
+ let fallback=null;
+ for(let i=0;i<100;i++){
+  const q=a.k===9?(()=>{const p=ratioSample([a.p.kind-5+(a.answer.some(v=>v[1]!==1)?3:0)]);return {k:a.k,p:{...p,q:p.rows},answer:p.answer}})():drillMake(a.k);
+  if(!hintDifferent(q.answer,a.answer)||hintForm(q.p)!==hintForm(a.p))continue;
+  fallback=q;if(hintAllDifferent(q.answer,a.answer))return q;
+ }
+ return fallback;
+}
+function hintModel(q,isRapid){
+ const p=isRapid?q:q.p,k=isRapid?p.kind:q.k;
+ let rows,kind;
+ if(isRapid){rows=p.rows.map(r=>r.slice());kind=k>=5?'ratio':k===4?'three':k===3?'chain':k===2?'substitution':'elimination'}
+ else{kind=k===9?'ratio':k===8?'three':k===7?'chain':k===3?'substitution':'elimination';rows=(k===8?p.orig:k===7?p.rs.slice(0,2).map(r=>[r[0],r[1],r[3]]):p.q).map(r=>r.slice())}
+ return {kind,rows,answer:q.answer,original:p};
+}
+function hintRapidEquation(p){
+ if(p.kind>=5)return ratioSystem(p);
+ if(p.kind===4)return arows(p.rows,anums);
+ if(p.kind===3)return '<div class="drill-chain mathline rapid-chain">'+p.exprs.map(r=>aexpr(r,[0,1],r[2])).join(' = ')+'</div>';
+ return '<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):rapidCoefficientRow(p,r,i)).join('')+'</div></div>';
+}
+function hintRow(r,vars){
+ const terms=vars.map((j,i)=>[j,r[i]]).filter(x=>x[1]);let str='';
+ for(const [j,n] of terms)str+=(n<0?'−':str?' + ':'')+(Math.abs(n)===1?'':Math.abs(n))+'<i class="'+avars[j]+'">'+avars[j]+'</i>';
+ return (str||'0')+' = '+num(r.at(-1));
+}
+function hintLine(html){return '<div class="mathline hint-math">'+html+'</div>'}
+function hintValue(j,r){return '<i class="'+avars[j]+'">'+avars[j]+'</i> = '+rapidVal(r)}
+function hintStep(title,body){return '<section class="worked-step"><strong>'+title+'</strong>'+body+'</section>'}
+function hintEliminate(u,v,j){
+ if(!u[j]||!v[j])throw Error('zero pivot');
+ const g=gcd(u[j],v[j]),m=Math.abs(v[j])/g,n=Math.abs(u[j])/g,sign=u[j]*v[j]>0?-1:1;
+ return {m,n,sign,r:u.map((a,i)=>m*a+sign*n*v[i])};
+}
+function hintOpText(labelA,labelB,op){return labelA+(op.m===1?'':' × '+op.m)+(op.sign===1?' ＋ ':' − ')+labelB+(op.n===1?'':' × '+op.n)}
+function hintChoosePivot(rows){
+ let best=null;
+ for(let j=0;j<rows[0].length-1;j++){
+  if(rows[0][j]&&rows[1][j]){let op=hintEliminate(rows[0],rows[1],j),cost=op.m+op.n;if(!best||cost<best.cost)best={j,op,cost}}
+ }
+ return best;
+}
+function hintBack(row,vars,target,answer){
+ const at=vars.indexOf(target),a=row[at];if(!a)throw Error('missing target');
+ const left=(a===1?'':a===-1?'−':num(a))+'<i class="'+avars[target]+'">'+avars[target]+'</i>';
+ let expr=num(row.at(-1)),rhs=R(row.at(-1));
+ for(let i=0;i<vars.length;i++){if(i===at||!row[i])continue;const c=row[i],val=answer[vars[i]];expr+=(c>0?' − ':' + ')+Math.abs(c)+' × '+rapidSigned(val);rhs=add(rhs,mul(R(-c),val));}
+ let body=hintLine(left+' = '+expr);
+ if(expr!==num(row.at(-1)))body+=hintLine(left+' = '+rapidVal(rhs));
+ const value=R(rhs[0],rhs[1]*a);
+ if(!equal(value,answer[target]))throw Error('inconsistent example');
+ if(a!==1)body+=hintLine(hintValue(target,value));
+ return body;
+}
+function hintSolveTwo(rows,vars,answer,labels=['①','②']){
+ const t=tcT;let body='',known,unknown,source;
+ const single=rows.findIndex(r=>r.slice(0,-1).filter(Boolean).length===1);
+ if(single>=0){const row=rows[single],j=row.slice(0,-1).findIndex(Boolean);known=vars[j];unknown=vars[1-j];source=rows[1-single];body+=hintStep(t('文字が1種類の式を解く','Solve the one-variable equation','解只含一个未知数的方程'),hintLine(hintRow(row,vars))+hintLine(hintValue(known,R(row.at(-1),row[j]))));}
+ else{const pivot=hintChoosePivot(rows);if(!pivot)throw Error('no pivot');let j=pivot.j,op=pivot.op,k=1-j;known=vars[k];unknown=vars[j];source=rows.slice().sort((a,b)=>Math.abs(a[j])-Math.abs(b[j]))[0];
+ const scaled=op.m!==1||op.n!==1?hintLine(hintRow(rows[0].map(a=>a*op.m),vars))+hintLine(hintRow(rows[1].map(a=>a*op.n),vars)):'';
+ body+=hintStep(t('係数をそろえ、加減法で '+avars[unknown]+' を消去','Eliminate '+avars[unknown]+' by addition or subtraction','用加减法消去 '+avars[unknown]),hintLine(hintOpText(labels[0],labels[1],op))+scaled+hintLine(hintRow(op.r,vars))+hintLine(hintValue(known,R(op.r.at(-1),op.r[k]))));}
+ body+=hintStep(t('求めた値を代入する','Substitute the known value','代入已知值'),hintLine(hintRow(source,vars))+hintBack(source,vars,unknown,answer));
+ return body;
+}
+function hintWorkedSolution(model){
+ const t=tcT,{kind,rows,answer,original}=model;let html='';
+ if(['fraction','decimal'].includes(hintForm(original)))html+=hintStep(t('整数係数に直す','Clear fractional or decimal coefficients','化为整数系数'),rapidCoefficientExplain({...original,rows}));
+ if(kind==='ratio'){
+  html+=hintStep(t('比の性質を使って方程式に直す','Convert ratios into equations','利用比例性质化为方程'),hintLine('<i>a</i> : <i>b</i> = <i>c</i> : <i>d</i>　⇒　<i>ad</i> = <i>bc</i>')+original.ratios.map((r,i)=>r?hintLine(anums[i]+'　'+ratioProduct(r))+hintLine(hintRow(rows[i],[0,1])):hintLine(anums[i]+'　'+hintRow(rows[i],[0,1]))).join(''));
+  html+=hintSolveTwo(rows,[0,1],answer);
+ }else if(kind==='chain'){
+  html+=hintStep(t('A=B と B=C の2本の式に分ける','Split into A=B and B=C','拆成 A=B 与 B=C 两个方程'),rows.map((r,i)=>hintLine(anums[i]+'　'+hintRow(r,[0,1]))).join(''));
+  html+=hintSolveTwo(rows,[0,1],answer);
+ }else if(kind==='three'){
+  let j=0,pivot=rows.findIndex(r=>r[j]);if(pivot<0)throw Error('no x pivot');const base=rows[pivot],remaining=[1,2],reduced=[];let body='';
+  for(let i=0;i<3;i++){if(i===pivot)continue;let r=rows[i],op=r[j]?hintEliminate(base,r,j):null;if(op){body+=hintLine(hintOpText(anums[pivot],anums[i],op));r=op.r}else body+=hintLine(anums[i]+'　'+t('そのまま使う','Use as is','直接使用'));
+   const q=[r[1],r[2],r[3]];reduced.push(q);body+=hintLine(anums[reduced.length+2]+'　'+hintRow(q,remaining));}
+  html+=hintStep(t('3本の式から x を消去する','Eliminate x from the three equations','从三个方程中消去 x'),body);
+  html+=hintSolveTwo(reduced,remaining,answer,['④','⑤']);
+  html+=hintStep(t('最後に x を求める','Find x by back-substitution','最后回代求 x'),hintLine(hintRow(base,[0,1,2]))+hintBack(base,[0,1,2],0,answer));
+ }else if(kind==='substitution'){
+  const [u,v]=rows;
+  if(u[1]!==1)throw Error('unexpected substitution form');
+  const r=[v[0]-v[1]*u[0],0,v[2]-v[1]*u[2]];
+  html+=hintStep(t('①を②に代入し、かっこを外す','Substitute ① into ② and expand','将①代入②并展开'),hintLine(subBracket(u,v))+hintLine(subExpanded(v[0],-v[1]*u[0],v[1]*u[2],v[2]))+hintLine(hintRow(r,[0,1]))+hintLine(hintValue(0,R(r[2],r[0]))));
+  html+=hintStep(t('x の値を①に代入する','Substitute x into ①','将 x 代入①'),hintBack(u,[0,1],1,answer));
+ }else html+=hintSolveTwo(rows,[0,1],answer);
+ return html+hintStep(t('解','Solution','解'),hintLine(answer.map((v,j)=>hintValue(j,v)).join('　')));
+}
+function workedHintPanel(d,isRapid){
+ const t=tcT,mode=isRapid?'rapid':'drill';
+ let html='<button class="worked-hint-toggle" aria-expanded="'+!!d.hintOpen+'" onclick="workedHintToggle(\''+mode+'\')"><span aria-hidden="true">?</span>'+ (d.hintOpen?t('類題を閉じる','Close example','关闭例题'):t('ヒント：類題の解き方を見る','Hint: see a worked example','提示：查看类似例题'))+'</button>';
+ if(!d.hintOpen)return html;
+ const head='<div class="worked-hint-head"><strong>'+t('類題で解き方を確認','Learn from a similar problem','通过类似例题学习')+'</strong><small>'+t('今の問題とは別の問題です。解き方を参考にしよう。','This is a different problem. Use its method for yours.','这是另一道题。参考它的解法。')+'</small></div>';
+ if(!d.example)return html+'<aside class="worked-hint">'+head+'<p>'+t('類題を用意できませんでした。','A similar example was not available.','未能生成类似例题。')+'</p></aside>';
+ try{
+  const model=hintModel(d.example,isRapid);
+  return html+'<aside class="worked-hint">'+head+'<div class="worked-example-equation">'+(isRapid?hintRapidEquation(d.example):drillEquation(d.example))+'</div><div class="worked-steps">'+hintWorkedSolution(model)+'</div><button class="worked-return" onclick="workedHintToggle(\''+mode+'\')">'+t('類題を閉じて自分で解く','Close and solve on your own','关闭例题并独立解题')+'</button></aside>';
+ }catch(e){return html+'<aside class="worked-hint">'+head+'<p>'+t('解説を表示できませんでした。','Unable to show the explanation.','无法显示解析。')+'</p></aside>';}
+}
+function workedHintToggle(mode){
+ const isRapid=mode==='rapid',d=isRapid?rapidState:drill;
+ if(!d||(isRapid?d.answered||!d.p:d.solved||!d.item))return;
+ d.hintOpen=!d.hintOpen;
+ if(d.hintOpen&&!d.example)d.example=isRapid?hintSelectRapid(d.p):hintSelectDrill(d.item);
+ if(isRapid)rapidRender();else drillRender();
+}
+const workedHintStyle=document.createElement('style');
+workedHintStyle.textContent=`
+.worked-hint-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:12px 0 8px;padding:10px 12px;background:#fff8e7;color:#755018;border:1.5px solid #d6ad57;border-radius:11px;box-shadow:none;font-size:clamp(14px,1.25vw,17px);line-height:1.4;min-height:48px}
+.worked-hint-toggle span{display:inline-grid;place-items:center;background:#f2d68d;color:#654613;border-radius:50%;width:24px;height:24px;flex:none;font-weight:800}
+.worked-hint{padding:14px;border:1.5px solid #d9c89c;border-radius:13px;background:#fffcf3;max-height:470px;overflow:auto;overscroll-behavior:contain;color:#25334f}
+.worked-hint-head{display:grid;gap:5px;padding-bottom:10px;border-bottom:1px solid #e7d9b5}
+.worked-hint-head strong{font-size:19px;color:#755018}.worked-hint-head small{font-size:13px;line-height:1.5;color:#65583b}
+.worked-example-equation{margin:10px 0;overflow-x:auto}
+.worked-example-equation .system,.worked-example-equation .asystem{margin:6px 0;font-size:clamp(18px,2vw,26px)}
+.worked-steps{display:grid;gap:10px}
+.worked-step{background:#fff;border:1px solid #e9e0ca;border-radius:9px;padding:10px;min-width:0}
+.worked-step>strong{display:block;font-size:14px;color:#655022;line-height:1.45;margin-bottom:4px}
+.worked-step .hint-math{font-family:TwinCM,serif;font-weight:700;font-size:clamp(17px,1.55vw,23px);line-height:1.6;overflow-x:auto;padding:2px 0;white-space:nowrap}
+.worked-step .hint-math i{font-style:italic}
+.worked-return{width:100%;margin-top:10px;min-height:44px;color:#755018}
+@media(max-width:760px){.worked-hint{max-height:50vh;padding:10px}.worked-step .hint-math{font-size:18px}.worked-hint-head strong{font-size:17px}}
+`;document.head.append(workedHintStyle);
 
 TC_DICT.push(['②の y に①の右辺を代入','Substitute the right side of ① for y in ②','将①的右边代入②中的 y'],['分配法則でかっこを外す','Expand using the distributive property','使用分配律去括号'],['同類項をまとめる','Collect like terms','合并同类项'],['値を確定','Value confirmed','确定数值']);
 tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));
