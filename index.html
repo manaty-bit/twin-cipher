@@ -713,7 +713,7 @@ function rapidRender(){
  const eqs=p.kind>=5?ratioSystem(p):p.kind===3?'<div class="drill-chain mathline rapid-chain">'+p.exprs.map((r,i)=>'<span class="rapid-chain-part">'+(i?'<span class="rapid-equals">=</span> ':'')+aexpr(r,[0,1],r[2])+'</span>').join(' ')+'</div>':p.kind===4?arows(p.rows,anums):'<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):rapidCoefficientRow(p,r,i)).join('')+'</div></div>';
  const fields='<div class="drill-fields rapid-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(!answered&&d.field===i?'drill-focused':'')+(answered?(d.checks[i]?' rapid-right':' rapid-wrong'):'')+'" aria-pressed="'+(d.field===i)+'" onclick="rapidField('+i+')" '+(answered?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>';
  const keys='<div class="keypad drill-keys rapid-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="rapidKey(\''+k+'\')">'+label+'</button>').join('')+'</div>';
- $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+(!answered?workedHintPanel(d,true):'')+'<p class="muted">'+t('解き方を考え、ノートで途中式を書こう。','Choose a method and write your working.','选择解法并写出解题步骤。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+ '<div class="worked-answer-steps">'+hintWorkedSolution(hintModel(p,true))+'</div>'+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
+ $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+(!answered?workedHintPanel(d,true):'')+'<p class="muted">'+t('解き方を考え、ノートで途中式を書こう。','Choose a method and write your working.','选择解法并写出解题步骤。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+ '<div class="worked-answer-steps">'+rapidTeachingSteps(p).join('')+'</div>'+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
 }
 const rapidOldHome=showHome,rapidOldExtras=tcHomeExtras,rapidOldLang=tcSetLang;
 showHome=function(){rapidState=null;rapidSetupOpen=false;rapidOldHome()};
@@ -875,6 +875,7 @@ function hintWorkedSolution(model){
  return html+hintStep(t('解','Solution','解'),hintLine(answer.map((v,j)=>hintValue(j,v)).join('　')));
 }
 function workedHintPanel(d,isRapid){
+ if(isRapid)return rapidTeachingPanel(d);
  const t=tcT,mode=isRapid?'rapid':'drill';
  let html='<button class="worked-hint-toggle" aria-expanded="'+!!d.hintOpen+'" onclick="workedHintToggle(\''+mode+'\')"><span aria-hidden="true">?</span>'+ (d.hintOpen?t('類題を閉じる','Close example','关闭例题'):t('ヒント：類題の解き方を見る','Hint: see a worked example','提示：查看类似例题'))+'</button>';
  if(!d.hintOpen)return html;
@@ -892,9 +893,229 @@ function workedHintToggle(mode){
  if(d.hintOpen&&!d.example)d.example=isRapid?hintSelectRapid(d.p):hintSelectDrill(d.item);
  if(isRapid)rapidRender();else drillRender();
 }
+function curatedRapidExamples(p){
+ const frac=p.answer.some(r=>r[1]!==1),kind=p.kind>=5?5:p.kind;
+ const data={
+  0: frac?[
+   [[[1,1],[1,-1]],[[3,2],[1,2]]],
+   [[[2,1],[2,-1]],[[5,4],[3,2]]],
+   [[[1,2],[1,-2]],[[3,1],[-1,2]]]
+  ]:[
+   [[[2,1],[1,-1]],[2,3]],
+   [[[1,2],[1,-1]],[4,-1]],
+   [[[2,3],[2,1]],[2,-1]]
+  ],
+  1: frac?[
+   [[[1,2],[2,1]],[[1,3],[1,3]]],
+   [[[2,1],[1,2]],[[2,3],[-1,3]]],
+   [[[1,-2],[2,-1]],[[1,3],[2,3]]]
+  ]:[
+   [[[1,2],[3,-1]],[2,3]],
+   [[[2,1],[1,3]],[-1,2]],
+   [[[1,-2],[2,3]],[3,1]]
+  ],
+  2: frac?[
+   [[[-1,1],[1,2]],[[1,3],[1,3]]],
+   [[[1,1],[1,-3]],[[1,2],[1,2]]],
+   [[[2,1],[1,2]],[[2,3],[-1,3]]]
+  ]:[
+   [[[-2,1],[1,2]],[2,3]],
+   [[[1,1],[2,-3]],[-1,2]],
+   [[[-1,1],[3,-2]],[3,-2]]
+  ],
+  3: frac?[
+   [[[2,1],[1,2],[-1,1]],[[1,3],[1,3]]],
+   [[[1,2],[-1,1],[1,-1]],[[1,2],[1,1]]],
+   [[[2,-1],[1,1],[-1,1]],[[1,1],[1,2]]]
+  ]:[
+   [[[2,1],[1,-1],[-1,2]],[2,1]],
+   [[[1,1],[-1,1],[1,-1]],[-1,2]],
+   [[[1,0],[0,1],[-1,-1]],[3,-1]]
+  ],
+  4: frac?[
+   [[[1,1,0],[1,0,1],[0,1,1]],[[1,2],[1,2],[1,2]]],
+   [[[1,1,1],[1,-1,1],[1,1,-1]],[[1,1],[1,2],[-1,2]]],
+   [[[1,1,0],[1,0,1],[0,1,1]],[[-1,2],[3,2],[1,2]]]
+  ]:[
+   [[[1,1,0],[1,0,1],[0,1,1]],[1,2,3]],
+   [[[1,1,1],[1,-1,1],[1,1,-1]],[2,-1,1]],
+   [[[1,1,1],[1,-1,0],[0,1,-1]],[-1,3,2]]
+  ]
+ };
+ const rat=vals=>vals.map(v=>Array.isArray(v)?R(...v):R(v));
+ const dot=(m,a)=>m.reduce((s,c,i)=>s+c*a[i][0]/a[i][1],0);
+ const integer=n=>{if(Math.abs(n-Math.round(n))>1e-8)throw Error('noninteger example coefficient');return Math.round(n)};
+ let examples;
+ if(kind===5){
+  const rs=frac?[
+   [[[1,2],[3,2]],[{u:0,v:0,a:1,b:3},null],[1,1]],
+   [[[3,2],[1,2]],[{u:1,v:1,a:5,b:3},null],[1,1]],
+   [[[1,2],[1,2]],[{u:1,v:0,a:3,b:1},{u:0,v:1,a:1,b:3}],null]
+  ]:[
+   [[2,3],[{u:0,v:0,a:2,b:3},null],[1,1]],
+   [[3,2],[{u:1,v:0,a:2,b:1},null],[1,1]],
+   [[4,3],[{u:0,v:1,a:1,b:1},{u:0,v:-1,a:2,b:1}],null]
+  ];
+  examples=rs.map(([v,ratios,coef],i)=>{
+   const answer=rat(v),rows=ratios.map(r=>r?[r.b,-r.a,r.a*r.v-r.b*r.u]:[...coef,integer(dot(coef,answer))]);
+   return {kind:5+i,rows,ratios,answer,key:'curated-ratio-'+frac+'-'+i};
+  });
+ }else{
+  examples=data[kind].map(([m,v],i)=>{
+   const answer=rat(v);let rows,exprs;
+   if(kind===3){
+    const u=m[0].map((c,j)=>c-m[1][j]),w=m[1].map((c,j)=>c-m[2][j]);
+    rows=[[...u,integer(dot(u,answer))],[...w,integer(dot(w,answer))]];
+    exprs=[[...m[0],-rows[0][2]],[...m[1],0],[...m[2],rows[1][2]]];
+   }else rows=m.map(c=>[...c,integer(dot(c,answer))]);
+   return {kind,rows,exprs,answer,key:'curated-'+kind+'-'+frac+'-'+i};
+  });
+ }
+ return examples.map(q=>({...q,coefficientForm:kind<2?(p.coefficientForm||'integer'):'integer',coefficientFactor:p.coefficientForm==='fraction'?2:undefined}));
+}
+
+function rapidTeachingSteps(p){
+ const t=tcT,steps=[],rows=p.rows,answer=p.answer;
+ const push=(j,e,z,body)=>steps.push(hintStep(t(j,e,z),body));
+ const note=(j,e,z)=>'<p class="rapid-hint-note">'+t(j,e,z)+'</p>';
+ const line=hintLine, row=(r,v)=>line(hintRow(r,v)), labelRow=(r,v,l)=>line(l+'　'+hintRow(r,v));
+ const symbol=j=>'<i class="'+avars[j]+'">'+avars[j]+'</i>';
+ const coefficient=(c,j)=> (c===1?'':c===-1?'−':num(c))+symbol(j);
+ const solveOne=(r,vars,k)=>{
+  const a=r[k],v=R(r.at(-1),a);
+  return row(r,vars)+(a!==1?note('両辺を '+num(a)+' で割る。','Divide both sides by '+num(a)+'.','两边同除以 '+num(a)+'。')+line(hintValue(vars[k],v)):'');
+ };
+ const back=(r,vars,target,l)=>{
+  const at=vars.indexOf(target);let lhs='';
+  for(let i=0;i<vars.length;i++){
+   const c=r[i];if(!c)continue;
+   lhs+=(lhs?(c<0?' − ':' + '):(c<0?'−':''));
+   const n=Math.abs(c);
+   if(i===at)lhs+=(n===1?'':n)+symbol(target);
+   else lhs+=(n===1?'':n+' × ')+rapidSigned(answer[vars[i]]);
+  }
+  push(l+' に代入して '+avars[target]+' を求める','Substitute into '+l+' to find '+avars[target],'代入 '+l+' 求 '+avars[target],
+   note('すでに求めた文字の値を元の式に代入する。','Replace the known variables with their values.','将已求出的未知数代入原方程。')+labelRow(r,vars,l)+line(lhs+' = '+num(r.at(-1)))+hintBack(r,vars,target,answer));
+ };
+ const operation=(u,v,j,vars,l1,l2,op)=>{
+  const variable=avars[vars[j]],scale=op.m!==1||op.n!==1;
+  if(scale)push(variable+' の係数の絶対値をそろえる','Match the magnitudes of the '+variable+' coefficients','使 '+variable+' 的系数绝对值相同',
+   note('式の両辺のすべての項を同じ数倍する。定数項も忘れずに。','Multiply every term on both sides, including the constant.','等式两边每一项都乘同一个数，常数项也不能漏。')+
+   line(l1+' × '+op.m+'： '+hintRow(u.map(c=>c*op.m),vars))+line(l2+' × '+op.n+'： '+hintRow(v.map(c=>c*op.n),vars)));
+  push(variable+' を消去する','Eliminate '+variable,'消去 '+variable,
+   note(op.sign===1?'係数の符号が反対なので、2つの式の両辺を加える。':'係数の符号が同じなので、一方の式の両辺からもう一方の式の両辺を引く。',
+   op.sign===1?'The coefficients have opposite signs: add the equations.':'The coefficients have the same sign: subtract the equations.',
+   op.sign===1?'系数符号相反，将两个等式相加。':'系数符号相同，将两个等式相减。')+
+   line(hintOpText(l1,l2,op))+row(u.map(c=>c*op.m),vars)+row(v.map(c=>c*op.n),vars)+row(op.r,vars));
+ };
+ const two=(rs,vars,labels=['①','②'])=>{
+  const singles=rs.map(r=>r.slice(0,-1).filter(Boolean).length===1);
+  if(singles.every(Boolean)){
+   for(let i=0;i<2;i++){const k=rs[i].slice(0,-1).findIndex(Boolean);push(labels[i]+' を解く','Solve '+labels[i],'解 '+labels[i],solveOne(rs[i],vars,k))}
+   return;
+  }
+  if(singles.some(Boolean)){
+   const i=singles.indexOf(true),k=rs[i].slice(0,-1).findIndex(Boolean);
+   push(labels[i]+' を解く','Solve '+labels[i],'解 '+labels[i],solveOne(rs[i],vars,k));
+   back(rs[1-i],vars,vars[1-k],labels[1-i]);return;
+  }
+  const pivot=hintChoosePivot(rs);if(!pivot)throw Error('no pivot');
+  const {j,op}=pivot,k=1-j;
+  operation(rs[0],rs[1],j,vars,labels[0],labels[1],op);
+  push(avars[vars[k]]+' の値を求める','Find '+avars[vars[k]],'求 '+avars[vars[k]],solveOne(op.r,vars,k));
+  const s=Math.abs(rs[0][j])<=Math.abs(rs[1][j])?0:1;
+  back(rs[s],vars,vars[j],labels[s]);
+ };
+ if(['fraction','decimal'].includes(hintForm(p))){
+  push('整数係数の式に直す','Clear fractional or decimal coefficients','化为整数系数',
+   note('①の両辺のすべての項を同じ数倍する。','Multiply every term on both sides of ① by the same number.','①两边每一项都乘同一个数。')+rapidCoefficientExplain(p));
+ }
+ if(p.kind===3){
+  const e=p.exprs;
+  push('A=B と B=C に分ける','Split into A=B and B=C','拆成 A=B 和 B=C',
+   note('3つの式が等しいので、隣り合う2つずつを等号で結ぶ。','All three expressions are equal, so equate adjacent expressions.','三个式子相等，分别令相邻两个式子相等。')+
+   line('①　'+aexpr(e[0],[0,1],e[0][2])+' = '+aexpr(e[1],[0,1],e[1][2]))+
+   line('②　'+aexpr(e[1],[0,1],e[1][2])+' = '+aexpr(e[2],[0,1],e[2][2])));
+  push('2本の式を整理する','Rearrange the two equations','整理两个方程',
+   note('両辺から同じ文字の項を引き、文字の項を左辺に、定数項を右辺にまとめる。','Subtract matching terms from both sides; collect variables on the left and constants on the right.','两边减去相同的项，未知数项移至左边，常数项整理到右边。')+rows.map((r,i)=>labelRow(r,[0,1],anums[i])).join(''));
+  two(rows,[0,1]);
+ }else if(p.kind>=5){
+  push('比の性質を使う','Use the property of ratios','利用比例的性质',
+   note('外項の積と内項の積は等しい。かっこがある場合は、かっこの外の数を中の各項にかける。','Cross products are equal. Distribute the multiplier to every term in parentheses.','外项积等于内项积，括号外的数乘括号内每一项。')+
+   line('<i>a</i> : <i>b</i> = <i>c</i> : <i>d</i>　⇒　<i>ad</i> = <i>bc</i>')+
+   p.ratios.map((r,i)=>r?line(anums[i]+'　'+ratioProduct(r)):'').join(''));
+  push('2本の方程式に直す','Write two linear equations','化为两个一次方程',
+   note('かっこを外し、文字の項と定数項をそれぞれまとめる。','Expand parentheses and collect like terms.','去括号并合并同类项。')+
+   p.ratios.map((r,i)=>{
+    let expanded='';
+    if(r&&(r.u||r.v)){
+     const term=(c,j)=>coefficient(c,j),cst=n=>n===0?'':(n<0?' − ':' + ')+Math.abs(n);
+     expanded=line(term(r.b,0)+cst(r.b*r.u)+' = '+term(r.a,1)+cst(r.a*r.v));
+    }
+    return expanded+labelRow(rows[i],[0,1],anums[i]);
+   }).join(''));
+  two(rows,[0,1]);
+ }else if(p.kind===4){
+  const j=0,pi=rows.findIndex(r=>r[0]),base=rows[pi],reduced=[];
+  for(let i=0;i<3;i++){
+   if(i===pi)continue;
+   const op=rows[i][0]?hintEliminate(base,rows[i],j):null,r=op?op.r:rows[i],q=[r[1],r[2],r[3]],l=anums[reduced.length+3];
+   push('式 '+anums[i]+' から x を消去し '+l+' を作る','Eliminate x from '+anums[i]+' to obtain '+l,'从 '+anums[i]+' 消去 x，得到 '+l,
+    op?note('同じ文字 x を消すために、基準の式 '+anums[pi]+' と組み合わせる。','Combine with '+anums[pi]+' to eliminate x.','与 '+anums[pi]+' 组合消去 x。')+
+    line(hintOpText(anums[pi],anums[i],op))+row(base.map(c=>c*op.m),[0,1,2])+row(rows[i].map(c=>c*op.n),[0,1,2])+labelRow(q,[1,2],l):
+    note('この式には x がないので、そのまま使える。','This equation already has no x.','此式没有 x，可以直接使用。')+labelRow(q,[1,2],l));
+   reduced.push(q);
+  }
+  push('y と z の連立方程式を解く','Solve the system in y and z','解 y 和 z 的联立方程',labelRow(reduced[0],[1,2],'④')+labelRow(reduced[1],[1,2],'⑤'));
+  two(reduced,[1,2],['④','⑤']);back(base,[0,1,2],0,anums[pi]);
+ }else if(p.kind===2){
+  const [u,v]=rows,r=[v[0]-v[1]*u[0],0,v[2]-v[1]*u[2]];
+  push('① の y の式を ② に代入する','Substitute the expression for y from ① into ②','将①中 y 的式子代入②',
+   note('①は y について解いた形。②の y を①の右辺全体に置き換える。','① gives y directly. Replace y in ② with the entire right-hand side of ①.','①已经表示出 y，将②中的 y 换成①的整个右边。')+subEq(u,'①')+labelRow(v,[0,1],'②')+line(subBracket(u,v)));
+  push('かっこを外して整理する','Expand and simplify','去括号并整理',
+   note('かっこの外の係数を各項にかける。負の数の場合は符号に注意。','Distribute the coefficient to every term. Watch negative signs.','括号外的系数乘每一项，注意负号。')+line(subExpanded(v[0],-v[1]*u[0],v[1]*u[2],v[2]))+row(r,[0,1]));
+  push('x の値を求める','Find x','求 x',solveOne(r,[0,1],0));back(u,[0,1],1,'①');
+ }else two(rows,[0,1]);
+ push('解','Solution','解',line(answer.map((v,j)=>hintValue(j,v)).join('　'))+
+  note('元のすべての式に代入して、等式が成り立つことを確認しよう。','Check the values in every original equation.','将解代入所有原方程进行检验。'));
+ return steps;
+}
+
+function rapidHintChoices(p){
+ const all=curatedRapidExamples(p),different=all.filter(q=>hintDifferent(q.answer,p.answer));
+ // Prefer the same ratio subtype, then avoid matching individual answer values where possible.
+ return different.sort((a,b)=>(p.kind>=5?Number(b.kind===p.kind)-Number(a.kind===p.kind):0)+0.1*(Number(hintAllDifferent(b.answer,p.answer))-Number(hintAllDifferent(a.answer,p.answer))));
+}
+
+function rapidTeachingPanel(d){
+ const t=tcT;
+ let html='<button class="worked-hint-toggle" aria-expanded="'+!!d.hintOpen+'" onclick="rapidTeachingAction(\'toggle\')"><span aria-hidden="true">?</span>'+ (d.hintOpen?t('ヒントを閉じる','Close hints','关闭提示'):t('ヒントを見る','Show hint','查看提示'))+'</button>';
+ if(!d.hintOpen)return html;
+ const list=d.rapidHintList||[],q=d.example;
+ if(!q)return html;
+ const steps=rapidTeachingSteps(q),n=Math.min(d.rapidHintCount||1,steps.length);
+ return html+'<aside class="worked-hint rapid-teaching-hint"><div class="worked-hint-head"><strong>'+t('典型題で解き方を確認','Learn from a worked example','通过典型例题学习')+'</strong><small>'+t('今の問題とは別の問題です。必要なところまでヒントを開こう。','This is a different problem. Reveal only the hints you need.','这是另一道题。按需查看提示。')+'</small></div>'+
+ '<div class="rapid-hint-choices" aria-label="'+t('類題の選択','Choose an example','选择例题')+'">'+list.map((_,i)=>'<button aria-pressed="'+(i===d.rapidHintIndex)+'" onclick="rapidTeachingAction('+i+')">'+t('類題','Example','例题')+' '+(i+1)+'</button>').join('')+'</div>'+
+ '<div class="worked-example-equation">'+hintRapidEquation(q)+'</div><div class="worked-steps">'+steps.slice(0,n).join('')+'</div><p class="rapid-hint-counter">'+n+' / '+steps.length+'</p>'+
+ (n<steps.length?'<button class="worked-return rapid-hint-more" onclick="rapidTeachingAction(\'more\')">'+t('続きのヒントを見る','Show next hint','查看下一条提示')+' ↓</button>':'<button class="worked-return" onclick="rapidTeachingAction(\'toggle\')">'+t('ヒントを閉じて自分で解く','Close and solve on your own','关闭提示并独立解题')+'</button>')+'</aside>';
+}
+
+function rapidTeachingAction(action){
+ const d=rapidState;if(!d||d.answered||!d.p)return;
+ if(action==='toggle'){
+  d.hintOpen=!d.hintOpen;
+  if(d.hintOpen&&!d.example){
+   d.rapidHintList=rapidHintChoices(d.p);d.rapidHintIndex=0;d.example=d.rapidHintList[0];d.rapidHintCount=1;
+  }
+ }else if(action==='more'){if(!d.hintOpen||!d.example)return;d.rapidHintCount=Math.min((d.rapidHintCount||1)+1,rapidTeachingSteps(d.example).length)}
+ else if(Number.isInteger(action)&&d.rapidHintList?.[action]){d.rapidHintIndex=action;d.example=d.rapidHintList[action];d.rapidHintCount=1}
+ rapidRender();
+ if(action==='more'){const el=document.querySelector('.rapid-teaching-hint');if(el)el.scrollTop=el.scrollHeight}
+}
 const workedHintStyle=document.createElement('style');
 workedHintStyle.textContent=`
 .worked-hint-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:12px 0 8px;padding:10px 12px;background:#fff8e7;color:#755018;border:1.5px solid #d6ad57;border-radius:11px;box-shadow:none;font-size:clamp(14px,1.25vw,17px);line-height:1.4;min-height:48px}
+.rapid-hint-choices{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.rapid-hint-choices button{flex:1;min-height:38px;font-size:14px;background:white;color:#755018;border:1px solid #d9c89c;box-shadow:none}.rapid-hint-choices button[aria-pressed=true]{background:#f5e7bc;border-color:#bd9442;font-weight:800}.rapid-hint-note{font-size:14px;line-height:1.65;margin:7px 0;color:#65583b}.rapid-hint-counter{font-size:12px;text-align:right;color:#65583b;margin:8px 0}.rapid-hint-more{min-height:44px}.rapid-teaching-hint .worked-step{scroll-margin-block:8px}
 .worked-hint-toggle span{display:inline-grid;place-items:center;background:#f2d68d;color:#654613;border-radius:50%;width:24px;height:24px;flex:none;font-weight:800}
 .worked-hint{padding:14px;border:1.5px solid #d9c89c;border-radius:13px;background:#fffcf3;max-height:470px;overflow:auto;overscroll-behavior:contain;color:#25334f}
 .worked-hint-head{display:grid;gap:5px;padding-bottom:10px;border-bottom:1px solid #e7d9b5}
