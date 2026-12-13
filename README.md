@@ -1,6 +1,6 @@
 # TWIN CIPHER — MANATY LAB / ML-09
 
-中学2年・連立方程式。v1.0 RC（公開候補）。`index.html` をブラウザで開いて利用できます。全9ステージ（STAGE 07 A=B=C型、STAGE 08 三元一次連立は発展学習）。日本語・英語・簡体字中国語の表示切替、FUN／SIMPLE、60秒チャレンジ、金・銀認定証と卒業証明書を実装。名前入力は賞状生成時のみ任意、名前の保存・外部送信なし。学習記録・自己ベストは端末内保存、削除可能。GitHub Actionsの実ブラウザ代表検証は通過。Pages配信先の起動確認が未完了のため、正式公開済みとは扱わない。
+中学2年・連立方程式。画面表示版はv2.0.1 RC。`index.html` をブラウザで開いて利用できます。全9ステージ（表示06は比、07はA=B=C、08は3元1次。内部記録IDとは区別）。日本語・英語・簡体字中国語の表示切替、FUN／SIMPLE、60秒チャレンジ、金・銀認定証と卒業証明書を実装。名前入力は賞状生成時のみ任意、名前の保存・外部送信なし。学習記録・自己ベストは端末内保存、削除可能。現行版の検証範囲と残課題は [Phase 4 QA](tests/QA.md) に記録する。旧版の通過実績を現行版の合格とは扱わない。
 
 ## 利用条件（日本語）
 
@@ -32,7 +32,7 @@ CMU Serif Bold / BoldItalic: SIL Open Font License 1.1. See FONT-LICENSE.txt. �
 
 共通利用条件: https://manaty-bit.github.io/math-app-portal/terms.html
 
-## 公開管理
+## 初期版の公開管理記録（現行仕様はtests/QA.mdを参照）
 
 - 正式公開候補は `index.html`。旧版 `review/index.html` は比較用。
 - JavaScript構文、生成問題1,100題、模擬DOM上の通常36回・発展36回の通し計算、認定・タイマーを検証。
