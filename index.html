@@ -179,7 +179,7 @@ body>header small{line-height:1.35}
 body>header h1{font-size:clamp(25px,2.65vw,35px);line-height:1.12;margin:3px 0}
 @media(max-width:600px){body>header{gap:7px;padding-inline:12px}body>header>div:first-child{padding-left:43px}body>header .ml-portal-link{min-width:35px;min-height:32px}body>header .ml-brand-symbol{width:34px;height:22px}body>header h1{font-size:25px}body>header #stats{padding:6px 11px;font-size:12px;margin-left:auto}}
 @media(min-width:601px) and (max-height:790px){body>header h1{font-size:28px}}
-</style><header><div><small><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="./assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a>MANATY LAB / ML-09</small><h1 role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">TWIN CIPHER</h1><small>数式を操り、謎を解き明かせ。</small></div><div id="stats"></div></header><main><div class="missionbanner"><svg class="bot" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 11V5" stroke="#6655c8" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="5" r="4" fill="#f4b950"/><rect x="5" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="47" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="10" y="12" width="40" height="34" rx="12" fill="#a89af5" stroke="#6655c8" stroke-width="2"/><rect x="16" y="19" width="28" height="20" rx="8" fill="#fff"/><circle cx="23" cy="27" r="3" fill="#5144a9"/><circle cx="37" cy="27" r="3" fill="#5144a9"/><path d="M25 33 Q30 37 35 33" fill="none" stroke="#5144a9" stroke-width="2" stroke-linecap="round"/><path d="M23 46 L19 53 H41 L37 46" fill="#7d6cde"/></svg><div><b>暗号パズル研究所へようこそ！</b><br>2つの式を使って、x と y のひみつを見つけよう。</div></div><nav id="nav"></nav><div id="app"></div></main><footer>PLAY. LEARN. DISCOVER. · VERSION 2.0.1 RC · PUZZLE LAB · 端末内保存のみ<br>© 2026 MANATY LAB. All rights reserved.　<a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">共通利用条件・著作権</a>　<a href="FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a>　<button type="button" onclick="clearLearningRecord()" class="record-clear">学習記録を削除</button></footer><script>
+</style><header><div><small><a class="ml-portal-link" href="https://manaty-bit.github.io/math-app-portal/" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ポータルサイトを別タブで開く / Open MANATY LAB portal in a new tab" title="MANATY LAB ポータルサイト（別タブ）"><img class="ml-brand-symbol ml-brand-inline" src="./assets/brand/v0.9/manaty-symbol.svg" width="36" height="23" alt="MANATY LAB" title="MANATY LAB" decoding="async"></a>MANATY LAB / ML-09</small><h1 role="button" tabindex="0" data-ml-app-home aria-label="アプリのホーム画面へ / App home" title="アプリのホーム画面へ">TWIN CIPHER</h1><small>数式を操り、謎を解き明かせ。</small></div><div id="stats"></div></header><main><div class="missionbanner"><svg class="bot" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 11V5" stroke="#6655c8" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="5" r="4" fill="#f4b950"/><rect x="5" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="47" y="19" width="8" height="18" rx="4" fill="#8f80ee"/><rect x="10" y="12" width="40" height="34" rx="12" fill="#a89af5" stroke="#6655c8" stroke-width="2"/><rect x="16" y="19" width="28" height="20" rx="8" fill="#fff"/><circle cx="23" cy="27" r="3" fill="#5144a9"/><circle cx="37" cy="27" r="3" fill="#5144a9"/><path d="M25 33 Q30 37 35 33" fill="none" stroke="#5144a9" stroke-width="2" stroke-linecap="round"/><path d="M23 46 L19 53 H41 L37 46" fill="#7d6cde"/></svg><div><b>暗号パズル研究所へようこそ！</b><br>2つの式を使って、x と y のひみつを見つけよう。</div></div><nav id="nav"></nav><div id="app"></div></main><footer>PLAY. LEARN. DISCOVER. · VERSION 2.0.1 RC · PUZZLE LAB · 端末内保存のみ<br>© 2026 MANATY LAB. All rights reserved.　<a href="https://manaty-bit.github.io/math-app-portal/terms.html" target="_blank" rel="noopener noreferrer">共通利用条件・著作権</a>　<a href="FONT-LICENSE.txt" target="_blank" rel="noopener noreferrer">フォントライセンス</a>　<button type="button" onclick="clearLearningRecord()" class="record-clear">学習記録を削除</button></footer><script src="./practice-session-v1.js"></script><script>
 'use strict';
 const v2RecordKeys=["twinCompleted","twinStageWins","twinRecognition","twinTimedBest","twinComboBest","twinComboScope","twinRapidBest","twinRapidInputBest","twinRapidScope","twinRapidScopeV2","twinV2Report"];
 const v2Storage={
@@ -493,10 +493,44 @@ choose=function(x,y){const i=introGet().pairs.findIndex(p=>p[0]===x&&p[1]===y);i
 const drillKinds=[1,2,3,4,5,9,7,8];
 let drillScope=[1,2,3,4,5],drillBest=0,drillScreen='',drill=null;
 try{const raw=JSON.parse(v2Storage.getItem('twinComboScope')||'null');if(Array.isArray(raw)){const v=drillKinds.filter(x=>raw.includes(x));if(v.length)drillScope=v}drillBest=Math.max(0,Number(v2Storage.getItem('twinComboBest'))||0)}catch{}
+function twinPracticeStart(){
+ const record=ManatyPracticeV1.createSession();
+ const timer=ManatyPracticeV1.createVisibleTimer(()=>performance.now(),record.addVisibleTime,!document.hidden);
+ const onVisibility=()=>timer.setRunning(!document.hidden);
+ document.addEventListener('visibilitychange',onVisibility);
+ let sequence=0;
+ return {record,timer,next(stage){timer.checkpoint();const id=String(++sequence);record.begin(id,stage);return id;},
+  finish(){timer.setRunning(false);document.removeEventListener('visibilitychange',onVisibility);return record.end();}};
+}
+function twinPracticeLink(){
+ return '<button type="button" onclick="twinPracticeResults()">'+tcT('演習を終えて結果を見る','Finish and view results','结束并查看结果')+'</button>';
+}
+function twinPracticeResults(){
+ const d=rapidState||drill;
+ if(!d||document.getElementById('practiceResults'))return;
+ const s=d.practice.finish(), rapid=!!rapidState, t=tcT;
+ const score=(n)=>n===null?'—':(100*n).toFixed(1).replace(/\.0$/,'')+'%';
+ const dialog=document.createElement('dialog');dialog.id='practiceResults';dialog.setAttribute('aria-labelledby','practiceResultsTitle');
+ dialog.style.maxWidth='min(28rem, 92%)';
+ const fields=[
+  [t('最終正答率','Final accuracy','最终正确率'),score(s.rate)],[t('自力正答率','Independent accuracy','独立正确率'),score(s.selfRate)],
+  [t('正答数 / 演習問題数','Correct / Questions','答对 / 题数'),(s.selfCorrect+s.hintCorrect+s.retryCorrect)+' / '+s.problems],
+  [t('演習中の最高コンボ','Session best combo','本次最高连击'),s.bestCombo],
+  [t('旧ルールの最高記録','Legacy best','旧规则最高纪录'),rapid?rapidBest:drillBest],
+  [t('自力正解','Independent correct','独立答对'),s.selfCorrect],[t('ヒント利用正解','Correct with hints','提示后答对'),s.hintCorrect],
+  [t('再挑戦正解','Correct after retry','重试后答对'),s.retryCorrect],[t('誤答経験','Questions with errors','曾答错'),s.incorrect],
+  [t('解答閲覧','Solutions viewed','查看答案'),s.answersViewed],[t('スキップ','Skipped','跳过'),s.skipped],
+  [t('未完了','Unfinished','未完成'),s.unfinished],[t('演習時間','Practice time','练习用时'),Math.round(s.elapsedMs/1000)+' '+t('秒','s','秒')]];
+ dialog.innerHTML='<h2 id="practiceResultsTitle">'+t('学習結果','Practice results','练习结果')+'</h2><dl>'+
+  fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl><form method="dialog"><button value="again">'+
+  t('もう一度練習する','Practice again','再练一次')+'</button><button>'+t('ステージ選択','Stage selection','选择关卡')+'</button></form>';
+ dialog.addEventListener('close',()=>{const again=dialog.returnValue==='again';dialog.remove();showHome();if(again){if(rapid)rapidBegin();else drillBegin();}},{once:true});
+ document.body.append(dialog);dialog.showModal();
+}
 function drillT(j,e,z){return tcT(j,e,z)}
 function drillSave(){try{v2Storage.setItem('twinComboScope',JSON.stringify(drillScope));v2Storage.setItem('twinComboBest',String(drillBest))}catch{}}
 function drillName(i){return i===8?drillT('3元1次連立方程式','Three-variable systems','三元一次方程组'):tcStageName(i)}
-function drillSetup(){drillScreen='setup';home=false;drill=null;drillRender()}
+function drillSetup(){drill?.practice.finish();drillScreen='setup';home=false;drill=null;drillRender()}
 function drillScopeToggle(i){if(!drillKinds.includes(i))return;drillScope=drillScope.includes(i)?drillScope.filter(x=>x!==i):drillKinds.filter(x=>drillScope.includes(x)||x===i);if(drillScope.length)drillSave();drillRender()}
 function drillScopeAll(all){drillScope=all?drillKinds.slice():[1,2,3,4,5];drillSave();drillRender()}
 function drillThrough(n){if(!Number.isInteger(n)||n<1||n>drillKinds.length)return;drillScope=drillKinds.filter(i=>Number(stageNum(i))<=n);drillSave();drillRender()}
@@ -507,9 +541,9 @@ function drillMake(k){if(k===9){const p=ratioSample();return {k,p:{...p,q:p.rows
 function drillNext(){
  if(!drill||(!drill.solved&&drill.item))return;
  if(!drill.bag.length)drill.bag=introShuffle(drill.scope.slice());
- let k=drill.bag.pop();drill.item=drillMake(k);drill.example=null;drill.hintOpen=false;drill.values=drill.item.answer.map(()=> '');drill.field=0;drill.solved=false;drill.msg='';drill.bad=false;drillRender()
+ let k=drill.bag.pop();drill.item=drillMake(k);drill.practiceId=drill.practice.next(k);drill.example=null;drill.hintOpen=false;drill.values=drill.item.answer.map(()=> '');drill.field=0;drill.solved=false;drill.msg='';drill.bad=false;drillRender()
 }
-function drillBegin(){if(!drillScope.length)return;drillSave();drillScreen='play';drill={scope:drillScope.slice(),bag:[],item:null,combo:0,best:0,solvedCount:0,miss:0};drillNext()}
+function drillBegin(){if(!drillScope.length)return;drillSave();drillScreen='play';drill={practice:twinPracticeStart(),scope:drillScope.slice(),bag:[],item:null,combo:0,best:0,solvedCount:0,miss:0};drillNext()}
 function drillField(i){if(!drill||drill.solved||i<0||i>=drill.values.length)return;drill.field=i;drillRender()}
 function drillValue(v){if(!v)return '?';if(!v.includes('/'))return num(v);const [a,b]=v.split('/');return (a.startsWith('-')?'−':'')+'<span class="frac">'+(a.replace(/^-/,'')||'?')+'<span>'+(b||'?')+'</span></span>'}
 function drillKey(k){if(!drill||drill.solved)return;let i=drill.field,v=drill.values[i];
@@ -527,7 +561,9 @@ function drillCondition(q,v){
 function drillCheck(){
  const d=drill;if(!d||d.solved)return;const v=d.values.map(parse);
  if(v.some(x=>!x)){d.msg=drillT('すべての文字の値を入力しよう。分母は0にできません。','Enter every value; denominators cannot be zero.','请输入所有未知数的值，分母不能为0。');d.bad=true;return drillRender()}
- if(v.every((r,i)=>equal(r,d.item.answer[i]))){d.combo++;d.best=Math.max(d.best,d.combo);drillBest=Math.max(drillBest,d.combo);d.solvedCount++;d.solved=true;d.bad=false;d.msg=drillT('正解！ すべての条件を満たしています。','Correct! All conditions hold.','正确！满足所有条件。');drillSave()}
+ const correct=v.every((r,i)=>equal(r,d.item.answer[i]));
+ d.practice.record.answer(d.practiceId,correct);
+ if(correct){d.combo++;d.best=Math.max(d.best,d.combo);drillBest=Math.max(drillBest,d.combo);d.solvedCount++;d.solved=true;d.bad=false;d.msg=drillT('正解！ すべての条件を満たしています。','Correct! All conditions hold.','正确！满足所有条件。');drillSave()}
  else{d.combo=0;d.miss++;d.bad=true;const c=drillCondition(d.item,v);const labels=d.item.k===7?['A=B','B=C']:anums;d.msg=drillT('もう一度、式に代入して確かめよう。','Substitute into the equations and check again.','请代入方程再次检验。')+' '+c.map((x,i)=>labels[i]+' '+(x?'✓':'×')).join('　')}
  drillRender()
 }
@@ -541,10 +577,11 @@ function drillRender(){
  const t=drillT;$('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button><button class="active">'+t('ランダム演習','Random practice','随机练习')+'</button>';
  if(drillScreen==='setup'){$('app').innerHTML='<section class="panel drill-setup"><div class="tag">COMBO PRACTICE</div><h2>'+t('出題範囲を選ぼう','Choose your problem range','选择出题范围')+'</h2><p>'+t('時間制限なし。正答を重ねてコンボを伸ばそう。学習済みの範囲を選んで始めよう。','No time limit. Build a combo within your chosen range.','不限时，在所选范围内累积连击。')+'</p>'+drillRangeUI()+'<div class="drill-scopes">'+drillKinds.map(i=>'<button aria-pressed="'+drillScope.includes(i)+'" class="'+(drillScope.includes(i)?'drill-selected':'')+'" onclick="drillScopeToggle('+i+')"><span>'+(drillScope.includes(i)?'✓':'＋')+'</span><small>STAGE '+stageNum(i)+'</small><strong>'+drillName(i)+'</strong></button>').join('')+'</div><div class="controls"><button onclick="drillScopeAll(false)">'+t('基本＋分数解','Core + fractional solutions','基础＋分数解')+'</button><button onclick="drillScopeAll(true)">'+t('全範囲','All topics','全部范围')+'</button><button class="primary" onclick="drillBegin()" '+(!drillScope.length?'disabled':'')+'>'+t('演習スタート','Start practice','开始练习')+' →</button></div><p class="muted">'+t('分数解を選ぶと、少なくとも1つの文字が分数になる問題が登場します。','Fractional solutions include at least one non-integer value.','分数解关卡至少有一个未知数的解为非整数。')+'</p></section>';return}
  const d=drill;if(!d)return;const a=d.item;
- $('app').innerHTML='<div class="grid drill-grid"><section class="panel"><div class="tag">COMBO PRACTICE / STAGE '+stageNum(a.k)+'</div><h2>'+drillName(a.k)+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+drillBest+'</strong></div><div><small>'+t('クリア','Solved','已解')+'</small><strong>'+d.solvedCount+'</strong></div></div>'+drillEquation(a)+(!d.solved?workedHintPanel(d,false):'')+(d.solved&&a.k===9?ratioExplain(a.p):d.solved&&a.p.coefficientForm?rapidCoefficientExplain({...a.p,rows:a.p.q}):'')+'<p class="muted">'+t('ノートで自由に計算し、右側に答えを入力しよう。','Solve on paper, then enter your answers.','在草稿纸上计算，再输入答案。')+'</p><button onclick="drillSetup()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><div class="tag">ANSWER</div><h2>'+t('すべての文字の値を求めよう','Find all variable values','求所有未知数的值')+'</h2><div class="drill-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(d.field===i&&!d.solved?'drill-focused':'')+'" aria-pressed="'+(d.field===i)+'" onclick="drillField('+i+')" '+(d.solved?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>'+ (d.solved?'<div class="drill-success">✓ '+t('クリア！','Solved!','解答正确！')+'</div><button class="primary intro-next" onclick="drillNext()">'+t('次の問題','Next problem','下一题')+' →</button>':'<div class="keypad drill-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="drillKey(\''+k+'\')">'+label+'</button>').join('')+'</div>')+'<div role="status" class="drill-msg '+(d.bad?'drill-error':'')+'">'+(d.msg||t('入力する文字を選んでから数字ボタンを押そう。','Select a variable, then use the number buttons.','选择未知数后点击数字键。'))+'</div></section></div>'
+ $('app').innerHTML='<div class="grid drill-grid"><section class="panel"><div class="tag">COMBO PRACTICE / STAGE '+stageNum(a.k)+'</div><h2>'+drillName(a.k)+'</h2><div class="drill-metrics"><div><small>COMBO</small><strong>'+d.practice.record.snapshot().combo+'</strong></div><div><small>'+t('演習中の最高コンボ','Session best combo','本次最高连击')+'</small><strong>'+d.practice.record.snapshot().bestCombo+'</strong></div><div><small>'+t('クリア','Solved','已解')+'</small><strong>'+d.solvedCount+'</strong></div></div>'+drillEquation(a)+(!d.solved?workedHintPanel(d,false):'')+(d.solved&&a.k===9?ratioExplain(a.p):d.solved&&a.p.coefficientForm?rapidCoefficientExplain({...a.p,rows:a.p.q}):'')+'<p class="muted">'+t('ノートで自由に計算し、右側に答えを入力しよう。','Solve on paper, then enter your answers.','在草稿纸上计算，再输入答案。')+'</p><button onclick="drillSetup()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><div class="tag">ANSWER</div><h2>'+t('すべての文字の値を求めよう','Find all variable values','求所有未知数的值')+'</h2><div class="drill-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(d.field===i&&!d.solved?'drill-focused':'')+'" aria-pressed="'+(d.field===i)+'" onclick="drillField('+i+')" '+(d.solved?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>'+ (d.solved?'<div class="drill-success">✓ '+t('クリア！','Solved!','解答正确！')+'</div><button class="primary intro-next" onclick="drillNext()">'+t('次の問題','Next problem','下一题')+' →</button>':'<div class="keypad drill-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="drillKey(\''+k+'\')">'+label+'</button>').join('')+'</div>')+'<div role="status" class="drill-msg '+(d.bad?'drill-error':'')+'">'+(d.msg||t('入力する文字を選んでから数字ボタンを押そう。','Select a variable, then use the number buttons.','选择未知数后点击数字键。'))+'</div></section></div>'
+ $('nav').insertAdjacentHTML('beforeend',twinPracticeLink());
 }
 const drillHome=showHome,drillHomeExtra=tcHomeExtras,drillLang=tcSetLang;
-showHome=function(){drillScreen='';drill=null;drillHome()};
+showHome=function(){drill?.practice.finish();drillScreen='';drill=null;drillHome()};
 tcHomeExtras=drillHomeExtra;
 tcSetLang=function(v){if(!drillScreen)return drillLang(v);if(!['ja','en','zh'].includes(v))return;tcLang=v;tcSave();tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));drillRender()};
 TC_DICT.push(['それぞれの組を式に代入して確かめよう。','Substitute each pair to check it.','将各数对代入方程检验。'],['最初の条件','First condition','第一个条件']);
@@ -654,6 +691,7 @@ const rapidT=(j,e,z)=>tcT(j,e,z);
 const rapidNames=()=>[rapidT('加減法・そのまま','Elimination · direct','加减法 · 直接消元'),rapidT('加減法・片方を何倍かする','Elimination · scale one equation','加减法 · 单式倍乘'),rapidT('代入法','Substitution','代入法'),rapidT('A=B=C型','Chained equalities','连等式'),rapidT('3元1次連立方程式','Three-variable systems','三元一次方程组'),rapidT('比の性質','Ratios','比例的性质'),rapidT('比の性質','Ratios','比例的性质'),rapidT('比の性質','Ratios','比例的性质')];
 const rapidScopeKind=i=>i>=10?5:i<6?i%3:i%2===0?3:4;
 function rapidStart(){
+ rapidState?.practice.finish();
  tcTimedStop();drillScreen='';drill=null;home=false;rapidSetupOpen=true;rapidState=null;rapidSetupRender();
 }
 function rapidScopeSave(){if(rapidScope.length)try{v2Storage.setItem('twinRapidScopeV2',JSON.stringify(rapidScope))}catch{}}
@@ -665,12 +703,12 @@ function rapidSetupRender(){const t=rapidT;$('nav').innerHTML='<button onclick="
 
 function rapidBegin(){if(!rapidScope.length)return;rapidScopeSave();rapidSetupOpen=false;tcTimedStop();drillScreen='';drill=null;home=false;
  if(!rapidBank)rapidBank=rapidPool();
- rapidState={banks:rapidBank.map((g,i)=>rapidScope.includes(i)?introShuffle(g.slice()):[]),bag:[],review:[],isReview:false,combo:0,correct:0,total:0,answered:false,p:null};
+ rapidState={practice:twinPracticeStart(),banks:rapidBank.map((g,i)=>rapidScope.includes(i)?introShuffle(g.slice()):[]),bag:[],review:[],isReview:false,combo:0,correct:0,total:0,answered:false,p:null};
  rapidNext();
 }
 function rapidNext(){
  const d=rapidState;if(!d||(d.p&&!d.answered))return;
- d.example=null;d.hintOpen=false;d.p=rapidTake(d);if(d.p){const roll=Math.random();d.p={...d.p,coefficientForm:d.p.kind<2?(roll<.05?'fraction':roll<.10?'decimal':'integer'):'integer'};}d.values=d.p?d.p.answer.map(()=> ''):[];d.field=0;d.answered=false;d.ok=false;d.msg='';rapidRender();
+ d.example=null;d.hintOpen=false;d.p=rapidTake(d);if(d.p){d.practiceId=d.practice.next(d.p.kind);const roll=Math.random();d.p={...d.p,coefficientForm:d.p.kind<2?(roll<.05?'fraction':roll<.10?'decimal':'integer'):'integer'};}d.values=d.p?d.p.answer.map(()=> ''):[];d.field=0;d.answered=false;d.ok=false;d.msg='';rapidRender();
 }
 function rapidField(i){const d=rapidState;if(!d||d.answered||!Number.isInteger(i)||i<0||i>=d.values.length)return;d.field=i;rapidRender()}
 function rapidKey(k){
@@ -690,6 +728,8 @@ function rapidCheck(){
  const v=d.values.map(parse);
  if(v.some(a=>!a)){d.field=v.findIndex(a=>!a);d.msg=rapidT('すべての文字の値を入力しよう。分母は0にできません。','Enter all variable values; denominators cannot be zero.','请输入所有未知数的值，分母不能为0。');return rapidRender()}
  d.answered=true;d.total++;d.ok=v.every((a,i)=>equal(a,d.p.answer[i]));d.checks=v.map((a,i)=>equal(a,d.p.answer[i]));
+ d.practice.record.answer(d.practiceId,d.ok);
+ if(!d.ok)d.practice.record.reveal(d.practiceId);
  if(d.ok){d.correct++;d.combo++;rapidBest=Math.max(rapidBest,d.combo);try{v2Storage.setItem('twinRapidInputBest',String(rapidBest))}catch{}}
  else{d.combo=0;d.review.push({kind:rapidKind(d.p),at:d.total+2,answer:d.p.answer.map(r=>r.join('/')).join('|')})}
  rapidRender();
@@ -738,15 +778,16 @@ function rapidAccuracy(d){return d.total===0?'—':(100*d.correct/d.total).toFix
 function rapidRender(){
  const d=rapidState,t=rapidT;if(!d)return;
  $('nav').innerHTML='<button onclick="showHome()">⌂ '+t('ステージ選択','Stage selection','选择关卡')+'</button><button class="active">'+t('ランダム演習・サクサク版','Random practice · Rapid','随机练习 · 快速版')+'</button>';
- if(!d.p){$('app').innerHTML='<section class="panel"><h2>'+t('全問終了！','All problems completed!','全部题目完成！')+'</h2><button class="primary" onclick="rapidStart()">'+t('再挑戦','Try again','再挑战')+'</button></section>';return}
+ if(!d.p){$('app').innerHTML='<section class="panel"><h2>'+t('全問終了！','All problems completed!','全部题目完成！')+'</h2><button class="primary" onclick="rapidStart()">'+t('再挑戦','Try again','再挑战')+'</button>'+twinPracticeLink()+'</section>';return}
  const p=d.p,answered=d.answered;
  const eqs=p.kind>=5?ratioSystem(p):p.kind===3?'<div class="drill-chain mathline rapid-chain">'+p.exprs.map((r,i)=>'<span class="rapid-chain-part">'+(i?'<span class="rapid-equals">=</span> ':'')+aexpr(r,[0,1],r[2])+'</span>').join(' ')+'</div>':p.kind===4?arows(p.rows,anums):'<div class="system braced">'+systemBrace()+'<div class="system-equations">'+p.rows.map((r,i)=>p.kind===2&&i===0?subEq(r,'①'):rapidCoefficientRow(p,r,i)).join('')+'</div></div>';
  const fields='<div class="drill-fields rapid-fields">'+d.values.map((v,i)=>'<button class="drill-field '+(!answered&&d.field===i?'drill-focused':'')+(answered?(d.checks[i]?' rapid-right':' rapid-wrong'):'')+'" aria-pressed="'+(d.field===i)+'" onclick="rapidField('+i+')" '+(answered?'disabled':'')+'><i class="'+avars[i]+'">'+avars[i]+'</i> = <span>'+drillValue(v)+'</span></button>').join('')+'</div>';
  const keys='<div class="keypad drill-keys rapid-keys">'+[['7','7'],['8','8'],['9','9'],['⌫','back'],['4','4'],['5','5'],['6','6'],['−','minus'],['1','1'],['2','2'],['3','3'],[t('分数','Fraction','分数'),'frac'],['0','0'],['C','clear'],[t('次の文字','Next variable','下个未知数'),'next'],[t('決定','Submit','确认'),'submit']].map(([label,k])=>'<button class="'+(k==='submit'?'primary':'')+'" onclick="rapidKey(\''+k+'\')">'+label+'</button>').join('')+'</div>';
- $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics rapid-metrics"><div><small>COMBO</small><strong>'+d.combo+'</strong></div><div><small>'+t('最高コンボ','Best combo','最高连击')+'</small><strong>'+rapidBest+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div><div><small>'+t('正答率','Accuracy','正确率')+'</small><strong>'+rapidAccuracy(d)+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+(!answered?workedHintPanel(d,true):'')+'<p class="muted">'+t('解き方を考え、ノートで途中式を書こう。','Choose a method and write your working.','选择解法并写出解题步骤。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+ '<div class="worked-answer-steps">'+rapidTeachingSteps(p).join('')+'</div>'+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
+ $('app').innerHTML='<div class="grid drill-grid rapid-grid"><section class="panel"><div class="tag">RAPID / COMBO</div><h2>'+t('連立方程式・サクサク版','Rapid systems practice','联立方程快速练习')+'</h2><div class="drill-metrics rapid-metrics"><div><small>COMBO</small><strong>'+d.practice.record.snapshot().combo+'</strong></div><div><small>'+t('演習中の最高コンボ','Session best combo','本次最高连击')+'</small><strong>'+d.practice.record.snapshot().bestCombo+'</strong></div><div><small>'+t('正解 / 解答','Correct / answered','正确 / 已答')+'</small><strong>'+d.correct+' / '+d.total+'</strong></div><div><small>'+t('正答率','Accuracy','正确率')+'</small><strong>'+rapidAccuracy(d)+'</strong></div></div><div class="tag">'+rapidNames()[p.kind]+(d.isReview?' · '+t('復習','Review','复习'):'')+'</div>'+eqs+(!answered?workedHintPanel(d,true):'')+'<p class="muted">'+t('解き方を考え、ノートで途中式を書こう。','Choose a method and write your working.','选择解法并写出解题步骤。')+'</p><button onclick="rapidStart()">'+t('出題範囲を変更','Change topics','更改范围')+'</button></section><section class="panel"><h2>'+t('連立方程式を解け。','Solve the system.','解方程组。')+'</h2>'+fields+(answered?'<div class="rapid-feedback" role="status"><strong class="'+(d.ok?'rapid-ok':'rapid-no')+'">'+(d.ok?t('正解！','Correct!','正确！'):t('不正解・コンボリセット','Incorrect · combo reset','答错 · 连击重置'))+'</strong>'+ '<div class="worked-answer-steps">'+rapidTeachingSteps(p).join('')+'</div>'+'<button class="primary rapid-next" onclick="rapidNext()">'+t('次の問題へ','Next problem','下一题')+' →</button></div>':keys+'<p class="'+(d.msg?'rapid-no':'muted')+'" role="status">'+(d.msg||t('入力する文字を選ぼう。分数は分子→分数→分母の順。','Select a variable. For fractions enter numerator, Fraction, denominator.','选择未知数，分数按分子、分数键、分母顺序输入。'))+'</p>')+'</section></div>';
+ $('nav').insertAdjacentHTML('beforeend',twinPracticeLink());
 }
 const rapidOldHome=showHome,rapidOldExtras=tcHomeExtras,rapidOldLang=tcSetLang;
-showHome=function(){rapidState=null;rapidSetupOpen=false;rapidOldHome()};
+showHome=function(){rapidState?.practice.finish();rapidState=null;rapidSetupOpen=false;rapidOldHome()};
 tcHomeExtras=function(){rapidOldExtras();const h=$('app').querySelector('.mission-extras');if(!h)return;let b=document.createElement('button');b.className='mission-combo rapid-entry';b.onclick=rapidStart;b.innerHTML='<span class="mission-extra-icon">⚡</span><span><strong>'+rapidT('ランダム演習・サクサク版','Random practice · Rapid','随机练习 · 快速版')+'</strong><small>'+rapidT('小さな係数・整数解と分数解 / ボタン入力','Small coefficients · integer and fractional solutions / keypad','小系数・整数解和分数解 / 按键输入')+'</small></span>';h.insertBefore(b,h.children[1]||null)};
 tcSetLang=function(v){if(!rapidState&&!rapidSetupOpen)return rapidOldLang(v);if(!['ja','en','zh'].includes(v))return;tcLang=v;tcSave();tcToolbar();tcTree(document.querySelector('header'));tcTree(document.querySelector('footer'));tcTree(document.querySelector('.missionbanner'));if(rapidSetupOpen)rapidSetupRender();else rapidRender()};
 document.addEventListener('keydown',e=>{if(!rapidState||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,select,dialog'))return;const d=rapidState;if(d.answered){if(e.key==='Enter'){e.preventDefault();rapidNext()}return}const key=/^\d$/.test(e.key)?e.key:({'-':'minus','/':'frac','Backspace':'back','Delete':'clear','ArrowRight':'next','ArrowLeft':'next','Enter':'submit'})[e.key];if(key){e.preventDefault();if(e.key==='ArrowLeft')rapidField((d.field+d.values.length-1)%d.values.length);else rapidKey(key)}},true);
@@ -920,7 +961,7 @@ function workedHintToggle(mode){
  const isRapid=mode==='rapid',d=isRapid?rapidState:drill;
  if(!d||(isRapid?d.answered||!d.p:d.solved||!d.item))return;
  d.hintOpen=!d.hintOpen;
- if(d.hintOpen&&!d.example)d.example=isRapid?hintSelectRapid(d.p):hintSelectDrill(d.item);
+ if(d.hintOpen){if(!d.example)d.example=isRapid?hintSelectRapid(d.p):hintSelectDrill(d.item);if(d.example)d.practice.record.hint(d.practiceId);}
  if(isRapid)rapidRender();else drillRender();
 }
 function curatedRapidExamples(p){
@@ -1137,6 +1178,7 @@ function rapidTeachingAction(action){
   if(d.hintOpen&&!d.example){
    d.rapidHintList=rapidHintChoices(d.p);d.rapidHintIndex=0;d.example=d.rapidHintList[0];d.rapidHintCount=1;
   }
+  if(d.hintOpen&&d.example)d.practice.record.hint(d.practiceId);
  }else if(action==='more'){if(!d.hintOpen||!d.example)return;d.rapidHintCount=Math.min((d.rapidHintCount||1)+1,rapidTeachingSteps(d.example).length)}
  else if(Number.isInteger(action)&&d.rapidHintList?.[action]){d.rapidHintIndex=action;d.example=d.rapidHintList[action];d.rapidHintCount=1}
  rapidRender();
