@@ -47,7 +47,7 @@ try{
      const lum=rgb=>rgb.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
      const bg=e=>{for(let n=e;n;n=n.parentElement){const c=parse(getComputedStyle(n).backgroundColor);if(c?.length>=3&&(c.length===3||c[3]===1))return c}return [255,255,255]};
      const checked=[];
-     const sels='.drill-range-heading strong,.drill-range-current,.rapid-scope-heading h3,.drill-scopes button strong,.drill-field,.drill-msg,.drill-success,.worked-hint-head strong,.worked-step>strong,.worked-step .hint-math,.v2-options .v2-correct,.v2-options .v2-wrong,.v2-panel th,.v2-panel td,.v2-equation,.entry .eq,.tc-awards span';
+     const sels='.drill-range-heading strong,.drill-range-current,.rapid-scope-heading h3,.drill-scopes button strong,.drill-field,.drill-msg,.drill-success,.worked-hint-head strong,.worked-step>strong,.worked-step .hint-math,.v2-options .v2-correct,.v2-options .v2-wrong,.v2-panel th,.v2-panel td,.v2-equation,.entry .eq,.tc-awards span,.rapid-ok,.rapid-no';
      for(const e of document.querySelectorAll(sels)){
       if(!e.getClientRects().length||!e.textContent.trim())continue;
       const c=parse(getComputedStyle(e).color);if(!c||c.length<3)continue;
@@ -58,6 +58,10 @@ try{
     });
     assert.ok(result.overflow<=2,width+'/'+name+'/'+theme+' overflow '+result.overflow);
     for(const e of result.checked){assert.ok(e.ratio>=4.5,width+'/'+name+'/'+theme+' contrast '+JSON.stringify(e));contrastCount++}
+    if(name==='rapid-result'&&theme==='dark'){
+     const colors=await page.evaluate(()=>[getComputedStyle(document.querySelector('.rapid-fields .rapid-wrong')).color,getComputedStyle(document.querySelector('.rapid-fields .rapid-right')).color]);
+     assert.deepEqual(colors,['rgb(255, 180, 169)','rgb(141, 224, 181)'],'wrong and correct fields must not share the same semantic color');
+    }
     if(width!==844)await page.screenshot({path:'qa-dynamic/'+width+'-'+name+'-'+theme+'.png',fullPage:true,animations:'disabled'});
     count++;
    }
