@@ -120,3 +120,8 @@ html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-wr
  #app .drill-grid .drill-metrics{gap:5px}
  #app .drill-grid .drill-metrics>div{padding-inline:3px}
 }
+
+/* Dark appearance: official v0.9 logo; title contrast. Light assets and certificate source unchanged. */
+html[data-tc-appearance="dark"] body>header .ml-portal-link{background:transparent}
+html[data-tc-appearance="dark"] body>header .ml-brand-symbol{content:url("./assets/brand/v0.9/manaty-symbol-dark.svg");background:transparent}
+html[data-tc-appearance="dark"] body>header h1{color:#f2f7ff!important}
