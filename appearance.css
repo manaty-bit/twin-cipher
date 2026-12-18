@@ -14,9 +14,9 @@ html[data-tc-appearance] body :where(header,.panel,dialog) {background:var(--tc-
 html[data-tc-appearance] #tcToolbar {justify-content:flex-start;align-items:center;gap:6px}
 html[data-tc-appearance] #tcToolbar .tc-teacher-group {margin-left:auto}
 html[data-tc-appearance] #tcToolbar button {min-height:44px}
-html[data-tc-appearance] #tcToolbar .tc-switch {background:var(--tc-surface);border:1px solid var(--tc-border)}
+html[data-tc-appearance] #tcToolbar .tc-switch {background:var(--tc-surface);border:0;border-radius:12px}
 html[data-tc-appearance] #tcToolbar .tc-switch button {background:var(--tc-surface);color:var(--tc-ink)}
-html[data-tc-appearance] #tcToolbar .tc-switch button[aria-pressed=true] {background:var(--tc-primary);color:white}
+html[data-tc-appearance] #tcToolbar .tc-switch button[aria-pressed=true] {background:var(--tc-primary);color:white;border-color:var(--tc-primary)}
 html[data-tc-appearance] :where(button,input,select,summary,a):focus-visible {outline:3px solid var(--tc-info)!important;outline-offset:2px}
 html[data-tc-appearance] #tcTeacherMenu {background:var(--tc-surface);color:var(--tc-ink);border-color:var(--tc-control)}
 html[data-tc-appearance] #tcTeacherMenu button {background:var(--tc-subtle);color:var(--tc-ink);border-color:var(--tc-control)}
@@ -44,3 +44,11 @@ html[data-tc-appearance="dark"] body :where(.worked-hint,.worked-hint-toggle,.ra
 html[data-tc-appearance="dark"] body :where(h1,h2,h3,.mission-heading strong,.worked-step>strong,.v2-history summary,.v2-hub-grid b) {color:var(--tc-ink)!important}
 html[data-tc-appearance="dark"] body :where(a) {color:var(--tc-info)}
 @media(prefers-reduced-motion:reduce){html[data-tc-appearance] body * {animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+@media(max-width:600px){
+ html[data-tc-appearance] #tcToolbar .tc-switch:first-child{order:0}
+ html[data-tc-appearance] #tcToolbar .tc-teacher-group{order:1}
+ html[data-tc-appearance] #tcToolbar .tc-switch:not(:first-child){order:2}
+ html[data-tc-appearance] #tcToolbar .tc-switch button{padding-inline:8px}
+ html[data-tc-appearance] #tcToolbar .tc-teacher-group #tcTeacherBadge{padding-inline:8px}
+}
