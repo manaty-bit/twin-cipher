@@ -25,7 +25,7 @@ html[data-tc-appearance="dark"] body :where(button,input,select) {background:var
 html[data-tc-appearance="dark"] body :where(button.primary,button.active,button[aria-pressed=true]) {background:var(--tc-primary);color:white}
 html[data-tc-appearance="dark"] body :where(.mission-home,.mission-heading,.mission-group,.mission-extra,.mission-progress,.v2-hero,.drill-metrics div,.v2-metrics div,.drill-range,.rapid-scope-group,.tc-awards>div,.worked-step,.history,.v2-history) {background:var(--tc-surface)!important;color:var(--tc-ink)!important;border-color:var(--tc-border)!important;box-shadow:none}
 html[data-tc-appearance="dark"] .mission-group {--tone:#a8d1ff;--wash:#293d52;--edge:#60788c}
-html[data-tc-appearance="dark"] .mission-group.intermediate {--tone:#8de0b5;--wash:#203e33;--edge:#56806e}
+html[data-tc-appearance="dark"] .mission-group.applied {--tone:#8de0b5;--wash:#203e33;--edge:#56806e}
 html[data-tc-appearance="dark"] .mission-group.advanced {--tone:#d9bfff;--wash:#3a3150;--edge:#78669b}
 html[data-tc-appearance="dark"] .mission-home .mission-card {background:var(--wash,var(--tc-subtle))!important;color:var(--tc-ink)!important;border-color:var(--edge,var(--tc-border));box-shadow:none}
 html[data-tc-appearance="dark"] .tc-simple .mission-home .mission-card:not(.mission-final) {background:var(--tc-surface)!important}
