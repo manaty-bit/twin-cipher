@@ -58,6 +58,11 @@ try{
     });
     assert.ok(result.overflow<=2,width+'/'+name+'/'+theme+' overflow '+result.overflow);
     for(const e of result.checked){assert.ok(e.ratio>=4.5,width+'/'+name+'/'+theme+' contrast '+JSON.stringify(e));contrastCount++}
+    if(name==='quiz'&&theme==='dark'){
+     const colors=await page.evaluate(()=>[getComputedStyle(document.querySelector('.v2-wrong')).color,getComputedStyle(document.querySelector('.v2-correct')).color]);
+     assert.deepEqual(colors,['rgb(255, 180, 169)','rgb(141, 224, 181)'],'mini quiz answer states');
+    }
+    if(name==='combo-correct'&&theme==='dark')assert.equal(await page.locator('.drill-field:disabled').first().evaluate(e=>getComputedStyle(e).color),'rgb(141, 224, 181)');
     if(name==='rapid-result'&&theme==='dark'){
      const colors=await page.evaluate(()=>[getComputedStyle(document.querySelector('.rapid-fields .rapid-wrong')).color,getComputedStyle(document.querySelector('.rapid-fields .rapid-right')).color]);
      assert.deepEqual(colors,['rgb(255, 180, 169)','rgb(141, 224, 181)'],'wrong and correct fields must not share the same semantic color');
