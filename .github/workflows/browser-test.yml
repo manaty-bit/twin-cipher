@@ -24,3 +24,9 @@ jobs:
         with:
           name: twin-appearance
           path: qa-appearance/*.png
+      - run: node tests/dynamic-appearance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twin-dynamic-appearance
+          path: qa-dynamic/*.png
