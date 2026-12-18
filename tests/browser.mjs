@@ -63,11 +63,13 @@ try {
  }
  assert.equal(await page.evaluate(()=>phase),'done');
  assert.equal(await page.evaluate(()=>tcRecords[1].masteryClears),round+1);
- if(round<4)assert.equal(await page.getByRole('button',{name:'賞状を保存'}).count(),0);
+ if(round<4)assert.equal(await page.getByRole('button',{name:'認定証を保存'}).count(),0);
  }
  assert.equal(await page.evaluate(()=>tcRecords[1].grade),'gold');
- await page.getByRole('button',{name:'賞状を保存'}).click();
+ await page.getByRole('button',{name:'認定証を保存'}).click();
  await page.locator('#tcName').fill('Test learner');
+ await page.waitForFunction(()=>document.querySelector('#tcCert img')?.naturalWidth===2400);
+ assert.equal(await page.locator('#tcCert img').evaluate(e=>e.naturalHeight),1600);
  const download=page.waitForEvent('download');
  await page.getByRole('button',{name:'PNG 保存'}).click();
  assert.match((await download).suggestedFilename(),/\.png$/);
@@ -221,6 +223,27 @@ try {
    if(process.env.QA_ARTIFACTS){await (await import('node:fs/promises')).mkdir(process.env.QA_ARTIFACTS,{recursive:true});await page.screenshot({path:process.env.QA_ARTIFACTS+'/twin-home-'+width+'.png',fullPage:true});}
    assert.ok(await page.locator('.mission-card-top').evaluateAll(els=>els.every(e=>{const a=e.querySelector('.mission-no').getBoundingClientRect(),b=e.querySelector('.mission-symbol').getBoundingClientRect();return (a.right<=b.left+1||a.bottom<=b.top+1)&&b.right<=e.closest('.mission-card').getBoundingClientRect().right+1&&b.left>=e.closest('.mission-card').getBoundingClientRect().left-1})), 'icon overlap at '+width);
  }
+ assert.deepEqual(errors,[]);
+ await page.evaluate(()=>{
+  tcRecords={};phase='guided';usedHint=true;
+  for(const k of stageOrder.slice(1))for(let j=0;j<5;j++){tcAttempt(k);tcAward(k,1)}
+ });
+ await page.waitForFunction(()=>tcRecords[1].diploma?.code&&stageOrder.slice(1).every(k=>tcRecords[k].proofs.silver.code));
+ const before=await page.evaluate(()=>JSON.stringify([tcRecords[1].diploma,tcRecords[1].proofs.silver]));
+ await page.evaluate(()=>{usedHint=false;for(let j=0;j<6;j++){tcAttempt(1);tcAward(1,0)}});
+ await page.waitForFunction(()=>tcRecords[1].proofs.gold.code);
+ await page.reload();
+ assert.equal(await page.evaluate(()=>JSON.stringify([tcRecords[1].diploma,tcRecords[1].proofs.silver])),before);
+ for(const [i,g,l] of [[1,'silver','ja'],[1,'gold','en'],[0,null,'zh']]){
+  await page.evaluate(([k,lang])=>{tcSetLang(lang);tcCertificate(k)},[i,l]);
+  if(g)await page.locator('#tcCert select').selectOption(g);
+  await page.locator('#tcName').fill('長い名前の確認用テスト'.repeat(3));
+  await page.waitForFunction(()=>document.querySelector('#tcCert img')?.naturalWidth===2400&&!document.querySelector('#tcCert .primary').disabled);
+  const dl=page.waitForEvent('download');await page.locator('#tcCert .primary').click();
+  await (await dl).saveAs('qa-appearance/cert-'+l+'.png');
+ }
+ assert.equal(await page.evaluate(()=>Object.values(localStorage).some(x=>x.includes('長い名前'))),false);
+ assert.equal(await page.evaluate(async()=>{tcRecords[1].diploma.data.at++;try{await tcProof.draw(0,null,'');return false}catch{return true}}),true);
  assert.deepEqual(errors,[]);
  console.log('Browser smoke test passed');
 }finally{clearTimeout(deadline);await browser.close()}

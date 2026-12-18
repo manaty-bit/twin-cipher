@@ -13,6 +13,21 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: node tests/browser.mjs
       - run: node tests/practice.mjs
+      - run: node tests/teacher-session.cjs
+      - run: node tests/teacher-browser.mjs
+      - run: node tests/appearance.mjs
+      - run: node tests/release-webkit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twin-appearance
+          path: qa-appearance/*.png
+      - run: node tests/dynamic-appearance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twin-dynamic-appearance
+          path: qa-dynamic/*.png
