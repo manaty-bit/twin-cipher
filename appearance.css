@@ -120,3 +120,8 @@ html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-wr
  #app .drill-grid .drill-metrics{gap:5px}
  #app .drill-grid .drill-metrics>div{padding-inline:3px}
 }
+
+html[data-tc-appearance=dark] .mission-extras .mission-combo small{color:#fff!important;opacity:1}
+html[data-tc-appearance=light] body footer{color:#47576b}
+html[data-tc-appearance=light] #app :is(.system,.stackcalc) .x{color:#174c9e}
+html[data-tc-appearance=light] #app .stackcalc small{color:#425671}
