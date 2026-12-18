@@ -91,3 +91,8 @@ html[data-tc-appearance="dark"] #app .rapid-grid .rapid-fields button.drill-fiel
 html[data-tc-appearance="dark"] #app .rapid-grid .rapid-fields button.drill-field.rapid-wrong:disabled{background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important}
 html[data-tc-appearance="dark"] #app .rapid-ok{color:var(--tc-good)!important}
 html[data-tc-appearance="dark"] #app .rapid-no{color:var(--tc-error)!important}
+
+/* Explicit reviewed answer rules outrank the generic scope-control cascade. */
+html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-correct:disabled,
+html[data-tc-appearance="dark"] #app .drill-grid:not(.rapid-grid) .drill-fields button.drill-field:disabled{background:var(--tc-good-bg)!important;color:var(--tc-good)!important;border-color:var(--tc-good)!important;opacity:1}
+html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-wrong:disabled{background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important;opacity:1}
