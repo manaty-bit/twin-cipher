@@ -19,7 +19,7 @@ try{
  await normal.goto(url);
  // Seed synthetic normal records and preferences. Do not seed the teacher tab.
  await normal.evaluate(()=>{
-  localStorage.setItem('twinLang','en');localStorage.setItem('twinMode','fun');
+  localStorage.setItem('twinLang','en');localStorage.setItem('twinMode','fun');localStorage.setItem('twinAppearance','dark');
   localStorage.setItem('twinCompleted','19');localStorage.setItem('twinStageWins','{"1":5}');
   localStorage.setItem('twinRecognition','{"1":{"grade":"gold","masteryClears":5,"masteryStreak":5}}');
   localStorage.setItem('twinTimedBest','23');localStorage.setItem('twinComboBest','12');
@@ -40,8 +40,8 @@ try{
   await normal.locator('#tcTeacherStart').click();
   const demo=await opening;demo.on('dialog',d=>d.accept());
   await demo.locator('#tcTeacherBadge').waitFor();
-  const fresh=()=>demo.evaluate(()=>({active:twinSession.active,lang:tcLang,mode:tcMode,completed,records:Object.keys(tcRecords),best:[tcBest,drillBest,rapidBest],saving:v2Saving(),access:window.sharedAccess}));
-  const expected={active:true,lang:'ja',mode:'simple',completed:0,records:[],best:[0,0,0],saving:true,access:[]};
+  const fresh=()=>demo.evaluate(()=>({active:twinSession.active,lang:tcLang,mode:tcMode,appearance:tcAppearance,completed,records:Object.keys(tcRecords),best:[tcBest,drillBest,rapidBest],saving:v2Saving(),access:window.sharedAccess}));
+  const expected={active:true,lang:'ja',mode:'simple',appearance:'light',completed:0,records:[],best:[0,0,0],saving:true,access:[]};
   assert.deepEqual(await fresh(),expected);
   for(const [width,height] of [[320,568],[390,844],[844,390],[1366,768]]){
    await demo.setViewportSize({width,height});
@@ -56,6 +56,8 @@ try{
   await demo.getByRole('button',{name:'FUN',exact:true}).click();
   assert.equal(await demo.locator('#tcTeacherBadge').textContent(),'Teaching ▾');
   assert.equal(await demo.evaluate(()=>tcMode),'fun');
+  await demo.locator('#tcDark').click();
+  assert.equal(await demo.evaluate(()=>tcAppearance),'dark');
   // Drive existing record-producing methods without changing their mathematics.
   await demo.evaluate(()=>{
    start(1);phase='guided';usedHint=false;
@@ -66,6 +68,8 @@ try{
    tcBest=9;tcSave();
   });
   assert.equal(await demo.evaluate(()=>tcRecords[1].grade),'gold');
+  await demo.evaluate(()=>{tcCertificate(1);tcPNG(1)});
+  assert.equal(await demo.locator('#tcCert').count(),0);
   assert.equal(await demo.evaluate(()=>twinSession.storage.getItem('twinTimedBest')),'9');
   assert.equal(await snapshot(),before);
   await demo.evaluate(()=>v2Privacy());
