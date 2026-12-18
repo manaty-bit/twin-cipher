@@ -1,0 +1,46 @@
+/* Phase 6: appearance is independent of interaction/animation mode. */
+:root[data-tc-appearance] {
+ --tc-canvas:#f3f4f6;--tc-surface:#fff;--tc-subtle:#edf2f7;--tc-ink:#25303c;--tc-muted:#4e6071;--tc-border:#bfcad6;--tc-control:#7d8b9b;--tc-primary:#285a91;
+ --tc-info:#24578e;--tc-info-bg:#eaf2fc;--tc-good:#19634e;--tc-good-bg:#e6f3eb;--tc-error:#963b33;--tc-error-bg:#fceeea;--tc-note:#84500d;--tc-note-bg:#fff2d9;--tc-math:#fff;
+ color-scheme:light;
+}
+:root[data-tc-appearance="dark"] {
+ --tc-canvas:#181d24;--tc-surface:#252d38;--tc-subtle:#2d3948;--tc-ink:#e8edf5;--tc-muted:#bcc9d8;--tc-border:#465364;--tc-control:#8295aa;--tc-primary:#315f96;
+ --tc-info:#a8d1ff;--tc-info-bg:#293d52;--tc-good:#8de0b5;--tc-good-bg:#203e33;--tc-error:#ffb4a9;--tc-error-bg:#4b2c2b;--tc-note:#ffd18d;--tc-note-bg:#493b26;--tc-math:#172638;
+ --ink:var(--tc-ink);--line:var(--tc-border);color-scheme:dark;
+}
+html[data-tc-appearance] body {background:var(--tc-canvas)!important;color:var(--tc-ink)}
+html[data-tc-appearance] body :where(header,.panel,dialog) {background:var(--tc-surface)!important;color:var(--tc-ink);border-color:var(--tc-border)!important;box-shadow:none}
+html[data-tc-appearance] #tcToolbar {justify-content:flex-start;align-items:center;gap:6px}
+html[data-tc-appearance] #tcToolbar .tc-teacher-group {margin-left:auto}
+html[data-tc-appearance] #tcToolbar button {min-height:44px}
+html[data-tc-appearance] #tcToolbar .tc-switch {background:var(--tc-surface);border:1px solid var(--tc-border)}
+html[data-tc-appearance] #tcToolbar .tc-switch button {background:var(--tc-surface);color:var(--tc-ink)}
+html[data-tc-appearance] #tcToolbar .tc-switch button[aria-pressed=true] {background:var(--tc-primary);color:white}
+html[data-tc-appearance] :where(button,input,select,summary,a):focus-visible {outline:3px solid var(--tc-info)!important;outline-offset:2px}
+html[data-tc-appearance] #tcTeacherMenu {background:var(--tc-surface);color:var(--tc-ink);border-color:var(--tc-control)}
+html[data-tc-appearance] #tcTeacherMenu button {background:var(--tc-subtle);color:var(--tc-ink);border-color:var(--tc-control)}
+html[data-tc-appearance] .tc-simple .win {display:inline-block}
+html[data-tc-appearance="dark"] body :where(button,input,select) {background:var(--tc-subtle);color:var(--tc-ink);border-color:var(--tc-control);box-shadow:none}
+html[data-tc-appearance="dark"] body :where(button.primary,button.active,button[aria-pressed=true]) {background:var(--tc-primary);color:white}
+html[data-tc-appearance="dark"] body :where(.mission-home,.mission-heading,.mission-group,.mission-extra,.mission-progress,.v2-hero,.drill-metrics div,.v2-metrics div,.drill-range,.rapid-scope-group,.tc-awards>div,.worked-step,.history,.v2-history) {background:var(--tc-surface)!important;color:var(--tc-ink)!important;border-color:var(--tc-border)!important;box-shadow:none}
+html[data-tc-appearance="dark"] .mission-group {--tone:#a8d1ff;--wash:#293d52;--edge:#60788c}
+html[data-tc-appearance="dark"] .mission-group.intermediate {--tone:#8de0b5;--wash:#203e33;--edge:#56806e}
+html[data-tc-appearance="dark"] .mission-group.advanced {--tone:#d9bfff;--wash:#3a3150;--edge:#78669b}
+html[data-tc-appearance="dark"] .mission-home .mission-card {background:var(--wash,var(--tc-subtle))!important;color:var(--tc-ink)!important;border-color:var(--edge,var(--tc-border));box-shadow:none}
+html[data-tc-appearance="dark"] .tc-simple .mission-home .mission-card:not(.mission-final) {background:var(--tc-surface)!important}
+html[data-tc-appearance="dark"] .mission-home .mission-final {--tone:var(--tc-info);--wash:var(--tc-info-bg);--edge:var(--tc-control)}
+html[data-tc-appearance="dark"] body :where(.mission-desc,.mission-heading p,.mission-group-label span,.mission-final .mission-desc,.mission-final small,small,.muted,footer,.stacknote,.stackprompt,.guide-prompt,.worked-hint-head small,.rapid-hint-note,.drill-msg) {color:var(--tc-muted)!important}
+html[data-tc-appearance="dark"] body :where(.system,.asystem,.abcchain,.xyzsystem,.stackcalc,.astack,.guideequation,.guide-task,.drill-chain,.v2-equation,.mobile-ratio-current,.sourceeq) {background:var(--tc-math)!important;color:var(--tc-ink)!important;border-color:var(--tc-border)!important}
+html[data-tc-appearance="dark"] body :where(.eq,.mathline,.stackop,.asysrow,.astackrow) {color:var(--tc-ink)!important}
+html[data-tc-appearance="dark"] body :where(.x,.stackcalc .x,.astack .x) {color:#a8d1ff!important}
+html[data-tc-appearance="dark"] body :where(.y,.stackcalc .y,.astack .y) {color:#ffb6dc!important}
+html[data-tc-appearance="dark"] body :where(.z,.stackcalc .z,.astack .z) {color:#9ee0d8!important}
+html[data-tc-appearance="dark"] body :where(.stackrule,.astackrule) {border-color:var(--tc-control)!important}
+html[data-tc-appearance="dark"] body :where(.workcard,.source,.feedback,.drill-selected,.drill-focused,.tag,.missionbanner,.pairchip,.target) {background:var(--tc-info-bg)!important;color:var(--tc-info)!important;border-color:var(--tc-border)!important}
+html[data-tc-appearance="dark"] body :where(.knownvalue,.final-system,.good,.feedback.good,.drill-success,.v2-correct,.intro-good,.pair.ok) {background:var(--tc-good-bg)!important;color:var(--tc-good)!important;border-color:var(--tc-good)!important}
+html[data-tc-appearance="dark"] body :where(.feedback.bad,.drill-error,.v2-wrong,.intro-wrong) {background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important}
+html[data-tc-appearance="dark"] body :where(.worked-hint,.worked-hint-toggle,.rapid-hint-choices button,.stage-note,#stats,.tc-medal,.win) {background:var(--tc-note-bg)!important;color:var(--tc-note)!important;border-color:var(--tc-border)!important}
+html[data-tc-appearance="dark"] body :where(h1,h2,h3,.mission-heading strong,.worked-step>strong,.v2-history summary,.v2-hub-grid b) {color:var(--tc-ink)!important}
+html[data-tc-appearance="dark"] body :where(a) {color:var(--tc-info)}
+@media(prefers-reduced-motion:reduce){html[data-tc-appearance] body * {animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
