@@ -96,3 +96,27 @@ html[data-tc-appearance="dark"] #app .rapid-no{color:var(--tc-error)!important}
 html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-correct:disabled,
 html[data-tc-appearance="dark"] #app .drill-grid:not(.rapid-grid) .drill-fields button.drill-field:disabled{background:var(--tc-good-bg)!important;color:var(--tc-good)!important;border-color:var(--tc-good)!important;opacity:1}
 html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-wrong:disabled{background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important;opacity:1}
+
+/* Keep the equation and primary controls together on classroom laptops. */
+@media(min-width:1100px) and (max-height:820px){
+ body:has(#app .grid) header{padding-block:5px}
+ body:has(#app .grid) header h1{font-size:24px;margin:0}
+ body:has(#app .grid) main{padding-block:6px}
+ body:has(#app .grid) #nav{margin-block:0 8px}
+ #app .grid>.panel{padding:12px}
+ #app .grid h2{font-size:21px;margin:6px 0}
+ #app .grid .controls,#app .grid .progress,#app .grid .stackcalc,#app .grid .scalechoices,#app .grid .drill-metrics{margin-block:6px}
+ #app .grid .feedback{min-height:44px;padding:6px 10px}
+ #app .grid .drill-metrics strong{font-size:23px}
+ #app .grid .drill-metrics>div{padding-block:4px}
+ #app .grid .keypad{gap:5px;margin-block:6px}
+}
+@media(max-width:420px){
+ #app .drill-grid .drill-fields{flex-wrap:wrap}
+ #app .drill-grid .drill-field{min-width:0;overflow-x:auto}
+ #app .drill-grid .drill-keys button{padding-inline:2px;overflow-wrap:anywhere}
+ #app .drill-scopes button strong,#app .drill-metrics small,#app .v2-metrics small{overflow-wrap:anywhere}
+ #app .drill-grid .panel,#app .drill-setup{padding-inline:9px}
+ #app .drill-grid .drill-metrics{gap:5px}
+ #app .drill-grid .drill-metrics>div{padding-inline:3px}
+}
