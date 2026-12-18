@@ -48,6 +48,116 @@ const tcProof=(()=>{
   const g=grade||a.grade;
   return a.proofs?.[g]||(g===a.grade?{legacy:true,grade:g,at:Date.parse(a.at),old:!a.masteryAward}:null)
  }
+// MANATY LAB certificate v1. Render only from the captured record and the optional display name.
+ function paintCertificate(c,logo,r,name,details){
+ const heading=()=>details.title,grade=()=>details.grade,gold2='#e6be70';
+ const id=r.challengeId,isGold=r.tier==='GOLD',english=document.documentElement.lang==='en';
+ const g=c.getContext('2d'),app="TWIN CIPHER",N="#503471",G=isGold?'#90601d':'#435d76',P=isGold?'#fcf6e9':'#f6f9fc';
+ const S=document.documentElement.lang==='zh-CN'?'"Noto Serif CJK SC","Songti SC",serif':'"Noto Serif CJK JP","Yu Mincho",serif',E='"Cormorant Garamond","Times New Roman",serif',J=document.documentElement.lang==='zh-CN'?'"Noto Sans CJK SC","PingFang SC",sans-serif':'"Noto Sans CJK JP","Hiragino Sans",sans-serif',T=2*Math.PI;
+ function gradient(x,y,u,v,...cs){let b=g.createLinearGradient(x,y,u,v);cs.forEach((s,i)=>b.addColorStop(i/(cs.length-1),s));return b}
+const gold=gradient(0,0,2400,650,(isGold?'#ad7e35':'#778596'),(isGold?'#ffe4a1':'#d7e5f6'),(isGold?'#b88430':'#7d8b9c'),(isGold?'#ffdfa1':'#d4e2f3'),(isGold?'#b57c28':'#778596'))
+function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function path(ps,f,w=0){g.beginPath();ps.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(w){g.strokeStyle=f;g.lineWidth=w;g.stroke()}else{g.fillStyle=f;g.fill()}}
+function line(x,y,u,v,f,w=2){path([[x,y],[u,v]],f,w)}
+function circ(x,y,r,f,w=0){g.beginPath();g.arc(x,y,r,0,T);if(w){g.strokeStyle=f;g.lineWidth=w;g.stroke()}else{g.fillStyle=f;g.fill()}}
+function txt(s,x,y,z,f=N,font=S,space=0,weight=700,max=1960){
+ g.textAlign='center';g.fillStyle=f;
+ const tracking='letterSpacing' in g;
+ if(tracking)g.letterSpacing=space+'px';
+ for(let size=z;size>=Math.min(z,22);size--){
+  g.font=weight+' '+size+'px '+font;
+  if(g.measureText(s).width<=max){
+   g.fillText(s,x+(tracking?space/2:0),y);
+   if(tracking)g.letterSpacing='0px';
+   return;
+  }
+ }
+ throw Error('width');
+}
+function star(x,y,r,f,n=4,k=.32){path(Array.from({length:n*2},(_,i)=>[x+Math.sin(i*Math.PI/n)*r*(i%2?k:1),y-Math.cos(i*Math.PI/n)*r*(i%2?k:1)]),f)}
+rect(0,0,2400,1600,N)
+for(let i=0;i<2;i++){g.save();if(i){g.translate(2400,1600);g.rotate(Math.PI)}
+for(let j=0;j<22;j++){let a=Array.from({length:1201},(_,m)=>[2*m,56+23*Math.sin(m/12+j*.21)+9*Math.sin(m/6-j*.13)]);path(a,(isGold?'#d4ad624d':'#a3b1c24d'),1);path(a.map(([x,y])=>[y,x]),(isGold?'#d4ad624d':'#a3b1c24d'),1)}
+g.restore()}
+for(let d of [22,91,100]){g.strokeStyle=gold;g.lineWidth=d===91?6:2;g.strokeRect(d,d,2400-2*d,1600-2*d)}
+rect(105,105,2190,1390,P)
+g.save();g.beginPath();g.rect(105,105,2190,1389);g.clip()
+for(let side of [0,1]){g.save();if(side){g.translate(2400,0);g.scale(-1,1)}
+for(let i=0;i<25;i++){let a=[];for(let x=105;x<546;x+=3)a.push([x,1290-118*Math.sin((x-100)/175)-i*7]);path(a,gradient(105,0,550,0,N+'66',N+'44',N+'00'),1.6)}
+g.restore()}
+g.restore()
+rect(105,1280,2190,215,N);rect(105,1276,2190,6,gold)
+for(let i=0;i<4;i++){g.save();g.translate(i%2?2400:0,i>1?1600:0);g.scale(i%2?-1:1,i>1?-1:1)
+path([[23,23],[226,23],[23,226]],N);path([[24,225],[225,24]],gold,4);star(83,83,47,gold);star(83,83,27,N);star(83,83,14,gold);g.restore()}
+g.drawImage(logo,202,186,145,85)
+txt('MANATY LAB',570,249,49,N,E,4,700,408)
+txt(app,1960,249,app.length>12?44:51,N,E,3,700,530)
+for(let side of [-1,1]){g.save();g.translate(1200,0);g.scale(side,1);
+line(222,233,332,233,(isGold?'#bb954b':'#8b99aa'));star(347,233,11,G)
+path([[8,230],[104,185],[182,395],[112,378],[77,433]],N);line(104,219,166,390,(isGold?'#dab260':'#a8b6c7'),4);line(41,284,82,419,(isGold?'#dab260':'#a8b6c7'),4)
+g.restore()}
+const foil=gradient(1055,85,1330,321,(isGold?'#8c5921':'#556374'),(isGold?'#f6ce70':'#c3d1e2'),(isGold?'#fff1b2':'#e1efff'),(isGold?'#c1882d':'#8290a1'),(isGold?'#f9d581':'#c9d7e8'),(isGold?'#84501a':'#4c5a6b'))
+g.save();g.shadowColor=(isGold?'#41250044':'#1c2a3b44');g.shadowBlur=18;g.shadowOffsetY=10;star(1200,225,168,foil,56,.954);g.restore()
+circ(1200,225,151,foil);circ(1200,225,143,(isGold?'#976222':'#5e6c7d'),3);circ(1200,225,126,N);circ(1200,225,116,(isGold?'#e5bf73':'#b5c3d4'),2)
+for(let i=0;i<80;i++)circ(1200+134*Math.sin(i*T/80),225+134*Math.cos(i*T/80),2.5,(isGold?'#986521':'#5f6d7e'))
+if(!r.tier)star(1200,170,27,foil);else if(isGold)star(1200,170,34,foil,5,.46);else path([[1200,138],[1230,170],[1200,202],[1170,170]],foil);for(let d of [-1,1])star(1200+d*58,185,12,foil)
+txt(!r.tier?'LAB':isGold?'GOLD':'SILVER',1200,254,54,(isGold?'#ffe1a0':'#d6e4f5'),E,2,700,199);txt(grade(r),1200,302,33,(isGold?'#ffdd95':'#d2e0f1'),S,0,700,150)
+txt(heading(id),1200,555,english?82:128,N,english?E:S,english?1:32,700,1300)
+txt(english?app+'   ·   '+details.scope:'CERTIFICATE OF ACHIEVEMENT',1200,641,38,G,E,7,700,1020)
+for(let d of [-1,1]){g.save();g.translate(1200,0);g.scale(d,1)
+line(40,880,519,880,(isGold?'#ba904b':'#8896a7'),2)
+for(let i=0;i<3;i++)star(552+i*86,429-i*36,i===1?18:9,(isGold?'#c19440':'#8b99aa'))
+g.restore()}
+function emblem(side){
+g.save();g.translate(1200+side*760,726);g.lineJoin='round';g.lineCap='round'
+const L=(x,y,u,v,col=N,w=7)=>line(x,y,u,v,col,w),dot=(x,y,r=11)=>{circ(x,y,r+4,P);circ(x,y,r,G)},arc=(x,y,r,a,b,col,w)=>{g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=col;g.lineWidth=w;g.stroke()},curve=(a,b,f,col=N,w=8)=>path(Array.from({length:201},(_,i)=>{let t=a+(b-a)*i/200;return f(t)}),col,w)
+circ(0,0,225,N+'0a');circ(0,0,226,G,2);circ(0,0,215,N+'60',2)
+for(let i=0;i<72;i++){let t=i*T/72;L(226*Math.cos(t),226*Math.sin(t),(i%3?232:241)*Math.cos(t),(i%3?232:241)*Math.sin(t),G,2)}
+for(let d of [-1,1]){star(0,d*228,18,G);star(d*228,0,13,G)}
+const grid=(cx,cy)=>{for(let m=-160;m<=160;m+=40){let y=Math.sqrt(177**2-m*m);L(m,-y,m,y,N+'20',2);L(-y,m,y,m,N+'20',2)}
+let v=Math.sqrt(185**2-cy*cy),u=Math.sqrt(185**2-cx*cx);L(-v,cy,v,cy,N+'96',3);L(cx,-u,cx,u,N+'96',3);path([[v+6,cy],[v-13,cy-8],[v-13,cy+8]],N);path([[cx,-u-6],[cx-8,-u+13],[cx+8,-u+13]],N)}
+
+ if(side<0){grid(-94,56);L(-119,121,122,-120,N,9);L(-93,-143,143,93,G,9);dot(26,-24,13)}
+ else{txt('x + y = 5',0,-59,51,N,S);txt('x − y = 1',0,13,51,N,S);L(-104,46,104,46,G,3);txt('(3, 2)',0,123,68,G,S)}
+g.restore()}
+
+emblem(-1);emblem(1)
+star(1200,880,19,G)
+
+  function updateName(name){
+ rect(700,660,1000,204,P);
+ // Keep all name-dependent pixels in a fixed band, including on reissue.
+ if(name){
+  g.save();try{g.beginPath();g.rect(700,660,1000,204);g.clip();
+  g.font='700 60px '+S;
+  if(g.measureText(name).width>946){
+   const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(name),x=>x.segment):Array.from(name);
+   const mid=Math.ceil(chars.length/2);
+   txt(chars.slice(0,mid).join(''),1200,745,78,N,S,0,700,940);
+   txt(chars.slice(mid).join(''),1200,834,78,N,S,0,700,940);
+  }else txt(name,1200,810,116,N,S,5,700,940);
+  }finally{g.restore()}
+ }else{
+  for(const d of [-1,1])line(1200+d*50,764,1200+d*224,764,G,2);
+  star(1200,764,24,G);
+ }
+
+ };
+ 
+ updateName(name);
+ const {subject,lines,footer,stamp}=details;
+ txt(subject,1200,961,53,G,S,1,700,1080);
+ const rows=Math.ceil(lines.length/2);
+ lines.forEach((v,i)=>{
+  if(lines.length<=3)txt(v,1200,1040+i*83,43,N,S,0,700,1350);
+  else txt(v,i<rows?790:1610,1038+i%rows*64,37,N,J,0,600,775);
+ });
+ txt(stamp,1200,1364,44,'#fffaf2',J,0,700,1880);
+ txt(footer,1200,1440,32,'#fffaf2',J,0,400,1970);
+ rect(185,1502,2030,72,N);
+ txt(details.note,1200,1547,26,'#fffaf2',J,0,400,1980);
+ }
+
  async function draw(i,grade,name){
   const p=get(i,grade);if(!p||twinSession.active)throw Error('unavailable');
   const d=p.data||p;
@@ -57,32 +167,26 @@ const tcProof=(()=>{
   }
   await document.fonts.ready;
   const c=document.createElement('canvas');c.width=2400;c.height=1600;
-  const x=c.getContext('2d'),t=tcT,gold=!i||d.grade==='gold',accent=gold?'#906318':'#50677e',ink='#19334b';
-  function line(s,y,size,bold=false,color=ink,cx=1200,w=2090){
-   do{x.font=(bold?'700 ':'400 ')+size+'px system-ui,sans-serif';size--}while(x.measureText(s).width>w&&size>=30);
-   if(x.measureText(s).width>w)throw Error('long');
-   x.fillStyle=color;x.textAlign='center';x.fillText(s,cx,y)
-  }
-  x.fillStyle='#fffef9';x.fillRect(0,0,2400,1600);
-  x.strokeStyle=accent;x.lineWidth=12;x.strokeRect(48,48,2304,1504);x.lineWidth=2;x.strokeRect(72,72,2256,1456);
+  const t=tcT,gold=d.grade==='gold';
   await logo.decode();
-  x.drawImage(logo,725,110,139,81);
-  line('MANATY LAB   /   TWIN CIPHER',170,46,true,accent,1280,790);
-  line(i?(gold?'★ ':'◆ ')+tcGrade(d.grade)+'  ·  '+t('認定証','Certificate','学习证书'):t('卒業証明書','Graduation certificate','毕业证书'),338,106,true);
-  line(name||t('学習者','Learner','学习者'),505,82,true);
-  line(i?tcStageName(i):t('全8学習ステージ達成','All eight learning stages completed','完成全部8个学习关卡'),635,59,true,accent);
+  const lines=[];
   if(i){
-   line(d.old?t('旧認定基準で達成','Earned under earlier criteria','按旧标准获得'):gold?t('ヒントなしで5問連続正解','Five consecutive unaided clears','无提示连续答对5题'):t('5問クリア','Five problems cleared','完成5题'),789,51);
+   lines.push(d.old?t('旧認定基準で達成','Earned under earlier criteria','按旧标准获得'):gold?t('ヒントなしで5問連続正解','Five consecutive unaided clears','无提示连续答对5题'):t('5問クリア','Five problems cleared','完成5题'));
    if(!p.legacy){
-    line(t('達成時の挑戦回数','Attempts at achievement','达成时挑战次数')+'  '+d.attempts+'     /     '+t('最高連続正解','Best unaided streak','最高无提示连对')+'  '+d.best,910,43);
-    if(d.ms!=null)line(t('クリアした問題の累計時間','Time on completed problems','已完成题目累计用时')+'  '+Math.floor(d.ms/60000)+':'+String(Math.floor(d.ms/1000)%60).padStart(2,'0')+'.'+String(d.ms%1000).padStart(3,'0'),1020,41);
+    lines.push(t('達成時の挑戦回数','Attempts at achievement','达成时挑战次数')+'  '+d.attempts+'     /     '+t('最高連続正解','Best unaided streak','最高无提示连对')+'  '+d.best);
+    if(d.ms!=null)lines.push(t('クリアした問題の累計時間','Time on completed problems','已完成题目累计用时')+'  '+Math.floor(d.ms/60000)+':'+String(Math.floor(d.ms/1000)%60).padStart(2,'0')+'.'+String(d.ms%1000).padStart(3,'0'));
    }
-  }else d.rows.forEach(([k,g],j)=>line(stageNum(k)+'   '+tcStageName(k)+'   ·   '+tcGrade(g),750+j%4*89,40,true,ink,j<4?680:1720,974));
-  line(p.legacy&&!i?t('旧記録のため初回卒業日時は不明（現在の等級）','Legacy record · First graduation time unknown · Current grades','旧记录 · 首次毕业时间未知 · 当前等级'):Number.isFinite(d.at)?(p.legacy?t('記録日時','Recorded','记录时间'):t('達成日時','Earned','达成时间'))+'   '+jst(d.at):t('日時の記録なし','Date unavailable','时间未知'),1150,42);
-  x.fillStyle='#eef3f6';x.fillRect(142,1210,2116,185);
-  if(p.legacy)line(t('旧記録 · 照合情報なし','Legacy record · No verification code','旧记录 · 无核对码'),1320,40);
-  else{line(t('認定番号','Record ID','证书编号')+'   TC-'+d.id.toUpperCase(),1282,39,true);line(t('照合コード','Check code','核对码')+'   '+p.code,1352,39)}
-  line(t('端末内の学習記録に基づく達成証明です。本人確認や試験成績の証明には使えません。','Based on local learning records. Identity and examination results are not verified.','基于本地学习记录，不作为考试成绩或身份认证。'),1470,32);
+  }else for(const [k,g] of d.rows)lines.push(stageNum(k)+'   '+tcStageName(k)+'   ·   '+tcGrade(g));
+  paintCertificate(c,logo,{tier:i?d.grade.toUpperCase():null},name,{
+   title:t('認定証','Certificate of Achievement','成就证书'),
+   scope:i?'TOPIC':'COMPREHENSIVE',
+   grade:i?(gold?'★ ':'◆ ')+tcGrade(d.grade):t('総合','ALL','综合'),
+   subject:i?tcStageName(i):t('全8学習ステージ達成','All eight learning stages completed','完成全部8个学习关卡'),
+   lines,
+   stamp:p.legacy&&!i?t('旧記録のため初回達成日時は不明（現在の等級）','Legacy record · First completion time unknown · Current grades','旧记录 · 首次达成时间未知 · 当前等级'):Number.isFinite(d.at)?(p.legacy?t('記録日時','Recorded','记录时间'):t('達成日時','Earned','达成时间'))+'   '+jst(d.at):t('日時の記録なし','Date unavailable','时间未知'),
+   footer:p.legacy?t('旧記録 · 照合情報なし','Legacy record · No verification code','旧记录 · 无核对码'):t('認定番号','Record ID','证书编号')+' TC-'+d.id.toUpperCase()+'    ◆    '+t('照合コード','Check code','核对码')+'   '+p.code+'   ·   '+d.rule,
+   note:t('端末内の学習記録に基づく認定です。本人確認や試験成績の証明には使えません。','Based on local learning records. Identity and examination results are not verified.','基于本地学习记录，不作为考试成绩或身份认证。')
+  });
   return c.toDataURL('image/png')
  }
  return {begin,award,complete,draw}
