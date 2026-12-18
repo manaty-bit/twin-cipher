@@ -16,7 +16,8 @@ try{
   await page.setViewportSize({width,height});
   for(const stage of (width===320?[-1]:[-1,0,1,2,3,4,5,6,7,8,9])){
    await page.evaluate(s=>s===-1?showHome():start(s),stage);
-   const snapshot=()=>page.evaluate(()=>document.querySelector('#app').innerHTML);
+   await page.evaluate(()=>window.appearancePanel=document.querySelector('#app').firstElementChild);
+   const snapshot=()=>page.evaluate(()=>{const app=document.querySelector('#app'),clone=app.cloneNode(true);for(const e of clone.querySelectorAll('[style]'))e.removeAttribute('style');return JSON.stringify({markup:clone.innerHTML,inputs:[...app.querySelectorAll('input')].map(e=>e.value),same:app.firstElementChild===window.appearancePanel,stage,phase})});
    const original=await snapshot();
    for(const appearance of ['light','dark'])for(const mode of ['simple','fun']){
     await page.evaluate(([a,m])=>{tcSetAppearance(a);tcSetMode(m)},[appearance,mode]);
