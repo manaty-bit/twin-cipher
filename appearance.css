@@ -87,7 +87,7 @@ html[data-tc-appearance] #app :is(.drill-field,.keypad button,.v2-options button
 }
 
 /* Rapid answers are per-variable: a disabled wrong answer must remain red. */
-html[data-tc-appearance="dark"] #app .rapid-fields .drill-field.rapid-right{background:var(--tc-good-bg)!important;color:var(--tc-good)!important;border-color:var(--tc-good)!important}
-html[data-tc-appearance="dark"] #app .rapid-fields .drill-field.rapid-wrong{background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important}
+html[data-tc-appearance="dark"] #app .rapid-grid .rapid-fields button.drill-field.rapid-right:disabled{background:var(--tc-good-bg)!important;color:var(--tc-good)!important;border-color:var(--tc-good)!important}
+html[data-tc-appearance="dark"] #app .rapid-grid .rapid-fields button.drill-field.rapid-wrong:disabled{background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important}
 html[data-tc-appearance="dark"] #app .rapid-ok{color:var(--tc-good)!important}
 html[data-tc-appearance="dark"] #app .rapid-no{color:var(--tc-error)!important}
