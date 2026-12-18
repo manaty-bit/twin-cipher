@@ -36,16 +36,19 @@ try{
   }
  }
  await page.evaluate(()=>{tcSetLang('en');tcSetAppearance('dark');tcSetMode('fun')});
+ await page.locator('#tcSettingsLabel').click();
  assert.equal(await page.locator('#tcDark').innerText(),'Dark');
+ await page.locator('#tcSettingsLabel').click();
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>[tcLang,tcMode,tcAppearance]),['en','fun','dark']);
- await page.evaluate(()=>tcSetLang('zh'));assert.equal(await page.locator('#tcDark').innerText(),'深色');
+ await page.evaluate(()=>tcSetLang('zh'));await page.locator('#tcSettingsLabel').click();assert.equal(await page.locator('#tcDark').innerText(),'深色');await page.locator('#tcSettingsLabel').click();
  await page.evaluate(()=>{localStorage.setItem('twinMode','invalid');localStorage.setItem('twinAppearance','invalid')});
  await page.reload();
  assert.deepEqual(await page.evaluate(()=>[tcMode,tcAppearance]),['simple','light']);
  await page.evaluate(()=>{localStorage.setItem('twinV2NoSave','1');localStorage.setItem('twinTimedBest','42')});
  await page.reload();
  const recordBefore=await page.evaluate(()=>localStorage.getItem('twinTimedBest'));
+ await page.locator('#tcSettingsLabel').click();
  await page.locator('#tcDark').click();await page.getByRole('button',{name:'FUN',exact:true}).click();
  assert.equal(await page.evaluate(()=>localStorage.getItem('twinTimedBest')),recordBefore);
  assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('twinMode'),localStorage.getItem('twinAppearance')]),['fun','dark']);
