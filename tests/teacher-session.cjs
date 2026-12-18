@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {createSession}=require('../teacher-session.js');
-const keys=['twinCompleted','twinStageWins','twinRecognition','twinTimedBest','twinComboBest','twinComboScope','twinRapidBest','twinRapidInputBest','twinRapidScope','twinRapidScopeV2','twinV2Report','twinLang','twinMode','twinV2NoSave'];
+const keys=['twinCompleted','twinStageWins','twinRecognition','twinTimedBest','twinComboBest','twinComboScope','twinRapidBest','twinRapidInputBest','twinRapidScope','twinRapidScopeV2','twinV2Report','twinLang','twinMode','twinV2NoSave','twinAppearance'];
 const shared=new Map(keys.map(k=>[k,'original:'+k]));shared.set('other-app','untouched');
 let calls=0;const provider=()=>{calls++;return {getItem:k=>shared.get(k)??null,setItem:(k,v)=>shared.set(k,String(v)),removeItem:k=>shared.delete(k)}};
 const expected=[...shared];
@@ -20,4 +20,4 @@ regular.storage.removeItem('twinCompleted');assert.equal(shared.has('twinComplet
 assert.equal(shared.get('other-app'),'untouched');
 const blocked=createSession('',()=>{throw Error('storage denied')});
 assert.throws(()=>blocked.storage.getItem('twinMode'),/denied/);
-console.log('PASS teacher session: all 14 keys, zero shared access, reset and normal mode');
+console.log('PASS teacher session: all 15 keys, zero shared access, reset and normal mode');
