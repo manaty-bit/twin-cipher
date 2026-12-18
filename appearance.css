@@ -52,3 +52,36 @@ html[data-tc-appearance="dark"] body :where(a) {color:var(--tc-info)}
  html[data-tc-appearance] #tcToolbar .tc-switch button{padding-inline:8px}
  html[data-tc-appearance] #tcToolbar .tc-teacher-group #tcTeacherBadge{padding-inline:8px}
 }
+
+/* Phase 6: dynamic learning screens. Keep mathematical semantics and controls. */
+html[data-tc-appearance="dark"] #app :is(.panel,.workcard,.rapid-scope-group,.worked-step,.drill-field,.drill-scopes button){box-shadow:none!important}
+html[data-tc-appearance="dark"] #app :is(.progress){background:var(--tc-border)!important}
+html[data-tc-appearance="dark"] #app :is(.progress i){background:var(--tc-info)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-range,.rapid-scope-group,.v2-metrics>div,.drill-metrics>div,.v2-history summary,.worked-step,.subpickrow){background:var(--tc-subtle)!important;color:var(--tc-ink)!important;border-color:var(--tc-border)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-range-heading,.drill-range-current,.drill-range-buttons b,.rapid-scope-heading,.rapid-hint-counter,.subpickrow>span,.worked-return){color:var(--tc-info)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-range-buttons button,.drill-scopes button,.rapid-setup .rapid-scope-group .drill-scopes button,.drill-field,.keypad button:not(.primary),.worked-return,.v2-options button){background:var(--tc-surface)!important;color:var(--tc-ink)!important;border-color:var(--tc-control)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-scopes button.drill-selected,.drill-range-buttons button[aria-pressed=true],.rapid-setup .rapid-scope-group .drill-scopes button.drill-selected,.drill-field.drill-focused,.rapid-hint-choices button[aria-pressed=true]){background:var(--tc-info-bg)!important;color:var(--tc-info)!important;border-color:var(--tc-info)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-range-buttons button[aria-pressed=true] b,.drill-range-buttons button[aria-pressed=true] small){color:var(--tc-info)!important}
+html[data-tc-appearance="dark"] #app :is(.primary,.keypad button.primary){background:var(--tc-primary)!important;color:white!important;border-color:var(--tc-control)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-msg,.v2-history summary){background:var(--tc-info-bg)!important;color:var(--tc-info)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-error,.v2-options .v2-wrong,.rapid-wrong,.drill-msg.bad){background:var(--tc-error-bg)!important;color:var(--tc-error)!important;border-color:var(--tc-error)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-field:disabled,.drill-success,.v2-options .v2-correct,.rapid-correct){background:var(--tc-good-bg)!important;color:var(--tc-good)!important;border-color:var(--tc-good)!important;opacity:1}
+html[data-tc-appearance="dark"] #app :is(.drill-metrics>div:first-child,.worked-hint){background:var(--tc-note-bg)!important;color:var(--tc-note)!important;border-color:var(--tc-note)!important}
+html[data-tc-appearance="dark"] #app :is(.worked-hint-head strong,.worked-hint-head small,.worked-hint-toggle,.worked-hint-head){color:var(--tc-note)!important;border-color:var(--tc-note)!important}
+html[data-tc-appearance="dark"] #app :is(.worked-step .hint-math,.entry .mathline,.entry .eq,.v2-equation,.achain,.subdisplay,.sourceeq,.smallmath){color:var(--tc-ink)!important}
+html[data-tc-appearance="dark"] #app :is(.achain,.subdisplay,.sourceeq,.rapid-explain,.worked-answer-steps,.v2-equation){background:var(--tc-math)!important;border-color:var(--tc-border)!important}
+html[data-tc-appearance="dark"] #app :is(.entry,.v2-panel th,.v2-panel td,.v2-hub){border-color:var(--tc-border)!important}
+html[data-tc-appearance="dark"] #app :is(.v2-panel th,.v2-panel td){color:var(--tc-ink)!important}
+html[data-tc-appearance="dark"] #app :is(.drill-field .x,.v2-equation .x){color:#a8d1ff!important}
+html[data-tc-appearance="dark"] #app :is(.drill-field .y,.v2-equation .y){color:#ffb6dc!important}
+html[data-tc-appearance="dark"] #app :is(.drill-field .z,.v2-equation .z){color:#9ee0d8!important}
+/* Keep equation identifiers upright; fraction lines follow the ink in both modes. */
+html[data-tc-appearance] #app :is(.eq,.asysrow,.stackrow,.xyzrow,.sourceeq) small{font-style:normal!important}
+html[data-tc-appearance] #app :is(.frac>span,.v2-frac>span:last-child){border-top-color:currentColor}
+html[data-tc-appearance] #app :is(.worked-step .hint-math,.entry>.mathline,.drill-chain,.achain,.v2-equation){max-width:100%;overscroll-behavior-inline:contain}
+html[data-tc-appearance] #app :is(.history,.worked-hint,.worked-answer-steps){scrollbar-color:var(--tc-control) var(--tc-subtle)}
+html[data-tc-appearance] #app :is(.drill-field,.keypad button,.v2-options button,.worked-return,.worked-hint-toggle){min-height:44px}
+@media(max-width:750px){
+ html[data-tc-appearance] #app .grid .history{max-height:clamp(128px,30vh,220px)}
+ html[data-tc-appearance] #app :is(.worked-step .hint-math,.entry>.mathline){padding-block:4px;line-height:1.6}
+}
