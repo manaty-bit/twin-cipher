@@ -27,12 +27,19 @@ try {
  }
  await page.evaluate(()=>{showHome();tcSetLang('en')});
  await page.getByRole('heading',{name:'Choose a stage!'}).waitFor();
+ await page.locator('#tcSettingsLabel').click();
  await page.getByRole('button',{name:'简体中文'}).click();
  await page.getByRole('heading',{name:'选择关卡！'}).waitFor();
  await page.getByRole('button',{name:'日本語'}).click();
  await page.getByRole('button',{name:'SIMPLE',exact:true}).click();
  assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('tc-simple')));
  await page.getByRole('button',{name:'FUN',exact:true}).click();
+ await page.locator('#tcDark').click();
+ assert.equal(await page.locator('html').getAttribute('data-tc-appearance'),'dark');
+ await page.locator('#tcLight').click();
+ assert.equal(await page.locator('html').getAttribute('data-tc-appearance'),'light');
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#tcSettings').evaluate(e=>e.open),false);
  // Bounded solver derives values from the two displayed equations, independently
  // of P.x/P.y and guide.solution. Automatic coefficient-one completion is valid.
  for(let round=0;round<5;round++){
@@ -131,11 +138,13 @@ try {
    await enter();assert.equal(await page.evaluate(()=>drill.solved),true);
    await page.getByRole('button',{name:/次の問題/}).click();
  }
+ await page.locator('#tcSettingsLabel').click();
  await page.getByRole('button',{name:'English',exact:true}).click();
  await page.getByRole('heading',{name:'Find all variable values'}).waitFor();
  await page.getByRole('button',{name:'简体中文'}).click();
  await page.getByRole('heading',{name:'求所有未知数的值'}).waitFor();
  await page.getByRole('button',{name:'日本語'}).click();
+ await page.locator('#tcSettingsLabel').click();
  for(const [width,height] of [[390,844],[1366,768]]){
    await page.setViewportSize({width,height});
    for(const scope of [[1],[5],[7],[8]]){
