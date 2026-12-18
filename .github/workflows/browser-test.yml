@@ -16,3 +16,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.mjs
       - run: node tests/practice.mjs
+      - run: node tests/teacher-session.cjs
+      - run: node tests/teacher-browser.mjs
