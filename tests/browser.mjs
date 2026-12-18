@@ -63,10 +63,10 @@ try {
  }
  assert.equal(await page.evaluate(()=>phase),'done');
  assert.equal(await page.evaluate(()=>tcRecords[1].masteryClears),round+1);
- if(round<4)assert.equal(await page.getByRole('button',{name:'賞状を保存'}).count(),0);
+ if(round<4)assert.equal(await page.getByRole('button',{name:'認定証を保存'}).count(),0);
  }
  assert.equal(await page.evaluate(()=>tcRecords[1].grade),'gold');
- await page.getByRole('button',{name:'賞状を保存'}).click();
+ await page.getByRole('button',{name:'認定証を保存'}).click();
  await page.locator('#tcName').fill('Test learner');
  await page.waitForFunction(()=>document.querySelector('#tcCert img')?.naturalWidth===2400);
  assert.equal(await page.locator('#tcCert img').evaluate(e=>e.naturalHeight),1600);
