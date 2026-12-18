@@ -72,6 +72,29 @@ try{
    }
   }
  }
+ assert.deepEqual(await page.evaluate(()=>[
+   drillValue('-4/1',true),drillValue('0/1',true),drillValue('8/2',true),
+   drillValue('3/2',true).includes('frac'),drillValue('2/1').includes('frac'),
+   drillValue('2/').includes('?')
+ ]),['−4','0','4',true,true,true]);
+ for(const lang of ['ja','en','zh']){
+  await page.evaluate(l=>{document.querySelector('dialog[open]')?.close();showHome();tcSetLang(l)},lang);
+  for(const [width,height] of [[320,568],[1366,768]]){
+   await page.setViewportSize({width,height});
+   for(const mode of ['combo','rapid','stage']){
+    const bounds=await page.evaluate(m=>{
+     showHome();
+     if(m==='combo'){drillScope=[1];drillBegin()}
+     if(m==='rapid'){rapidScope=[0];rapidBegin()}
+     if(m==='stage')start(1);
+     return [document.documentElement.scrollWidth-innerWidth,Math.ceil(document.querySelector(m==='stage'?'.preview':'.drill-keys .primary').getBoundingClientRect().bottom)]
+    },mode);
+    console.log('layout',lang,width,mode,bounds);
+    assert.ok(bounds[0]<=2,'horizontal overflow '+lang+' '+mode+' '+width);
+    if(width===1366)assert.ok(bounds[1]<=height,'action below fold '+lang+' '+mode+' '+bounds);
+   }
+  }
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS dynamic learning screens: '+count+' view checks, '+contrastCount+' text contrast checks');
 }finally{await browser.close()}
