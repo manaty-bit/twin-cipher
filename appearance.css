@@ -125,3 +125,23 @@ html[data-tc-appearance="dark"] #app .v2-panel .v2-options button.mathline.v2-wr
 html[data-tc-appearance="dark"] body>header .ml-portal-link{background:transparent}
 html[data-tc-appearance="dark"] body>header .ml-brand-symbol{content:url("./assets/brand/v0.9/manaty-symbol-dark.svg");background:transparent}
 html[data-tc-appearance="dark"] body>header h1{color:#f2f7ff!important}
+
+/* Common compact header; the existing toolbar is rendered inside the disclosure. */
+html[data-tc-appearance] body>header.tc-compact-header{position:relative;z-index:20;display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:8px;min-height:0;padding:6px max(8px,calc((100% - 1250px)/2));align-items:center}
+body>header.tc-compact-header .ml-portal-link{position:static;transform:none;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+body>header.tc-compact-header .ml-brand-symbol{width:42px;height:28px;margin:0}
+body>header.tc-compact-header h1{margin:0;font-size:clamp(17px,4.5vw,26px);letter-spacing:-.035em;line-height:1.1;color:var(--tc-ink);min-width:0}
+body>header.tc-compact-header #stats{padding:5px 10px;margin:0;font-size:12px;justify-self:end}
+#tcSettings{justify-self:end;min-width:0}
+#tcSettings>summary{display:flex;align-items:center;justify-content:center;gap:.3em;min-height:44px;padding:6px 10px;font:750 .88rem system-ui;border:1px solid var(--tc-control);border-radius:9px;background:var(--tc-surface);color:var(--tc-ink);list-style:none;cursor:pointer;white-space:nowrap}
+#tcSettings>summary::-webkit-details-marker{display:none}
+#tcSettings>summary::after{content:"▾"}#tcSettings[open]>summary::after{content:"▴"}
+html[data-tc-appearance] #tcSettings #tcToolbar{position:absolute;top:100%;right:8px;width:min(330px,calc(100vw - 16px));max-height:min(70dvh,440px);overflow:auto;display:grid;gap:12px;padding:12px;background:var(--tc-surface);color:var(--tc-ink);border:1px solid var(--tc-control);border-radius:12px;box-shadow:0 8px 24px #142c4238;box-sizing:border-box}
+html[data-tc-appearance] #tcSettings:not([open]) #tcToolbar{display:none}
+html[data-tc-appearance] #tcSettings #tcToolbar .tc-switch{display:flex;gap:5px;flex-wrap:wrap;padding:0;border:0;min-width:0;background:transparent}
+#tcToolbar .tc-setting-caption{flex:0 0 100%;font-size:12px;font-weight:750}
+html[data-tc-appearance] #tcSettings #tcToolbar .tc-switch button{flex:1;min-width:0;min-height:44px;padding:5px 6px;white-space:normal;overflow-wrap:anywhere;font-size:.85rem;border:1px solid var(--tc-control);border-radius:8px}
+html[data-tc-appearance] #tcSettings #tcToolbar .tc-teacher-group{width:100%;margin:0}
+#tcSettings #tcToolbar #tcTeacherBadge{width:100%;text-align:left}
+#tcSettings #tcToolbar #tcTeacherMenu{position:static;min-width:0;width:100%;box-shadow:none;margin-top:5px}
+@media(max-width:600px){html[data-tc-appearance] body>header.tc-compact-header{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 7px}body>header.tc-compact-header #stats{grid-row:2;grid-column:1/-1;justify-self:start}#tcSettings{grid-row:1;grid-column:3}}

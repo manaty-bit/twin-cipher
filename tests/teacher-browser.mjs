@@ -35,10 +35,12 @@ try{
   const before=await snapshot();
   assert.equal(await normal.locator('html').getAttribute('lang'),'en');
   assert.equal(await normal.evaluate(()=>v2Saving()),saving);
+  await normal.locator('#tcSettingsLabel').click();
   await normal.locator('#tcTeacherBadge').click();
   const opening=context.waitForEvent('page');
   await normal.locator('#tcTeacherStart').click();
   const demo=await opening;demo.on('dialog',d=>d.accept());
+  await demo.locator('#tcSettingsLabel').click();
   await demo.locator('#tcTeacherBadge').waitFor();
   const fresh=()=>demo.evaluate(()=>({active:twinSession.active,lang:tcLang,mode:tcMode,appearance:tcAppearance,completed,records:Object.keys(tcRecords),best:[tcBest,drillBest,rapidBest],saving:v2Saving(),access:window.sharedAccess}));
   const expected={active:true,lang:'ja',mode:'simple',appearance:'light',completed:0,records:[],best:[0,0,0],saving:true,access:[]};
@@ -58,6 +60,7 @@ try{
   assert.equal(await demo.evaluate(()=>tcMode),'fun');
   await demo.locator('#tcDark').click();
   assert.equal(await demo.evaluate(()=>tcAppearance),'dark');
+  await demo.locator('#tcSettingsLabel').click();
   // Drive existing record-producing methods without changing their mathematics.
   await demo.evaluate(()=>{
    start(1);phase='guided';usedHint=false;
@@ -82,8 +85,10 @@ try{
   assert.equal(await snapshot(),before);
   await demo.evaluate(()=>v2ToggleSave());
   assert.equal(await demo.evaluate(()=>v2Saving()),true);
+  await demo.locator('#tcSettingsLabel').click();
   await demo.locator('#tcTeacherBadge').click();
   await Promise.all([demo.waitForEvent('load'),demo.locator('#tcTeacherReset').click()]);
+  await demo.locator('#tcSettingsLabel').click();
   await demo.locator('#tcTeacherBadge').waitFor();
   assert.deepEqual(await fresh(),expected);
   assert.equal(await snapshot(),before);
