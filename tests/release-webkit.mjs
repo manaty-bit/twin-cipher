@@ -2,7 +2,7 @@ import {webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
-const files=['index.html','teacher-session.js','certificate.js','appearance.css','practice-session-v1.js','assets/brand/v0.9/manaty-symbol.svg'];
+const files=['index.html','teacher-session.js','certificate.js','appearance.css','workspace.css','workspace.js','practice-session-v1.js','assets/brand/v0.9/manaty-symbol.svg'];
 const server=createServer(async(req,res)=>{
  const path=req.url.slice(1).split('?')[0];
  if(!files.includes(path)){res.writeHead(404).end();return}
@@ -19,6 +19,14 @@ try{
  const errors=[],remote=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',r=>{if(new URL(r.request().url()).origin!==new URL(url).origin){remote.push(r.request().url());return r.abort()}return r.continue()});
+ await page.goto(url+'?stage=1');
+ await page.locator('#focusMenu').tap();
+ await page.locator('#focusClose').tap();
+ await page.locator('#focusHeader').tap();
+ assert.ok(await page.locator('#focusAppHeader').isHidden());
+ await page.locator('#focusHeader').tap();
+ assert.ok(await page.locator('#focusAppHeader').isVisible());
+ assert.equal(await page.evaluate(()=>stage),1);
  await page.goto(url);
  await page.evaluate(()=>{phase='guided';usedHint=true;for(const k of stageOrder.slice(1))for(let j=0;j<5;j++){tcAttempt(k);tcAward(k,1)}});
  await page.waitForFunction(()=>tcRecords[1].diploma?.code&&stageOrder.slice(1).every(k=>tcRecords[k].proofs.silver.code));
