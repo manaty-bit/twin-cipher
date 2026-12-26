@@ -272,7 +272,7 @@ html[data-tc-appearance] #app .grid[data-work]>.panel:first-child>:is(.system,.a
 }
 @media(min-width:640px) and (max-width:739px) and (max-height:500px) {
   .tc-working #focusHeader span {display:none}
-  .tc-working:not(.tc-focused) #focusBar {inset-inline:56px 214px}
+  .tc-working:not(.tc-focused) #focusBar {inset-inline:56px 252px}
 }
 
 /* Keep a direct route back to the stage list as well as the drawer. */
@@ -289,7 +289,7 @@ html[data-tc-appearance] #app .grid[data-work]>.panel:first-child>:is(.system,.a
   html[data-tc-appearance] body>header#focusAppHeader {grid-template-columns:40px minmax(0,1fr) auto;gap:4px}
   #focusAppHeader #tcSettings {grid-column:3}
   #focusAppHeader h1 {padding-right:147px;font-size:clamp(14px,4vw,19px)}
-  #focusAppHeader #tcSettings>summary {padding-inline:6px;max-width:60px;line-height:1.15;font-size:12px}
+  #focusAppHeader #tcSettings>summary {padding-inline:6px;max-width:60px;line-height:1.15;font-size:12px;white-space:normal;overflow-wrap:anywhere;text-align:center;padding-inline:3px}
   body:not(.tc-focused) #tc-score-controls {position:absolute;right:73px;top:3px;z-index:21;gap:5px}
   body:not(.tc-focused) #focusBar #stats {font-size:11px;padding:5px 6px;letter-spacing:0}
   body:not(.tc-focused) #focusBar #focusHeader span {display:none}
