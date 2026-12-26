@@ -6,6 +6,7 @@
   const params = new URLSearchParams(location.search);
   const teacher = params.get('teacher') === '1';
   const landscape = matchMedia('(min-width:640px) and (max-height:500px)');
+  const phone = matchMedia('(max-width:600px)');
   const compact = matchMedia('(max-width: 750px)');
   const element = (tag, id, text) => {
     const node = document.createElement(tag);
@@ -16,6 +17,7 @@
   };
   const icon = path => '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
   const bar = element('div', 'focusBar');
+  const tools = element('div','tc-score-controls');
   const menu = element('button', 'focusMenu');
   const toggle = element('button', 'focusHeader');
   const drawer = element('dialog', 'focusDrawer');
@@ -30,7 +32,7 @@
   menu.setAttribute('aria-haspopup', 'dialog');
   menu.setAttribute('aria-controls', drawer.id);
   nav.before(bar);
-  bar.append(menu, nav);
+  bar.append(menu, nav, tools);
   drawer.setAttribute('aria-labelledby', title.id);
   head.append(title, close);
   drawer.append(head,body);
@@ -83,11 +85,19 @@
     document.body.classList.toggle('tc-focused',focused);
     header.hidden = focused;
     if (focused) settings.open = false;
-    const host = focused ? bar : header;
-    if (toggle.parentElement !== host) host.insertBefore(toggle,focused ? null : settings);
-    if (focused && !active) {
-      if (stats.parentElement !== bar) bar.insertBefore(stats,toggle);
-    } else if (stats.parentElement !== header) scoreSpot.after(stats);
+    if (focused || phone.matches) {
+      if (toggle.parentElement !== tools) tools.append(stats,toggle);
+    } else if (toggle.parentElement !== header) {
+      scoreSpot.after(stats);
+      header.insertBefore(toggle,settings);
+    }
+    const homeLink = nav.querySelector('button[onclick="showHome()"]');
+    if (active && homeLink && !homeLink.classList.contains('tc-stage-home')) {
+      homeLink.className='tc-stage-home';
+      homeLink.title=tcT('ステージ選択に戻る','Back to stages','返回关卡选择');
+      homeLink.setAttribute('aria-label',homeLink.title);
+      homeLink.innerHTML=icon('M3 11l9-8 9 8M5 10v11h5v-7h4v7h5V10');
+    }
     menu.hidden = !active;
     menu.innerHTML = icon('M3 5h18M3 12h18M3 19h18') + '<span>'+tcT('メニュー','Menu','菜单')+'</span>';
     menu.setAttribute('aria-label',tcT('学習メニュー','Study menu','学习菜单'));
@@ -245,6 +255,7 @@
   }
   new MutationObserver(update).observe(app,{childList:true});
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  phone.addEventListener('change',paint);
   window.addEventListener('resize',fit);
   document.fonts.ready.then(fit);
   update();
