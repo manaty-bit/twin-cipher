@@ -244,7 +244,7 @@
             fold.setAttribute('aria-expanded',String(open));
             fold.textContent = open ? tcT('式をたたむ','Hide','收起') : tcT('式を表示','Show','展开');
           };
-          if (compact.matches && !landscape.matches && innerHeight <= 740 && grid.querySelector('.keypad')) grid.classList.add('tc-folded');
+          if (compact.matches && !landscape.matches && (innerHeight <= 740 && grid.querySelector('.keypad') || grid.querySelector('.tc-balance'))) grid.classList.add('tc-folded');
           fold.onclick = () => { grid.classList.toggle('tc-folded'); paintFold(); fit(); };
           paintFold();
           label.append(fold);

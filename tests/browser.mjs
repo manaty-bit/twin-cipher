@@ -2,17 +2,29 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined});
 const deadline=setTimeout(()=>{console.error('Browser suite exceeded 180 seconds');process.exit(1)},180000);
 try {
  const page=await browser.newPage({acceptDownloads:true});
  page.setDefaultTimeout(8000);
  await page.addInitScript(()=>{let s=20261212;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}});
- const typeNumber=async(id,value)=>{
-   await page.locator('#'+id).click();
-   const keys=page.locator('.keypad:visible');
-   for(const ch of String(value))await keys.getByRole('button',{name:ch==='-'?'−':ch,exact:true}).click();
-   await keys.getByRole('button',{name:'決定',exact:true}).click();
+ const solveBalance=async(variable,coefficient,constant,right,expected)=>{
+   const pane=page.locator('.tc-balance:visible');
+   const equation=async()=>pane.evaluate(({dataset:d})=>[d.var,+d.a,+d.b,+d.c,+d.r]);
+   const apply=async(op,value)=>{
+     await page.locator('[data-tc-op="'+op+'"]:visible').click();
+     for(const digit of String(value))await page.locator('[data-tc-key="'+(digit==='-'?'±':digit)+'"]:visible').click();
+     await page.locator('.tc-execute:visible').click();
+     await page.waitForFunction(()=>!document.querySelector('.tc-balance[aria-busy]'));
+   };
+   if(coefficient===1&&constant===0&&!(await pane.count()))return;
+   await pane.waitFor();
+   assert.deepEqual(await equation(),[variable,coefficient,constant||0,right||0,0]);
+   if(constant)await apply(constant>0?'subtract':'add',Math.abs(constant));
+   if(coefficient!==1)await apply('divide',coefficient);
+   await page.locator('.tc-keep:visible').waitFor();
+   assert.deepEqual(await equation(),[variable,1,0,expected||0,0]);
+   await page.locator('.tc-keep:visible').click();
  };
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(pathToFileURL(resolve('index.html')).href);
@@ -50,24 +62,10 @@ try {
  const expectedX=(c*e-b*f)/determinant,expectedY=(a*f-c*d)/determinant;
  assert.equal(a*expectedX+b*expectedY,c);assert.equal(d*expectedX+e*expectedY,f);
  await page.evaluate(()=>{const a=rows[0][0],b=rows[1][0];quickScale(0,b);quickScale(1,a);combine(-1)});
- if(await page.locator('#one').count()){
-   const unknown=await page.evaluate(()=>reduced[0]?'x':'y');
-   await typeNumber('one',unknown==='x'?expectedX:expectedY);
- }
- await page.evaluate(()=>chooseEquation(0));
- for(let step=0;step<5 && await page.evaluate(()=>phase==='guided');step++){
-   const g=await page.evaluate(()=>({step:guide.step,k:guide.k,v:guide.v,c:guide.c,a:guide.a,unknown:guide.unknown,options:guide.options}));
-   if(g.step==='final'){
-     await typeNumber('guidedValue',g.unknown==='x'?expectedX:expectedY);
-   }else{
-     const product=g.k*g.v[0]/g.v[1];
-     // The displayed task asks for the resulting right-hand side, c-product.
-     const target=g.step==='multiply'?product:g.step==='move'?g.c[0]/g.c[1]-product:g.a;
-     const choice=g.options.findIndex(r=>Math.abs(r[0]/r[1]-target)<1e-12);
-     assert.notEqual(choice,-1,JSON.stringify({equations,g,target}));
-     await page.evaluate(i=>guideSelect(i),choice);
-   }
- }
+ // Multiplying row 1 by d and row 2 by a leaves (bd-ae)y = cd-af.
+ await solveBalance('y',b*d-a*e,0,c*d-a*f,expectedY);
+ await page.locator('[onclick="chooseEquation(0)"]:visible').click();
+ await solveBalance('x',a,b*expectedY,c,expectedX);
  assert.equal(await page.evaluate(()=>phase),'done');
  assert.equal(await page.evaluate(()=>tcRecords[1].masteryClears),round+1);
  if(round<4)assert.equal(await page.getByRole('button',{name:'認定証を保存'}).count(),0);
@@ -227,7 +225,7 @@ try {
  for(const width of [390,1366]){
    await page.setViewportSize({width,height:768});
    await page.evaluate(()=>showHome());
-   assert.equal(await page.locator('[data-stage-id="3"] .mission-symbol').textContent(),'y = 2x + 1');
+   assert.equal((await page.locator('[data-stage-id="3"] .mission-symbol').textContent()).replace(/\s/g,''),'y=2x+1');
    assert.equal(await page.locator('[data-stage-id="8"] .mission-symbol').textContent(),'x, y, z');
    if(process.env.QA_ARTIFACTS){await (await import('node:fs/promises')).mkdir(process.env.QA_ARTIFACTS,{recursive:true});await page.screenshot({path:process.env.QA_ARTIFACTS+'/twin-home-'+width+'.png',fullPage:true});}
    assert.ok(await page.locator('.mission-card-top').evaluateAll(els=>els.every(e=>{const a=e.querySelector('.mission-no').getBoundingClientRect(),b=e.querySelector('.mission-symbol').getBoundingClientRect();return (a.right<=b.left+1||a.bottom<=b.top+1)&&b.right<=e.closest('.mission-card').getBoundingClientRect().right+1&&b.left>=e.closest('.mission-card').getBoundingClientRect().left-1})), 'icon overlap at '+width);

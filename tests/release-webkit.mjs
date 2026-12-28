@@ -2,7 +2,7 @@ import {webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
-const files=['index.html','teacher-session.js','certificate.js','appearance.css','workspace.css','workspace.js','practice-session-v1.js','assets/brand/v0.9/manaty-symbol.svg'];
+const files=['index.html','teacher-session.js','certificate.js','appearance.css','workspace.css','workspace.js','columns.css','columns.js','notation.css','notation.js','balance.css','balance.js','balance-motion.css','balance-motion.js','practice-session-v1.js','assets/brand/v0.9/manaty-symbol.svg'];
 const server=createServer(async(req,res)=>{
  const path=req.url.slice(1).split('?')[0];
  if(!files.includes(path)){res.writeHead(404).end();return}

@@ -1,0 +1,74 @@
+/* All rows share the same variable, equals, constant and label columns. */
+#app .grid .tc-columns {
+  display:grid;grid-template-columns:repeat(calc(var(--terms) + 4),max-content);
+  justify-content:safe center;column-gap:clamp(4px,.65vw,10px);
+  min-width:0;max-width:100%;overflow-x:auto
+}
+#app .grid .tc-columns > :is(.stackrow,.astackrow) {
+  display:grid;grid-column:1/-1;grid-template-columns:subgrid;column-gap:inherit;
+  align-items:baseline;white-space:nowrap
+}
+#app .grid .tc-columns > :is(.stackrule,.astackrule,.stackprompt) {grid-column:1/-1}
+#app .grid .tc-columns .stackterm {text-align:right;white-space:nowrap}
+#app .grid .tc-columns small {
+  align-self:center;max-width:clamp(48px,12vw,112px);min-width:0;
+  overflow-wrap:anywhere;text-align:center;white-space:normal;line-height:1.22
+}
+#app .grid .tc-columns .stackop:not(:empty) {
+  justify-self:center;text-align:center;width:1.2em;
+  border-radius:.3em;background:var(--work-pale);color:var(--work-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--work-line)
+}
+#app .grid .tc-columns .tc-cancel {border-radius:.2em;--dy:58%}
+#app .grid .tc-columns > :nth-child(2) .tc-cancel {--dy:-58%}
+#app .grid .tc-columns .stackanswer .stackterm {animation:none}
+@media (prefers-reduced-motion:no-preference) {
+  #app .grid .tc-columns .tc-cancel {animation:tc-cancel-pair 1.35s ease-in-out!important}
+  #app .grid .tc-columns:has(.tc-cancel) .stackanswer {animation:tc-reveal-sum 1.15s ease-out!important}
+  #app .grid .tc-columns .tc-zero::before {
+    content:"0" / "";color:var(--tc-good);display:block;opacity:0;animation:tc-show-zero 1.35s ease-in-out
+  !important}
+}
+@keyframes tc-cancel-pair {
+  0%,25% {background:var(--tc-good-bg);transform:translateY(0);opacity:1}
+  48%,65% {background:var(--tc-good-bg);transform:translateY(var(--dy)) scale(.65);opacity:0}
+  66% {transform:translateY(0);opacity:0}
+  100% {opacity:1}
+}
+@keyframes tc-show-zero {0%,45%,100%{opacity:0}60%,79%{opacity:1}}
+@keyframes tc-reveal-sum {0%,45%{opacity:0}68%,100%{opacity:1}}
+
+/* ABC expressions break only before the second equality sign. */
+#app .grid .tc-abc {
+  display:grid;grid-template-columns:max-content max-content max-content;
+  align-items:end;justify-content:safe center;gap:.25em;
+  color:var(--tc-ink);background-color:var(--work-faint);
+  line-height:1.35;white-space:nowrap
+}
+#app .grid .tc-abc > .tc-equal:nth-child(4) {grid-column:2}
+#app .grid .tc-abc .tc-expression {
+  display:grid;justify-self:start;justify-items:center;white-space:nowrap;gap:3px;
+  line-height:1.35;border-bottom:2px solid var(--tc-hue)
+}
+#app .grid .tc-abc .tc-equal {line-height:1.35;padding-bottom:2px}
+#app .grid .tc-letter-0,.tc-expression:has(.tc-letter-0) {--tc-hue:var(--work-accent);--tc-wash:var(--work-pale)}
+#app .grid .tc-letter-1,.tc-expression:has(.tc-letter-1) {--tc-hue:var(--tc-good);--tc-wash:var(--tc-good-bg)}
+#app .grid .tc-letter-2,.tc-expression:has(.tc-letter-2) {--tc-hue:var(--tc-note);--tc-wash:var(--tc-note-bg)}
+#app .grid .tc-letter {
+  display:inline-grid;place-items:center;min-width:1.75em;line-height:1.5;
+  border-radius:.4em;background:var(--tc-wash);color:var(--tc-hue);
+  font:750 clamp(12px,.6em,17px)/1.45 system-ui,sans-serif
+}
+#app .grid .tc-pair {display:inline-flex;align-items:center;gap:.27em}
+#app .grid .tc-pair .tc-letter {font-size:clamp(15px,.8em,21px)}
+#app .grid .tc-abc .tc-unused {border-color:transparent}
+#app .grid .tc-unused .tc-letter {color:var(--tc-muted);background:var(--work-faint)}
+#app .grid .tc-selected {font-size:clamp(15px,4.5vw,23px);padding:9px 3px}
+#app .rapid-grid .rapid-chain:has(>.rapid-chain-part) {
+  display:grid;grid-template-columns:max-content max-content;justify-content:safe center;
+  justify-items:start;gap:.12em .25em
+}
+#app .rapid-grid .rapid-chain-part:nth-child(3) {grid-column:2}
+@media (min-width:751px), (min-width:640px) and (max-height:500px) {
+  #app .grid .tc-selected {font-size:clamp(14px,2.4vw,23px)}
+}

@@ -1,0 +1,51 @@
+/* Use the equation's own serif face and the same variable colours in labels and prompts. */
+#app{--tc-n-x:#146cb8;--tc-n-y:#ab386d;--tc-n-z:#12755e}
+html[data-tc-appearance=dark] #app{--tc-n-x:#a8d1ff;--tc-n-y:#ffb6dc;--tc-n-z:#9ee0d8}
+#app .variable:is(.x,.y,.z):not(.tc-balance *){
+ font-family:TwinCM,"Latin Modern Roman",Cambria,serif!important;
+ font-weight:700!important;font-style:italic!important;font-synthesis:none;
+}
+#app .x:not(.tc-balance *){color:var(--tc-n-x)!important}
+#app .y:not(.tc-balance *){color:var(--tc-n-y)!important}
+#app .z:not(.tc-balance *){color:var(--tc-n-z)!important}
+#app :is(.primary,.v2-correct,.v2-wrong) :is(.x,.y,.z):not(.tc-balance *){color:inherit!important}
+#app .answerrow label,#app label:has(#one),#app .tc-n-display,#app .tc-n-frac{
+ font:700 1em/1.12 TwinCM,"Latin Modern Roman",Cambria,serif;
+ font-synthesis:none;font-variant-numeric:lining-nums
+}
+#app .grid[data-work] .panel:last-child>label:has(#one),
+#app .grid[data-work] .answerrow{
+ display:flex;align-items:center;gap:.36em;min-width:0;flex-wrap:nowrap;
+ font-size:clamp(22px,5vw,28px);margin:8px 0
+}
+#app .answerrow>label{flex:none;white-space:nowrap}
+#app .tc-n-field{display:inline-block;position:relative;vertical-align:middle;width:172px;max-width:100%;min-width:0;container-type:inline-size}
+#app .grid[data-work] .panel .tc-n-field>input{
+ display:block;width:100%;max-width:none;height:56px;min-height:0;margin:0;
+ padding:2px 6px;text-align:center;font-size:24px;caret-color:transparent
+}
+#app .tc-n-field.tc-n-filled input{color:transparent!important;-webkit-text-fill-color:transparent!important}
+#app .tc-n-display{
+ position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;
+ pointer-events:none;white-space:nowrap;overflow:hidden;color:var(--tc-ink);
+ font-size:24px;font-size:min(26px,calc(143cqi / var(--tc-n-digits)))
+}
+#app .tc-n-frac{
+ display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;
+ text-align:center;vertical-align:middle;line-height:1.09;margin-inline:.08em;white-space:nowrap;font-size:.80em
+}
+#app .tc-n-frac>span{display:block;padding:0 .13em}
+#app .tc-n-frac>.tc-n-den{border-top:1.6px solid currentColor}
+#app .tc-n-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:740px),(max-width:600px){
+ #app .grid[data-work] .panel .tc-n-field>input{height:46px}
+ #app .grid[data-work] .answerrow{margin:4px 0}
+ #app .tc-n-display{font-size:min(22px,calc(143cqi / var(--tc-n-digits)))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #app .grid[data-work] .panel .tc-n-field>input{height:40px}
+ #app .tc-n-display{font-size:min(18px,calc(143cqi / var(--tc-n-digits)))}
+}
+@media(max-height:740px){
+ #app .grid[data-work] .panel:last-child>label:has(#one){margin:3px 0}
+}
