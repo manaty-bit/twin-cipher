@@ -6,6 +6,7 @@
   const params = new URLSearchParams(location.search);
   const teacher = params.get('teacher') === '1';
   const landscape = matchMedia('(min-width:640px) and (max-height:500px)');
+  const phone = matchMedia('(max-width:600px)');
   const compact = matchMedia('(max-width: 750px)');
   const element = (tag, id, text) => {
     const node = document.createElement(tag);
@@ -84,7 +85,7 @@
     document.body.classList.toggle('tc-focused',focused);
     header.hidden = focused;
     if (focused) settings.open = false;
-    if (focused) {
+    if (focused || phone.matches) {
       if (toggle.parentElement !== tools) tools.append(stats,toggle);
     } else if (toggle.parentElement !== header) {
       scoreSpot.after(stats);
@@ -258,6 +259,16 @@
   }
   new MutationObserver(update).observe(app,{childList:true});
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  // On phones the counter and focus control need to survive hiding the
+  // header. Reserve the actual width of the translated controls in its grid.
+  const sizes = new ResizeObserver(() => {
+    if (!phone.matches || focused) return;
+    header.style.setProperty('--tc-score-width',tools.offsetWidth+'px');
+    bar.style.setProperty('--tc-settings-width',settings.offsetWidth+'px');
+  });
+  sizes.observe(tools);
+  sizes.observe(settings);
+  phone.addEventListener('change',paint);
   // A rotation can put an expanded desktop history above the entire keypad.
   // Collapse it once on entering the narrow layout, never on a user tap.
   compact.addEventListener('change',e=>{
