@@ -26,7 +26,7 @@ const execute=()=>tap('.tc-execute:visible');
 const done=()=>tap('.tc-keep:visible');
 const wins=()=>page.evaluate(()=>completed);
 const report=async()=>page.evaluate(()=>({phase,step:ADV?.step,feedback,body:document.querySelector('#app')?.innerText.slice(-350)}));
-let before,caseName,seen=0;
+let before,caseName,seen=0,useHints=false;
 
 async function begin(s,name,solution,rows){
   caseName=name;
@@ -59,6 +59,7 @@ async function finish(answer){
   await check('done');
   assert.equal(await wins(),before+1,caseName+' must record exactly one clear');
   assert.equal(await board.count(),0);
+  assert.equal(await page.evaluate(()=>tcRecords[stage].masteryStreak===0),useHints,'hinted work must not earn an unassisted streak');
   if(await page.evaluate(()=>!!ADV)){
     assert.deepEqual(await page.evaluate(()=>Object.values(ADV.known)),answer);
   }else{
@@ -93,11 +94,37 @@ async function apply(op,value){
   await execute();
 }
 async function solve(v,a,b,c,options={}){
-  await expectBoard(v,a,b,c);
-  seen++;
+  const direct=el('.tc-direct:visible');
+  await direct.waitFor();
+  assert.equal(await board.count(),0);
+  assert.equal(await direct.getAttribute('data-var'),v);
+  assert.equal(await direct.locator('input').inputValue(),'');
   const target=(c-b)/a;
+  seen++;
+  if(!useHints){
+    assert.equal(await page.evaluate(()=>Boolean(phase==='advanced'?ADV.hinted:usedHint)),false);
+    await page.keyboard.type(frac(target));
+    assert.equal(await direct.locator('input').inputValue(),frac(target));
+    await page.keyboard.press('Enter');
+    return;
+  }
+  const checks=()=>page.evaluate(()=>tcChecks);
+  const beforeHint=await checks();
+  const draft=options.zero?'-1/':'';
+  if(options.zero){
+    for(const name of ['−','1','分数','決定'])await direct.getByRole('button',{name,exact:true}).click();
+    assert.equal(await checks(),beforeHint,'incomplete fraction is not an attempt');
+    assert.ok(await direct.locator('.tb-retry').textContent());
+  }
+  await tap('.tb-open');
+  assert.ok(await page.evaluate(()=>phase==='advanced'?ADV.hinted:usedHint));
+  await expectBoard(v,a,b,c);
   if(options.zero){
     await choose('divide');await key('0');
+    await tap('.tc-balance [data-action="close"]');
+    assert.equal(await direct.locator('input').inputValue(),draft);
+    await tap('.tb-open');
+    assert.equal(await board.getAttribute('data-raw'),'0');
     if(await el('.tc-execute:visible:enabled').count())await execute();
     await expectBoard(v,a,b,c);
     if(await el('[data-tc-key="C"]:visible').count())await key('C');
@@ -125,6 +152,17 @@ async function solve(v,a,b,c,options={}){
     await expectBoard(v,1,0,target);
   }
   await done();
+  assert.equal(await board.count(),0);
+  assert.equal(await direct.locator('input').inputValue(),draft,'no hint autofill');
+  assert.equal(await checks(),beforeHint,'hint must not submit an answer');
+  if(options.zero){
+    await direct.getByRole('button',{name:'C',exact:true}).click();
+    await input(target+1);
+    assert.equal(await direct.locator('input').inputValue(),String(target+1));
+    assert.ok(await direct.locator('.tb-retry').textContent());
+    await direct.getByRole('button',{name:'C',exact:true}).click();
+  }
+  await input(target);
 }
 async function input(value){
   const keypad=el('.keypad:visible');
@@ -135,7 +173,6 @@ async function input(value){
 
 async function substitute(i,v,a,b,c){
   await action('chooseEquation('+i+')');
-  if(a===1&&b===0&&!await board.count())return;
   await solve(v,a,b,c);
 }
 async function advancedSub(i,third,v,a,products,c){
@@ -149,10 +186,9 @@ async function normalize(){
     assert.notEqual(pick,-1);await action('aNormalize('+pick+')');
   }
 }
-try{
-  await page.addInitScript(()=>{let seed=20261229;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)});
-  await page.goto(new URL('../index.html',import.meta.url).href);
-  await page.evaluate(()=>document.fonts.ready);
+async function scenarios(){
+  seen=0;
+  await page.setViewportSize({width:390,height:759});
   await begin(1,'addition, fractional detour, zero divisor',[2,3],[[1,2,8],[-1,1,1]]);
   await action('combine(1)');
   await solve('y',3,0,9,{zero:true,detour:true});
@@ -179,7 +215,7 @@ try{
 
   await begin(1,'unit coefficient',[1,3],[[1,2,7],[1,1,4]]);
   await action('combine(-1)');
-  if(await board.count())await solve('y',1,0,3);
+  await solve('y',1,0,3);
   await substitute(0,'x',1,6,7);
   await finish([1,3]);
 
@@ -250,7 +286,15 @@ try{
   await solve('y',3,0,3);
   await advancedSub(0,false,'z',1,[1],4);
   await finish([2,1,3]);
-  console.log('PASS',seen,'one-variable equations with real button input');
+  console.log('PASS',seen,'one-variable equations',useHints?'with hints':'without hints');
+}
+try{
+  await page.addInitScript(()=>{let seed=20261229;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)});
+  await page.goto(new URL('../index.html',import.meta.url).href);
+  await page.evaluate(()=>document.fonts.ready);
+  await scenarios();
+  useHints=true;
+  await scenarios();
 }catch(e){
   console.error('FAIL',caseName,await report(),errors);
   throw e;

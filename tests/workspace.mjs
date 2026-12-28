@@ -46,14 +46,21 @@ try {
   await tap('.tc-fold');
   assert.ok(!await page.locator('.system.braced').isVisible());
   await tap('.tc-fold');
+  await page.setViewportSize({width:390,height:759});
   await page.evaluate(()=>{
     for(let i=0;i<10;i++){
       start(1);
       const a=rows[0][0],b=rows[1][0];
+      v2HistoryOpen=true;
       quickScale(0,b);quickScale(1,a);combine(-1);
-      if(document.querySelector('.tc-balance')) break;
+      if(document.querySelector('.tc-direct')) break;
     }
   });
+  await visible('.tb-open');
+  await visible('.tc-direct .keypad .primary');
+  assert.equal(await page.locator('.v2-history[open]').count(),0);
+  assert.equal(await page.locator('.tc-balance').count(),0);
+  await tap('.tb-open');
   const input=page.locator('.tc-balance:visible');
   const seven='[data-tc-key="7"]';
   await input.waitFor();

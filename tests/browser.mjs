@@ -8,23 +8,17 @@ try {
  const page=await browser.newPage({acceptDownloads:true});
  page.setDefaultTimeout(8000);
  await page.addInitScript(()=>{let s=20261212;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}});
- const solveBalance=async(variable,coefficient,constant,right,expected)=>{
-   const pane=page.locator('.tc-balance:visible');
-   const equation=async()=>pane.evaluate(({dataset:d})=>[d.var,+d.a,+d.b,+d.c,+d.r]);
-   const apply=async(op,value)=>{
-     await page.locator('[data-tc-op="'+op+'"]:visible').click();
-     for(const digit of String(value))await page.locator('[data-tc-key="'+(digit==='-'?'±':digit)+'"]:visible').click();
-     await page.locator('.tc-execute:visible').click();
-     await page.waitForFunction(()=>!document.querySelector('.tc-balance[aria-busy]'));
-   };
-   if(coefficient===1&&constant===0&&!(await pane.count()))return;
-   await pane.waitFor();
-   assert.deepEqual(await equation(),[variable,coefficient,constant||0,right||0,0]);
-   if(constant)await apply(constant>0?'subtract':'add',Math.abs(constant));
-   if(coefficient!==1)await apply('divide',coefficient);
-   await page.locator('.tc-keep:visible').waitFor();
-   assert.deepEqual(await equation(),[variable,1,0,expected||0,0]);
-   await page.locator('.tc-keep:visible').click();
+ const solveDirect=async(variable,coefficient,constant,right,expected)=>{
+   const direct=page.locator('.tc-direct:visible');
+   await direct.waitFor();
+   assert.equal(await page.locator('.tc-balance').count(),0);
+   assert.equal(await direct.getAttribute('data-var'),variable);
+   assert.equal(coefficient*expected+constant,right);
+   assert.equal(await direct.locator('input').inputValue(),'');
+   const pad=direct.locator('.keypad');
+   for(const ch of String(expected))await pad.getByRole('button',{name:ch==='-'?'−':ch,exact:true}).click();
+   await pad.locator('.primary').click();
+   assert.equal(await page.evaluate(()=>usedHint),false);
  };
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(pathToFileURL(resolve('index.html')).href);
@@ -53,7 +47,7 @@ try {
  await page.keyboard.press('Escape');
  assert.equal(await page.locator('#tcSettings').evaluate(e=>e.open),false);
  // Bounded solver derives values from the two displayed equations, independently
- // of P.x/P.y and guide.solution. Automatic coefficient-one completion is valid.
+ // of P.x/P.y and guide.solution. Even a coefficient of one needs a learner response.
  for(let round=0;round<5;round++){
  await page.evaluate(()=>start(1));
  const equations=await page.evaluate(()=>P.q.map(r=>r.slice()));
@@ -63,9 +57,9 @@ try {
  assert.equal(a*expectedX+b*expectedY,c);assert.equal(d*expectedX+e*expectedY,f);
  await page.evaluate(()=>{const a=rows[0][0],b=rows[1][0];quickScale(0,b);quickScale(1,a);combine(-1)});
  // Multiplying row 1 by d and row 2 by a leaves (bd-ae)y = cd-af.
- await solveBalance('y',b*d-a*e,0,c*d-a*f,expectedY);
+ await solveDirect('y',b*d-a*e,0,c*d-a*f,expectedY);
  await page.locator('[onclick="chooseEquation(0)"]:visible').click();
- await solveBalance('x',a,b*expectedY,c,expectedX);
+ await solveDirect('x',a,b*expectedY,c,expectedX);
  assert.equal(await page.evaluate(()=>phase),'done');
  assert.equal(await page.evaluate(()=>tcRecords[1].masteryClears),round+1);
  if(round<4)assert.equal(await page.getByRole('button',{name:'認定証を保存'}).count(),0);
@@ -158,9 +152,9 @@ try {
  await page.evaluate(()=>{showHome();stageWins[6]=11;stageWins[9]=9;stageWins[7]=4;stageWins[8]=2;showHome()});
  assert.deepEqual(await page.locator('.mission-card').evaluateAll(es=>es.map(e=>Number(e.dataset.stageId))),[0,1,2,3,4,5,9,7,8]);
  assert.deepEqual(await page.locator('.mission-no').allTextContents(),Array.from({length:9},(_,i)=>'STAGE 0'+i));
- assert.match(await page.locator('[data-stage-id="9"]').innerText(),/クリア 9問/);
- assert.match(await page.locator('[data-stage-id="7"]').innerText(),/クリア 4問/);
- assert.match(await page.locator('[data-stage-id="8"]').innerText(),/クリア 2問/);
+ assert.match(await page.locator('[data-stage-id="9"]').innerText(),/解いた数 9問/);
+ assert.match(await page.locator('[data-stage-id="7"]').innerText(),/解いた数 4問/);
+ assert.match(await page.locator('[data-stage-id="8"]').innerText(),/解いた数 2問/);
  assert.equal(await page.locator('[data-stage-id="6"]').count(),0,'mixed practice moved to independent entry');
  assert.equal(await page.evaluate(()=>stageWins[6]),11,'old internal ID record is preserved');
  assert.equal(await page.getByRole('button',{name:/ランダム演習・コンボ/}).count(),1);

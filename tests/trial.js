@@ -4,7 +4,12 @@
   const params=new URLSearchParams(location.search);
   if(!home||params.has('teacher'))return;
   const which=params.get('example');
-  if(which==='balance'){
+  if(which==='substitute'){
+    start(3);
+    P={q:[[1,1,6],[-2,2,-16]],x:7,y:-1,level:3};
+    rows=P.q.map(row=>row.slice());
+    render();
+  }else if(which==='balance'){
     start(1);
     P={q:[[2,1,10],[-2,1,-6]],x:4,y:2,level:1};
     rows=P.q.map(row=>row.slice());

@@ -12,7 +12,6 @@ window.TwinBalance = (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const first = q => equal(q[0],unit) && !q[1][0] && !q[2][0];
   const solved = q => first(q) || first(q.slice(2).concat(q.slice(0,2)));
-  const value = q => first(q) ? q[3] : q[1];
   const solution = q => divR(add(q[3],neg(q[1])),add(q[0],neg(q[2])));
   function side(a,b,v){
     if(!a[0]) return fmt(b);
@@ -80,27 +79,37 @@ window.TwinBalance = (() => {
       }
     }
     return {id,advanced,sub,q,v,j,calculation,known,replacement,result,initial:q,
-      op:-1,raw:'',letter:false,steps:[],message:'',busy:false};
+      op:-1,raw:'',letter:false,steps:[],message:'',busy:false,open:false,draft:'',retry:false};
   }
-  function commit(s){
-    if(!solved(s.q))return;
-    const answer=value(s.q);
-    if(!equal(answer,solution(s.initial)))return;
-    const log=(label,html)=>s.advanced?aaddlog(label,html):guideRecord(label,html);
-    if(s.result)log(t('代入した部分を計算','Calculate the substituted terms','计算代入的项'),s.result);
-    for(const move of s.steps) log(...move.entry);
-    tcChecks++;
-    if(!s.advanced){
-      if(s.sub)return guideConfirm(answer);
-      record(t('値を確定','Value found','确定值'),s.j?[0,1,ratstr(answer)]:[1,0,ratstr(answer)]);
-      return afterOne();
+  // A hint is a scratchpad. Only a manually entered value goes to the normal
+  // answer handler, which owns the transition, checks and achievement records.
+  function openHint(s){
+    if(s.advanced)ADV.hinted=true;else usedHint=true;
+    s.open=true;
+    render();
+  }
+  function closeHint(s){
+    s.open=false;
+    render();
+    document.querySelector('.tc-direct input')?.focus({preventScroll:true});
+  }
+  function submit(s,input,note){
+    const answer=parse(input.value);
+    if(!answer){
+      note.textContent=/\/0+$/.test(input.value) ?
+        t('分母は0にできません。','A denominator cannot be zero.','分母不能为0。') :
+        t('値を入力してから決定しよう。','Enter a value before confirming.','请输入数值后再确认。');
+      return;
     }
-    ADV.known[s.j]=answer[0]/answer[1];
-    aaddlog(t('値を確定','Value found','确定值'),variable(s.v)+' = '+fmt(answer));
-    if(!s.sub)return aAfterFirst();
-    if(ADV.kind===8&&!s.id.third&&!(ADV.elim in ADV.known))return aContinueKnown();
-    return aFinish();
+    s.retry=!equal(answer,solution(s.initial));
+    if(!s.retry){
+      const log=s.advanced?aaddlog:guideRecord;
+      if(s.result)log(t('代入した部分を計算','Calculate the substituted terms','计算代入的项'),s.result);
+      if(solved(s.q))for(const move of s.steps)log(...move.entry);
+    }
+    keyTap(input.id,'決定');
   }
+
   const labels=()=>[t('たす','Add','加'),t('ひく','Subtract','减'),t('かける','Multiply','乘'),t('わる','Divide','除')];
   const rawNumber=s=>s.letter&&['','-'].includes(s.raw)?R(s.raw==='-'?-1:1):parse(s.raw);
   const operand=s=>{
@@ -127,7 +136,6 @@ window.TwinBalance = (() => {
       s.raw=/^-?0$/.test(a)?a.slice(0,-1)+key:a+key;
   }
   function hintFor(s){
-    if(s.advanced) ADV.hinted=true; else usedHint=true;
     const [a,b,c]=s.q;
     if(c[0])return opText(c[0]>0?1:0,term(absR(c),s.v));
     if(b[0])return opText(b[0]>0?1:0,fmt(absR(b)));
@@ -165,7 +173,7 @@ window.TwinBalance = (() => {
     }
   }
   const fitBox=(html,cls='')=>'<div class="tb-fit '+cls+'"><span>'+html+'</span></div>';
-  function setup(root,s){
+  function origin(s){
     // Show the actual term changing from the variable to its substituted value.
     const knownTerms=s.sub ? (s.advanced ? s.id.prod.map(p=>[avars[p.k],num(ADV.known[p.k])]) : [[s.id.known,fmt(s.id.v)]]) : [];
     let index=0;
@@ -177,12 +185,57 @@ window.TwinBalance = (() => {
       replaced=replaced.slice(0,pos)+node+replaced.slice(pos+token.length);
       index=pos+node.length;
     }
+    if(!s.open&&s.result){
+      // Both renderers separate the sides with a spaced equality sign. Keep
+      // the substituted and simplified rows in the same three grid columns.
+      const rows=[replaced,s.result].map(html=>{
+        const [lhs,rhs]=html.split(' = ');
+        return '<span>'+lhs+'</span><span>=</span><span>'+rhs+'</span>';
+      });
+      replaced='<span class="tb-lines">'+rows.join('')+'</span>';
+    }
     const given=s.known?'<div class="tb-substitute">'+fitBox(s.known,'tb-known')+
       '<div class="tb-replace">'+fitBox(replaced,'tb-replacement')+'</div></div>':'';
-    root.innerHTML='<div class="tc-workings"><div class="tb-origin">'+(s.calculation||given)+'</div>'+
+    return s.calculation||given;
+  }
+  function direct(root,s){
+    const id=s.advanced?'advInput':s.sub?'guidedValue':'one';
+    // Skip the earlier product-by-product questionnaire, but keep the
+    // existing final-answer checker for each of the two solver families.
+    if(s.sub){
+      if(s.advanced)ADV.step='value';else setGuideStep('final');
+    }
+    const v=variable(s.v);
+    const title=t(v+' の値を求めよう','Find the value of '+v,'求 '+v+' 的值');
+    const given=origin(s);
+    const equation=given?'':fitBox('<span class="tb-lines">'+line(s.initial,s.v)+'</span>','tb-current');
+    const prompt='<div class="tb-question"><h2>'+title+'</h2><div class="tb-retry" role="status"></div>'+
+      '<button type="button" class="tb-open">'+t('ヒント','Hint','提示')+'</button></div>';
+    const field='<div class="answerrow"><label for="'+id+'">'+v+' = </label><input id="'+id+'" readonly inputmode="none" placeholder="?" aria-label="'+s.v+'"></div>';
+    root.className='tc-direct';
+    root.dataset.var=s.v;
+    root.innerHTML=prompt+'<div class="tb-origin">'+given+'</div>'+equation+
+      '<div class="tb-entry">'+field+keypad(id)+'</div>';
+    const input=root.querySelector('input'),note=root.querySelector('.tb-retry');
+    input.value=s.draft;
+    if(s.retry)note.textContent=t('符号と計算をもう一度確かめよう。','Check your signs and calculation.','请再检查符号和计算。');
+    for(const key of root.querySelectorAll('.keypad button'))key.dataset.answerKey=key.textContent;
+    tcTree(root.querySelector('.keypad'));
+    root.querySelector('.tb-open').onclick=()=>{s.draft=input.value;openHint(s)};
+    root.querySelector('.keypad .primary').onclick=()=>submit(s,input,note);
+    root.querySelector('.keypad').addEventListener('click',event=>{
+      if(!event.target.closest('button:not(.primary)'))return;
+      s.draft=input.value;s.retry=false;note.textContent='';
+    });
+    fit(root);
+  }
+  function setup(root,s){
+    root.className='tc-balance';
+    root.innerHTML='<div class="tc-workings"><div class="tb-origin">'+origin(s)+'</div>'+
       '<div class="tb-current"></div><div class="tb-scale" aria-hidden="true"></div></div>'+
       '<div class="tb-pad"><div class="tb-heading"><div class="tb-status" role="status" aria-live="polite"></div>'+
-      '<button data-action="undo">'+t('1手戻す','Undo','撤销')+'</button><button data-action="hint">'+t('ヒント','Hint','提示')+'</button></div>'+
+      '<button data-action="undo">'+t('1手戻す','Undo','撤销')+'</button><button data-action="hint">'+t('ヒント','Hint','提示')+'</button>'+
+      '<button data-action="close">'+t('解答に戻る','Back to entry','返回作答')+'</button></div>'+
       '<div class="tb-ops">'+ops.map((o,i)=>'<button data-tc-op="'+o+'" aria-label="'+labels()[i]+'"></button>').join('')+'</div>'+
       '<div class="tb-keys">'+['7','8','9','±',s.v,'⌫','4','5','6','0','C','1','2','3','/','.'].map(k=>
         '<button data-tc-key="'+k+'"'+(k==='⌫'?' aria-label="'+t('1文字消す','Backspace','退格')+'"':'')+'>'+
@@ -192,6 +245,7 @@ window.TwinBalance = (() => {
       const btn=e.target.closest('button');
       if(!btn||btn.disabled||s.busy)return;
       const d=btn.dataset;
+      if(d.action==='close'||btn.classList.contains('tc-keep'))return closeHint(s);
       if(d.action==='undo'&&s.steps.length){
         s.q=s.steps.pop().from;resetKeys(s);
       }else if(d.action==='hint')s.message=hintFor(s);
@@ -201,7 +255,6 @@ window.TwinBalance = (() => {
         s.message='';
       }else if(d.tcKey)pushKey(s,d.tcKey);
       else if(btn.classList.contains('tc-execute'))return execute(root,s);
-      else if(btn.classList.contains('tc-keep'))return commit(s);
       draw(root,s);
     };
     draw(root,s);
@@ -224,6 +277,7 @@ window.TwinBalance = (() => {
     if(done)desc=t('値が求まりました！','Value found!','已求出这个值！');
     el('.tb-status').innerHTML=desc;
     el('[data-action="hint"]').hidden=done;
+    el('[data-action="close"]').hidden=done;
     el('[data-action="undo"]').disabled=!s.steps.length;
     // Keep the original aligned calculation in place while entering the first operation.
     const orig=el('.tb-origin');
@@ -244,7 +298,7 @@ window.TwinBalance = (() => {
     run.disabled=!can;
     run.innerHTML=can?fitBox(opText(op,'<span class="tb-num">'+term(n,letter)+'</span>')):
       op===-1?t('計算を選ぼう','Choose an operation','选择运算') : t('数を入力しよう','Enter a number','输入数字');
-    el('.tc-keep').innerHTML=fitBox(variable(s.v)+' = '+fmt(value(s.q))+'　'+t('で進む','· Continue','　继续'));
+    el('.tc-keep').textContent=t('解答に戻って入力する','Go back and enter your answer','返回并填写答案');
     fit(root);
   }
   function execute(root,s){
@@ -299,23 +353,46 @@ window.TwinBalance = (() => {
   }
   // Keep the local undo stack across language, appearance and viewport changes.
   const sessions=new WeakMap();
-  const resize=()=>{const root=document.querySelector('.tc-balance');if(root)fit(root)};
+  const resize=()=>{const root=document.querySelector('.tc-balance,.tc-direct');if(root)fit(root)};
   document.fonts.ready.then(resize);
   window.addEventListener('resize',resize);
   function mount(){
-    const root=document.querySelector('.tc-balance');
+    const root=document.querySelector('.tc-solving');
     if(!root)return;
     const advanced=phase==='advanced';
     const sub=advanced?ADV.step!=='firstValue':phase==='guided';
     const id=advanced?(sub?ADV.sub:ADV.pending):(sub?guide:reduced);
     let s=sessions.get(id);
+    root.toggleAttribute('data-revisit',!!s);
     if(!s){s=init(id,advanced,sub);sessions.set(id,s)}
     s.busy=false;
     const parent=root.parentElement;
+    const grid=root.closest('.grid');
+    if(grid&&matchMedia('(max-width:750px)').matches){
+      // The history for the preceding step may be expanded. Leave both
+      // disclosure controls available without pushing the keypad off screen.
+      const history=grid.querySelector('.v2-history');
+      if(history)history.open=false;
+      if(advanced||innerHeight<=800)grid.classList.add('tc-folded');
+    }
     for(const item of [...parent.children])if(item!==root&&!item.matches('.tag,.progress'))item.remove();
-    setup(root,s);
+    if(s.open)setup(root,s);else direct(root,s);
     requestAnimationFrame(()=>{if(root.isConnected)fit(root)});
   }
+  // Route keyboard entry through the same buttons, including fraction preview
+  // and draft retention. Leave menu / dialog / navigation shortcuts alone.
+  document.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.repeat||
+       event.target.closest('textarea,select,dialog,[contenteditable]')||
+       document.querySelector('dialog[open],#tcSettings[open]'))return;
+    const root=document.querySelector('.tc-direct');
+    if(!root||event.target.matches('input')&&!root.contains(event.target))return;
+    if(event.key==='Enter'&&event.target.closest('button')&&!event.target.closest('.keypad'))return;
+    const keys={'-':'−','/':'分数',Delete:'C',Backspace:'⌫',Enter:'決定'};
+    const key=keys[event.key]||event.key;
+    const button=[...root.querySelectorAll('[data-answer-key]')].find(b=>b.dataset.answerKey===key);
+    if(button){event.preventDefault();event.stopPropagation();button.click()}
+  },true);
   document.addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||event.repeat||event.target.closest('input,textarea,select,dialog,[contenteditable]')||
        document.querySelector('dialog[open],#tcSettings[open]'))return;
@@ -323,7 +400,8 @@ window.TwinBalance = (() => {
     if(!root||root.getAttribute('aria-busy'))return;
     const k=event.key;
     let btn;
-    if(k==='Enter'&&(!event.target.closest('button')||event.target.closest('.tb-keys')))btn=root.querySelector(root.dataset.done==='true'?'.tc-keep':'.tc-execute');
+    if(k==='Escape')btn=root.querySelector(root.dataset.done==='true'?'.tc-keep':'[data-action="close"]');
+    else if(k==='Enter'&&(!event.target.closest('button')||event.target.closest('.tb-keys')))btn=root.querySelector(root.dataset.done==='true'?'.tc-keep':'.tc-execute');
     else if(root.dataset.done!=='true'){
       if('+-*/'.includes(k)&&!(k==='/'&&root.dataset.raw)&&!(k==='-'&&root.querySelector('[aria-pressed=true]')))
         btn=root.querySelector('[data-tc-op="'+ops['+-*/'.indexOf(k)]+'"]');
@@ -334,5 +412,5 @@ window.TwinBalance = (() => {
     }
     if(btn){event.preventDefault();btn.click()}
   });
-  return {slot:'<div class="tc-balance"></div>',mount};
+  return {slot:'<div class="tc-solving"></div>',mount};
 })();

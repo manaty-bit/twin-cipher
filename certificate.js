@@ -171,10 +171,10 @@ star(1200,880,19,G)
   await logo.decode();
   const lines=[];
   if(i){
-   lines.push(d.old?t('旧認定基準で達成','Earned under earlier criteria','按旧标准获得'):gold?t('ヒントなしで5問連続正解','Five consecutive unaided clears','无提示连续答对5题'):t('5問クリア','Five problems cleared','完成5题'));
+   lines.push(d.old?t('旧認定基準で達成','Earned under earlier criteria','按旧标准获得'):gold?t('ヒントなしで5問連続正解','Five consecutive correct answers without hints','无提示连续答对5题'):t('5問正解','Five correct answers','完成5题'));
    if(!p.legacy){
     lines.push(t('達成時の挑戦回数','Attempts at achievement','达成时挑战次数')+'  '+d.attempts+'     /     '+t('最高連続正解','Best unaided streak','最高无提示连对')+'  '+d.best);
-    if(d.ms!=null)lines.push(t('クリアした問題の累計時間','Time on completed problems','已完成题目累计用时')+'  '+Math.floor(d.ms/60000)+':'+String(Math.floor(d.ms/1000)%60).padStart(2,'0')+'.'+String(d.ms%1000).padStart(3,'0'));
+    if(d.ms!=null)lines.push(t('解いた問題の合計時間','Time on completed problems','已完成题目累计用时')+'  '+Math.floor(d.ms/60000)+':'+String(Math.floor(d.ms/1000)%60).padStart(2,'0')+'.'+String(d.ms%1000).padStart(3,'0'));
    }
   }else for(const [k,g] of d.rows)lines.push(stageNum(k)+'   '+tcStageName(k)+'   ·   '+tcGrade(g));
   paintCertificate(c,logo,{tier:i?d.grade.toUpperCase():null},name,{

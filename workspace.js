@@ -6,7 +6,6 @@
   const params = new URLSearchParams(location.search);
   const teacher = params.get('teacher') === '1';
   const landscape = matchMedia('(min-width:640px) and (max-height:500px)');
-  const phone = matchMedia('(max-width:600px)');
   const compact = matchMedia('(max-width: 750px)');
   const element = (tag, id, text) => {
     const node = document.createElement(tag);
@@ -85,7 +84,7 @@
     document.body.classList.toggle('tc-focused',focused);
     header.hidden = focused;
     if (focused) settings.open = false;
-    if (focused || phone.matches) {
+    if (focused) {
       if (toggle.parentElement !== tools) tools.append(stats,toggle);
     } else if (toggle.parentElement !== header) {
       scoreSpot.after(stats);
@@ -140,7 +139,11 @@
     tag.classList.add('tc-track');
     tag.replaceChildren();
     labels.forEach((label,i) => {
-      const s = element('span','',(i < current || step==='done' ? '✓ ' : (i+1)+' ')+label);
+      const s = element('span');
+      const completed = i < current || step === 'done';
+      const marker = element('b','',completed ? '✓' : String(i+1));
+      if (completed) s.className = 'tc-finished';
+      s.append(marker,' '+label);
       if (i === current) s.setAttribute('aria-current','step');
       tag.append(s);
     });
@@ -255,7 +258,18 @@
   }
   new MutationObserver(update).observe(app,{childList:true});
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  phone.addEventListener('change',paint);
+  // A rotation can put an expanded desktop history above the entire keypad.
+  // Collapse it once on entering the narrow layout, never on a user tap.
+  compact.addEventListener('change',e=>{
+    if (!e.matches) return;
+    const grid=app.querySelector('.grid:has(.tc-direct,.tc-balance)');
+    if(!grid) return;
+    const history=grid.querySelector('.v2-history');
+    if(history) history.open=false;
+    if(innerHeight<=800||grid.matches('.advgrid')||grid.querySelector('.tc-balance')){
+      grid.querySelector('.tc-fold[aria-expanded="true"]')?.click();
+    }
+  });
   window.addEventListener('resize',fit);
   document.fonts.ready.then(fit);
   update();

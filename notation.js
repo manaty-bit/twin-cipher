@@ -86,9 +86,18 @@
     if(end){out.append(value.slice(end));text.replaceWith(out);}
   }
 
+  // These expressions already have Latin Modern glyphs, fractions and coloured
+  // variables. Keep the shared prose renderer from splitting their baselines.
+  const typeset='.mathline,.eq,.subdisplay,.sourceeq,.asystem,.answerrow,.guideequation,.knownvalue,.keypad button';
+  function keepMath(el){
+    if (!el.closest('.tc-balance') && (el.matches('.keypad button')
+        ? /^[0-9.−+±=×÷-]+$/.test(el.textContent.trim()) : true)) el.classList.add('math-tex');
+  }
   function enhance(node){
     if(node.nodeType===Node.TEXT_NODE){inlineMath(node);return;}
     if(node.nodeType!==Node.ELEMENT_NODE || node.closest('.tc-balance,.tc-n-field,.tc-n-frac')) return;
+    if(node.matches(typeset)) keepMath(node);
+    node.querySelectorAll(typeset).forEach(keepMath);
     const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
     const texts=[];
     while(walker.nextNode()) texts.push(walker.currentNode);
