@@ -140,7 +140,11 @@
     tag.classList.add('tc-track');
     tag.replaceChildren();
     labels.forEach((label,i) => {
-      const s = element('span','',(i < current || step==='done' ? '✓ ' : (i+1)+' ')+label);
+      const s = element('span');
+      const completed = i < current || step === 'done';
+      const marker = element('b','',completed ? '✓' : String(i+1));
+      if (completed) s.className = 'tc-finished';
+      s.append(marker,' '+label);
       if (i === current) s.setAttribute('aria-current','step');
       tag.append(s);
     });
@@ -244,7 +248,7 @@
             fold.setAttribute('aria-expanded',String(open));
             fold.textContent = open ? tcT('式をたたむ','Hide','收起') : tcT('式を表示','Show','展开');
           };
-          if (compact.matches && !landscape.matches && innerHeight <= 740 && grid.querySelector('.keypad')) grid.classList.add('tc-folded');
+          if (compact.matches && !landscape.matches && (innerHeight <= 740 && grid.querySelector('.keypad') || grid.querySelector('.tc-balance'))) grid.classList.add('tc-folded');
           fold.onclick = () => { grid.classList.toggle('tc-folded'); paintFold(); fit(); };
           paintFold();
           label.append(fold);
@@ -255,7 +259,28 @@
   }
   new MutationObserver(update).observe(app,{childList:true});
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  // On phones the counter and focus control need to survive hiding the
+  // header. Reserve the actual width of the translated controls in its grid.
+  const sizes = new ResizeObserver(() => {
+    if (!phone.matches || focused) return;
+    header.style.setProperty('--tc-score-width',tools.offsetWidth+'px');
+    bar.style.setProperty('--tc-settings-width',settings.offsetWidth+'px');
+  });
+  sizes.observe(tools);
+  sizes.observe(settings);
   phone.addEventListener('change',paint);
+  // A rotation can put an expanded desktop history above the entire keypad.
+  // Collapse it once on entering the narrow layout, never on a user tap.
+  compact.addEventListener('change',e=>{
+    if (!e.matches) return;
+    const grid=app.querySelector('.grid:has(.tc-direct,.tc-balance)');
+    if(!grid) return;
+    const history=grid.querySelector('.v2-history');
+    if(history) history.open=false;
+    if(innerHeight<=800||grid.matches('.advgrid')||grid.querySelector('.tc-balance')){
+      grid.querySelector('.tc-fold[aria-expanded="true"]')?.click();
+    }
+  });
   window.addEventListener('resize',fit);
   document.fonts.ready.then(fit);
   update();

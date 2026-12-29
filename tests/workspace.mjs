@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 
-const browser = await chromium.launch({headless:true});
+const browser = await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined});
 const url = pathToFileURL(resolve('index.html')).href;
 try {
   const page = await browser.newPage({hasTouch:true,viewport:{width:375,height:667}});
@@ -46,30 +46,45 @@ try {
   await tap('.tc-fold');
   assert.ok(!await page.locator('.system.braced').isVisible());
   await tap('.tc-fold');
+  await page.setViewportSize({width:390,height:759});
   await page.evaluate(()=>{
     for(let i=0;i<10;i++){
       start(1);
       const a=rows[0][0],b=rows[1][0];
+      v2HistoryOpen=true;
       quickScale(0,b);quickScale(1,a);combine(-1);
-      if(phase==='one') break;
+      if(document.querySelector('.tc-direct')) break;
     }
   });
-  await visible('.keypad');
-  await tap('.keypad button');
-  const input = page.locator('#one');
-  assert.equal(await input.inputValue(),'7');
+  await visible('.tb-open');
+  await visible('.tc-direct .keypad .primary');
+  assert.equal(await page.locator('.v2-history[open]').count(),0);
+  assert.equal(await page.locator('.tc-balance').count(),0);
+  await tap('.tb-open');
+  const input=page.locator('.tc-balance:visible');
+  const seven='[data-tc-key="7"]';
+  await input.waitFor();
+  await visible(seven);
+  await tap('[data-tc-op="divide"]');
+  await tap(seven);
+  assert.equal(await input.getAttribute('data-raw'),'7');
   await tap('#focusHeader');
   assert.ok(await page.locator('#focusAppHeader').isHidden());
   await tap('#focusMenu');
   await page.keyboard.press('Escape');
   await tap('#focusHeader');
-  assert.equal(await input.inputValue(),'7');
+  assert.equal(await input.getAttribute('data-raw'),'7');
   await page.setViewportSize({width:844,height:390});
-  await page.waitForSelector('.tc-beside-keys');
-  await visible('.keypad');
+  await page.waitForFunction(()=>{
+    const work=document.querySelector('.tc-workings')?.getBoundingClientRect();
+    const key=document.querySelector('[data-tc-key="7"]')?.getBoundingClientRect();
+    return work&&key&&work.right<=key.left+1;
+  });
+  await visible(seven);
+  await visible('.tc-execute');
   await page.setViewportSize({width:390,height:844});
-  await page.waitForSelector('.panel:last-child>.stackcalc');
-  assert.equal(await input.inputValue(),'7');
+  await page.waitForSelector('.tc-balance .tc-workings');
+  assert.equal(await input.getAttribute('data-raw'),'7');
   for (const [width,height] of [[375,667],[390,844],[768,1024],[1366,768]]) {
     await page.setViewportSize({width,height});
     for(const id of [0,1,2,3,4,5,9,7,8]){
