@@ -145,3 +145,7 @@ html[data-tc-appearance] #tcSettings #tcToolbar .tc-teacher-group{width:100%;mar
 #tcSettings #tcToolbar #tcTeacherBadge{width:100%;text-align:left}
 #tcSettings #tcToolbar #tcTeacherMenu{position:static;min-width:0;width:100%;box-shadow:none;margin-top:5px}
 @media(max-width:600px){html[data-tc-appearance] body>header.tc-compact-header{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 7px}body>header.tc-compact-header #stats{grid-row:2;grid-column:1/-1;justify-self:start}#tcSettings{grid-row:1;grid-column:3}}
+
+/* Keep the practice caption and row labels readable on their own backgrounds. */
+html[data-tc-appearance="dark"] .mission-extras .mission-combo small{color:#fff!important;opacity:1}
+html[data-tc-appearance="light"] #app .stackcalc small{color:#425671}
